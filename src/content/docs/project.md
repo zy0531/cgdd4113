@@ -24,7 +24,7 @@ real time.
 
 - Up to two members. Solo work is allowed.
 - Choose a team name and a title for your imagined experience.
-- Sign up by the end of Week 4. Students who have not signed up work solo.
+- Sign up by the end of Week 5. Students who have not signed up work solo.
 
 ## Requirements
 
@@ -73,13 +73,14 @@ Your report includes one row per asset.
 
 | When | Milestone | Deliverable |
 |---|---|---|
-| Week 4 | Team sign-up | Team name, members |
-| Week 7 | Proposal presentation (15 min + 3 min feedback) | Slides, storyboard, asset list, budget sheet |
-| Week 13 | R-Lab | One AI-generated asset made game-ready |
+| Week 2 | R2 lab | Your A2 room as a checked GLB with LODs |
+| Week 5 | Team sign-up | Team name, members |
+| Week 8 | Proposal presentation (15 min + 3 min feedback) | Slides, storyboard, asset list, budget sheet |
+| Week 13 | R-Lab | One AI-generated asset made real-time ready |
 | Week 14 | Final presentation (15 min + 3 min Q&A) | Trailer, live real-time demo |
 | Finals week | Final package | Asset pack, GLBs, .blend files, trailer, report |
 
-### Proposal presentation (Week 7, 15 minutes)
+### Proposal presentation (Week 8, 15 minutes)
 
 - Your team, the experience, and the trailer idea. Genre, scenario, characters, maps.
 - The story (setup, conflict, climax, resolution).
@@ -125,5 +126,4 @@ Your report includes one row per asset.
 
 ## Inspiration
 
-- [Half-Life: Alyx trailer](https://www.youtube.com/watch?v=h23q_E5lWqs), a strong example of real-time 3D art in VR.
 - Past CGDD 4113 trailers appear on the [Showcase](../showcase/) as students opt in.

@@ -17,7 +17,7 @@ import { url, fmt } from './util';
             <td>{w.week}</td>
             <td>{fmt(w.start, 1)} / {fmt(w.start, 3)}</td>
             <td>{w.sessions.map((s) => (
-              <div>{s.slug ? <a href={url(s.slug + '/')}><code>{s.code}</code> {s.title}</a> : <span><code>{s.code}</code> {s.title}</span>}</div>
+              <div>{s.slug ? <a href={url(s.slug + '/')}><code>{s.code}</code> {s.title}</a> : <span><code>{s.code}</code> {s.title}</span>}{s.deck && <> · <a href={url('slides/' + s.deck + '.html')}>slides</a></>}</div>
             ))}</td>
             <td>{w.ai ?? ''}</td>
             <td>{w.realtime ?? ''}</td>

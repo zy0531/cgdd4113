@@ -118,7 +118,7 @@ including the required AI steps in each module. These rules apply.
 ## Projects and teams
 
 The final project is a team project for up to two people. Solo work is allowed.
-Sign up for a team by the end of Week 4. Students who have not signed up work
+Sign up for a team by the end of Week 5. Students who have not signed up work
 solo. See the [Final Project](../project/) page.
 
 ## Showcase consent
