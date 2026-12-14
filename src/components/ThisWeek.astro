@@ -1,0 +1,33 @@
+---
+import { schedule, term } from '../data/schedule';
+import { url, fmt } from './util';
+---
+<div class="thisweek" aria-live="polite">
+  <div class="tw-msg" data-when="before"><strong>{term.name} starts {fmt(term.firstDay)}.</strong> Week 1 covers A1 and A2. Install Blender before the first class.</div>
+  <div class="tw-msg" data-when="after"><strong>{term.name} is complete.</strong> See the <a href={url('showcase/')}>Showcase</a> for student work.</div>
+  {schedule.map((w) => (
+    <div class="tw-msg" data-start={w.start}>
+      {w.week === null ? <strong>{w.label}</strong> : (
+        <>
+          <span class="tw-kicker">This week · Week {w.week}</span>
+          <span class="tw-sessions">{w.sessions.map((s) => s.slug
+            ? <a href={url(s.slug + '/')}><code>{s.code}</code> {s.title}</a>
+            : <span><code>{s.code}</code> {s.title}</span>)}</span>
+          {w.due && <span class="tw-due">Due: {w.due}</span>}
+        </>
+      )}
+    </div>
+  ))}
+</div>
+<script>
+  const now = new Date();
+  const msgs = [...document.querySelectorAll<HTMLElement>('.thisweek .tw-msg')];
+  const weeks = msgs.filter((m) => m.dataset.start);
+  const first = new Date(weeks[0].dataset.start + 'T00:00:00');
+  const last = new Date(weeks[weeks.length - 1].dataset.start + 'T00:00:00'); last.setDate(last.getDate() + 7);
+  let shown: HTMLElement | undefined;
+  if (now < first) shown = msgs.find((m) => m.dataset.when === 'before');
+  else if (now >= last) shown = msgs.find((m) => m.dataset.when === 'after');
+  else shown = weeks.find((m) => { const s = new Date(m.dataset.start + 'T00:00:00'); const e = new Date(s); e.setDate(e.getDate() + 7); return now >= s && now < e; });
+  if (shown) shown.classList.add('show');
+</script>

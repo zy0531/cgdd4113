@@ -1,0 +1,29 @@
+---
+import { schedule } from '../data/schedule';
+import { url } from './util';
+const units: Record<string, string> = {
+  A: 'Foundations', B: 'Modeling', C: 'Look Development', D: 'Animation',
+  E: 'Characters', F: 'Cinematics & Effects', R: 'Real-Time & AI Studio',
+};
+const seen = new Set<string>();
+const lessons = schedule.flatMap((w) => w.sessions.map((s) => ({ ...s, week: w.week })))
+  .filter((s) => /^[A-Z]\d$/.test(s.code) && !seen.has(s.code) && seen.add(s.code));
+const groups = Object.entries(units).map(([k, name]) => ({ k, name, items: lessons.filter((l) => l.code.startsWith(k)) }));
+---
+<p class="modlegend">Linked lessons are published. Gray lessons are coming soon.</p>
+<div class="modidx">
+  {groups.map((g) => (
+    <section class="modunit">
+      <h3><span class="unitletter">{g.k}</span> {g.name}</h3>
+      <ul>
+        {g.items.map((l) => (
+          <li class={l.slug ? 'ready' : 'soon'}>
+            {l.slug ? <a href={url(l.slug + '/')}><code>{l.code}</code> {l.title}</a>
+                    : <span><code>{l.code}</code> {l.title}</span>}
+            <span class="wk">Wk {l.week}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

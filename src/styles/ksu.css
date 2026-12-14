@@ -1,0 +1,111 @@
+/* KSU gold #FFC629 and charcoal #231F20, matching the course HTML slide decks.
+   Gold fails contrast as text on white, so light mode uses a dark gold for links
+   and keeps bright gold for bars, badges, and highlights. */
+
+:root {
+  --ksu-gold: #ffc629;
+  --ksu-charcoal: #231f20;
+  --ai: #2b6cb0;
+  --rt: #2e7d32;
+  --fr: #7b3fa0;
+  --sl-content-width: 52rem;
+  --sl-font: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+/* Dark theme. Starlight keeps its theme variables in a cascade layer, so these
+   unlayered rules must be scoped to each theme or they leak into the other. */
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #3a2f0a;
+  --sl-color-accent: #ffc629;
+  --sl-color-accent-high: #ffe08a;
+}
+/* Light theme */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fff1c4;
+  --sl-color-accent: #8a6400;
+  --sl-color-accent-high: #4a3600;
+}
+
+h1, h2 { letter-spacing: -0.01em; }
+.sl-markdown-content h2 { border-bottom: 4px solid var(--ksu-gold); padding-bottom: 0.25rem; display: inline-block; }
+
+/* Header bar: charcoal with a gold rule, in both themes */
+header.header { border-bottom: 4px solid var(--ksu-gold); }
+
+/* ---------- This-week banner ---------- */
+.thisweek .tw-msg { display: none; }
+.thisweek .tw-msg.show { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline;
+  background: var(--ksu-charcoal); color: #fff; border-left: 8px solid var(--ksu-gold);
+  padding: 0.9rem 1.2rem; border-radius: 0 10px 10px 0; }
+.thisweek a { color: var(--ksu-gold); }
+.thisweek code { background: var(--ksu-gold); color: var(--ksu-charcoal); border-radius: 4px; padding: 0 0.3rem; font-weight: 700; }
+.tw-kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--ksu-gold); font-weight: 700; width: 100%; }
+.tw-sessions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.tw-due { opacity: 0.85; font-size: 0.9rem; }
+
+/* ---------- Schedule table ---------- */
+.sched-wrap { overflow-x: auto; }
+table.sched { width: 100%; font-size: 0.88rem; display: table; }
+table.sched th { background: var(--ksu-charcoal); color: #fff; white-space: nowrap; }
+table.sched td { vertical-align: top; }
+table.sched tr.brk td { background: var(--sl-color-gray-6); font-style: italic; }
+table.sched tr.now td { background: var(--sl-color-accent-low); }
+table.sched tr.now td:first-child { border-left: 6px solid var(--ksu-gold); font-weight: 700; }
+table.sched code { font-weight: 700; }
+
+/* ---------- Lesson info box ---------- */
+.lesson-info { border: 1px solid var(--sl-color-gray-5); border-left: 8px solid var(--ksu-gold);
+  border-radius: 0 10px 10px 0; padding: 0.9rem 1.2rem; background: var(--sl-color-gray-7, transparent); }
+.li-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.92rem; }
+.li-code { background: var(--ksu-charcoal); color: var(--ksu-gold); font-weight: 800; padding: 0.1rem 0.6rem; border-radius: 6px; }
+:root[data-theme='dark'] .li-code { background: var(--ksu-gold); color: var(--ksu-charcoal); }
+.li-slides { font-weight: 700; }
+.li-verified { margin-left: auto; color: var(--sl-color-gray-3); font-size: 0.82rem; }
+.li-outcomes { margin-top: 0.6rem; }
+.li-outcomes ul { margin-top: 0.3rem; }
+
+/* ---------- Thread boxes (AI / Real-time / Frontier) ---------- */
+.thread { border-left: 6px solid var(--ai); background: color-mix(in srgb, var(--ai) 9%, transparent);
+  border-radius: 0 10px 10px 0; padding: 0.8rem 1.1rem; margin-top: 1.2rem; }
+.thread-realtime { border-left-color: var(--rt); background: color-mix(in srgb, var(--rt) 9%, transparent); }
+.thread-frontier { border-left-color: var(--fr); background: color-mix(in srgb, var(--fr) 9%, transparent); }
+.thread .thread-label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; margin: 0 0 0.3rem 0; color: var(--ai); }
+.thread-realtime .thread-label { color: var(--rt); }
+.thread-frontier .thread-label { color: var(--fr); }
+:root[data-theme='dark'] .thread .thread-label { filter: brightness(1.8); }
+
+/* ---------- Module index ---------- */
+.modidx { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.modunit { border: 1px solid var(--sl-color-gray-5); border-top: 6px solid var(--ksu-gold); border-radius: 10px; padding: 0.8rem 1rem; }
+.modunit h3 { margin: 0 0 0.4rem 0; font-size: 1.05rem; }
+.unitletter { background: var(--ksu-charcoal); color: var(--ksu-gold); border-radius: 6px; padding: 0 0.45rem; margin-right: 0.2rem; }
+:root[data-theme='dark'] .unitletter { background: var(--ksu-gold); color: var(--ksu-charcoal); }
+.modunit ul { list-style: none; padding: 0; margin: 0; }
+.modunit li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.2rem 0; font-size: 0.92rem; }
+.modunit li.soon { color: var(--sl-color-gray-3); }
+.modunit li em { font-size: 0.8rem; }
+.modunit .wk { color: var(--sl-color-gray-3); font-size: 0.78rem; white-space: nowrap; }
+
+/* ---------- Model viewer ---------- */
+figure.mv { margin: 1rem 0; }
+figure.mv figcaption { font-size: 0.85rem; color: var(--sl-color-gray-3); margin-top: 0.3rem; }
+
+/* ---------- Pipeline strip ---------- */
+.pipeline { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 1rem 0; }
+.pipeline span.step { background: var(--ksu-charcoal); color: #fff; padding: 0.35rem 0.75rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+.pipeline span.step.rt { background: var(--rt); }
+.pipeline span.arrow { color: var(--sl-color-gray-3); font-weight: 700; }
+:root[data-theme='dark'] .pipeline span.step { background: #3b3537; }
+
+/* Key/hotkey style */
+kbd { border: 1px solid var(--sl-color-gray-4); border-bottom-width: 3px; border-radius: 5px; padding: 0 0.35rem; font-size: 0.85em; font-family: var(--sl-font-mono); background: var(--sl-color-gray-6); }
+
+/* Starlight adds margin between markdown siblings; keep grid cards aligned */
+.modidx > *, .modidx .modunit { margin-top: 0 !important; }
+.modlegend { font-size: 0.85rem; color: var(--sl-color-gray-3); }
+table.sched td:nth-child(3) { min-width: 13rem; }
+table.sched td:nth-child(2) { white-space: nowrap; }
+
+/* screenshots in lessons */
+figure.shot { margin: 1rem 0; }
+figure.shot img { width: 100%; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+figure.shot figcaption { font-size: .8rem; color: var(--sl-color-gray-3); margin-top: .4rem; }

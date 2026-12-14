@@ -1,0 +1,40 @@
+---
+import { schedule } from '../data/schedule';
+import { url, fmt } from './util';
+---
+<div class="sched-wrap">
+<table class="sched">
+  <thead><tr><th>Wk</th><th>Dates (Tue / Thu)</th><th>Sessions</th><th>AI step</th><th>Real-time check</th><th>Due</th></tr></thead>
+  <tbody>
+    {schedule.map((w) => (
+      <tr data-start={w.start} class={w.week === null ? 'brk' : ''}>
+        {w.week === null ? (
+          <>
+            <td></td><td>{fmt(w.start)}</td><td colspan="3"><strong>{w.label}</strong></td><td>{w.due ?? ''}</td>
+          </>
+        ) : (
+          <>
+            <td>{w.week}</td>
+            <td>{fmt(w.start, 1)} / {fmt(w.start, 3)}</td>
+            <td>{w.sessions.map((s) => (
+              <div>{s.slug ? <a href={url(s.slug + '/')}><code>{s.code}</code> {s.title}</a> : <span><code>{s.code}</code> {s.title}</span>}</div>
+            ))}</td>
+            <td>{w.ai ?? ''}</td>
+            <td>{w.realtime ?? ''}</td>
+            <td>{w.due ?? ''}</td>
+          </>
+        )}
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<script>
+  // Highlight the current week based on today's date.
+  const now = new Date();
+  document.querySelectorAll<HTMLTableRowElement>('table.sched tr[data-start]').forEach((tr) => {
+    const s = new Date(tr.dataset.start + 'T00:00:00');
+    const e = new Date(s); e.setDate(e.getDate() + 7);
+    if (now >= s && now < e) { tr.classList.add('now'); tr.setAttribute('aria-current', 'date'); }
+  });
+</script>

@@ -1,0 +1,10 @@
+---
+// Colored box for the two course threads: AI step and Real-time check.
+interface Props { kind: 'ai' | 'realtime' | 'frontier'; title?: string }
+const { kind, title } = Astro.props;
+const label = { ai: 'AI in this step', realtime: 'Real-time check', frontier: 'Frontier' }[kind];
+---
+<aside class={`thread thread-${kind}`} aria-label={label}>
+  <p class="thread-label">{label}{title ? ` · ${title}` : ''}</p>
+  <slot />
+</aside>

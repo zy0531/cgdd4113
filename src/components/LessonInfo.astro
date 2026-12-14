@@ -1,0 +1,17 @@
+---
+import { url } from './util';
+interface Props { code: string; week: number; slides?: string; outcomes: string[]; verified: string }
+const { code, week, slides, outcomes, verified } = Astro.props;
+---
+<div class="lesson-info">
+  <div class="li-row">
+    <span class="li-code">{code}</span>
+    <span>Week {week}</span>
+    {slides && <a class="li-slides" href={url('slides/' + slides)} target="_blank" rel="noopener">Open slides ↗</a>}
+    <span class="li-verified">Content last verified {verified}</span>
+  </div>
+  <div class="li-outcomes">
+    <strong>Learning outcomes.</strong> By the end of this lesson you can:
+    <ul>{outcomes.map((o) => <li>{o}</li>)}</ul>
+  </div>
+</div>

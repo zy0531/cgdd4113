@@ -1,0 +1,316 @@
+---
+title: A2 · Blender Basics
+description: Install Blender, set up a project, learn the interface, navigate the viewport, create and transform objects, and organize a scene.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { FileTree, Steps } from '@astrojs/starlight/components';
+import { url as siteUrl } from '../../../components/util';
+
+<LessonInfo code="A2" week={1} slides="a2-blender-basics.html" verified="2026-12-14" outcomes={[
+  'Install Blender and set up a project folder under version control.',
+  'Find your way around the interface, workspaces, and editors.',
+  'Navigate the 3D Viewport and switch shading modes.',
+  'Add, select, transform, and organize objects with collections.',
+  'Use an AI assistant to script a scene, then rebuild it by hand.',
+]} />
+
+## Install Blender
+
+<Steps>
+
+1. Download **Blender 5.3 or newer** from [blender.org/download](https://www.blender.org/download/). It is free and open source (GPL).
+2. Check your computer against the [requirements](https://www.blender.org/download/requirements/). Macs need Apple Silicon and macOS 13 or later. Intel Mac users should use the lab machines.
+3. Open Blender. The splash screen shows the version. Pick **General** to start a new file with a cube, a camera, and a light.
+4. On a laptop without a middle mouse button, open **Edit › Preferences › Input** and turn on **Emulate 3 Button Mouse**. Without a number pad, also turn on **Emulate Numpad**.
+
+</Steps>
+
+Everyone in the class uses the same Blender version. Older versions may not open
+files saved by newer ones.
+
+## Set up a project folder
+
+Blender saves everything in one `.blend` file, but textures, references, and
+renders live beside it. Keep each project in one folder and use **relative
+paths** so it still works on another computer.
+
+<FileTree>
+- my-project/
+  - my-project.blend
+  - textures/
+  - references/
+  - renders/
+  - exports/ glTF and FBX for engines
+  - .gitignore
+</FileTree>
+
+Before you submit, run **File › External Data › Pack Resources** to store textures
+inside the `.blend`, or zip the whole folder.
+
+### Version control
+
+Use **Git** to track your project. It is good practice and makes teamwork easier.
+
+- Add `*.blend1` to `.gitignore`. Those are Blender's automatic backups.
+- Track `.blend`, image, and video files with **Git LFS**. They are large binaries.
+- Commit at milestones with a clear message ("blockout done", "UVs packed").
+
+## The interface
+
+The default **Layout** workspace has these parts. Hover any button to see a
+tooltip.
+
+<figure class="shot">
+  <img src={siteUrl('images/blender-5-3-default-startup.jpg')} alt="Blender 5.3 default startup: topbar with workspace tabs, toolbar on the left, 3D Viewport with a cube, camera, and light, Outliner and Properties on the right, Timeline at the bottom." loading="lazy" />
+  <figcaption>Blender 5.3 default startup. Image: <a href="https://docs.blender.org/manual/en/latest/interface/window_system/introduction.html">Blender Manual</a>, CC BY-SA 4.0.</figcaption>
+</figure>
+
+| Part | What it does | Maya equivalent |
+|---|---|---|
+| Topbar | Main menus and **workspace tabs** (Layout, Modeling, UV Editing, Shading, Animation, ...) | Menu bar and menu selector |
+| 3D Viewport | Where you view and edit the scene | Viewport |
+| Toolbar (<kbd>T</kbd>) | Select, transform, and add tools down the left side | Toolbox |
+| Sidebar (<kbd>N</kbd>) | Exact Location, Rotation, Scale, Dimensions on the **Item** tab | Channel Box |
+| Outliner | Tree of every object and collection | Outliner |
+| Properties editor | Tabs for render, scene, object, modifiers, materials, physics, and more | Attribute Editor |
+| Timeline | Frames and keyframes | Time Slider |
+| Status bar | Shows what each mouse button does right now | Help line |
+| Search (<kbd>F3</kbd>) and Python Console | Run any command by name | Command line |
+
+### Workspaces and areas
+
+- Each **workspace** tab is a saved layout for one task. Switch tabs instead of
+  rearranging windows.
+- Drag an **area corner** to split an area or to join two areas.
+- <kbd>Ctrl</kbd>+<kbd>Space</kbd> maximizes the area under the mouse. Press it again to restore.
+- Change any area's editor type with the menu at the left of its header.
+- Save your layout with **File › Defaults › Save Startup File**. Reset with **Load Factory Settings**.
+- Blender 5.3 sidebars have a search box. Press <kbd>Ctrl</kbd>+<kbd>F</kbd> over a sidebar to find a setting.
+
+## Navigate the viewport
+
+| Action | Mouse | Keyboard |
+|---|---|---|
+| Orbit | Middle-drag | <kbd>Numpad 4</kbd> <kbd>6</kbd> <kbd>8</kbd> <kbd>2</kbd> |
+| Pan | <kbd>Shift</kbd> + middle-drag | <kbd>Ctrl</kbd> + numpad arrows |
+| Zoom | Scroll wheel, or <kbd>Ctrl</kbd> + middle-drag | <kbd>Numpad +</kbd> / <kbd>−</kbd> |
+| Frame selected | | <kbd>Numpad .</kbd> |
+| Frame everything | | <kbd>Home</kbd> |
+| Front / Right / Top view | | <kbd>Numpad 1</kbd> / <kbd>3</kbd> / <kbd>7</kbd> (add <kbd>Ctrl</kbd> for the opposite side) |
+| Toggle orthographic / perspective | | <kbd>Numpad 5</kbd> |
+| Camera view | | <kbd>Numpad 0</kbd> |
+| View pie menu | | <kbd>`</kbd> (backtick) |
+| Four views (quad view) | | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd> |
+
+The **navigation gizmo** at the top right does the same with the mouse. Drag the
+axis ball to orbit, click an axis to snap to that view, and drag the hand or
+magnifier to pan or zoom.
+
+With **Emulate 3 Button Mouse** on, <kbd>Alt</kbd> + left-drag orbits.
+
+Orthographic views show true positions and gaps. Use them to line up objects.
+
+## Shading modes
+
+Switch with the four buttons at the top right of the viewport, or the <kbd>Z</kbd> pie menu.
+
+| Blender mode | Shows | Maya equivalent |
+|---|---|---|
+| Wireframe | Edges only | Wireframe (4) |
+| Solid | Plain shaded surfaces | Shaded (5) |
+| Solid + **Overlays › Wireframe** | Edges over the shaded surface | Wireframe on Shaded (Alt+5) |
+| Material Preview | Materials and textures under a studio HDRI | Textured (6) |
+| Rendered | The real render engine with your scene lights | Lighting (7) |
+
+Shading is set per viewport. <kbd>Alt</kbd>+<kbd>Z</kbd> toggles **X-ray**, which lets you see and select through objects.
+
+## Save your work
+
+- <kbd>Ctrl</kbd>+<kbd>S</kbd> saves a `.blend` file. That one format holds the
+  whole scene, so Blender has no binary vs ASCII choice like Maya's `.mb` and `.ma`.
+- Blender keeps the previous save as `.blend1`. Set how many with
+  **Preferences › Save & Load › Save Versions**.
+- **File › Save As** has a <kbd>+</kbd> button that adds a version number
+  (`room_01.blend`, `room_02.blend`).
+- Turn on **Auto Save** in **Preferences › Save & Load**.
+
+## Add objects
+
+<kbd>Shift</kbd>+<kbd>A</kbd> opens the **Add** menu. New objects appear at the
+**3D cursor** (the red and white circle). <kbd>Shift</kbd>+<kbd>C</kbd> puts the
+cursor back at the world origin and frames the scene.
+
+- **Mesh** primitives (polygons). Plane, Cube, Circle, UV Sphere, Ico Sphere,
+  Cylinder, Cone, Torus, Grid, Monkey, and in 5.3 a **Quad Sphere**.
+- **Curve** and **Surface** objects, including NURBS curves and NURBS surfaces.
+  Week 3 covers these.
+- Lights, cameras, empties, text, and more.
+
+### Primitive settings
+
+Right after you add a primitive, the **Adjust Last Operation** panel opens at
+the bottom left (or press <kbd>F9</kbd>).
+
+| Primitive | Settings |
+|---|---|
+| UV Sphere | Segments, Rings, Radius |
+| Cube | Size |
+| Cylinder | Vertices, Radius, Depth, Cap Fill Type |
+
+Change these right away. Once you do another operation, the panel closes and the
+shape becomes ordinary mesh data. Blender has no construction history like
+Maya's. Non-destructive edits come from **modifiers** instead.
+
+### Default vs interactive creation
+
+- **Default.** <kbd>Shift</kbd>+<kbd>A</kbd> adds the shape at the 3D cursor with a standard size.
+- **Interactive.** The **Add Cube** tool in the Toolbar (hold it for Cone,
+  Cylinder, UV Sphere, Ico Sphere) lets you drag out the base, then the height.
+
+### Extra shapes
+
+Maya's Platonic Solids and Super Shapes have no built-in Blender menu. Install
+the free **Extra Objects** extension (**Edit › Preferences › Get Extensions**).
+It adds **Regular Solid** for Platonic solids, plus math-function surfaces. An
+Ico Sphere with 1 subdivision is already an icosahedron.
+
+## Select
+
+| Action | How |
+|---|---|
+| Select | Left-click |
+| Add or remove from selection | <kbd>Shift</kbd> + left-click |
+| Box select | Drag with the Select Box tool, or <kbd>B</kbd> |
+| Circle (paint) select | <kbd>C</kbd>, then paint. Scroll to resize. Right-click to finish |
+| Lasso select | <kbd>Ctrl</kbd> + right-drag, or the Select Lasso tool |
+| Select all / none / invert | <kbd>A</kbd> / <kbd>Alt</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd> |
+
+In Solid mode, box select only picks what you can see. Turn on **X-ray**
+(<kbd>Alt</kbd>+<kbd>Z</kbd>) to select parts behind the front surface.
+
+### Components
+
+Press <kbd>Tab</kbd> for **Edit Mode**. Then <kbd>1</kbd> <kbd>2</kbd>
+<kbd>3</kbd> switch between vertex, edge, and face selection. <kbd>Ctrl</kbd>+<kbd>Tab</kbd>
+opens a mode pie menu. Press <kbd>Tab</kbd> again to return to **Object Mode**.
+
+## Transform
+
+| Action | Key | Then |
+|---|---|---|
+| Move | <kbd>G</kbd> | Type <kbd>X</kbd>, <kbd>Y</kbd>, or <kbd>Z</kbd> to lock an axis. <kbd>Shift</kbd> + axis locks the other two |
+| Rotate | <kbd>R</kbd> | Type a number for exact degrees, e.g. <kbd>R</kbd> <kbd>Z</kbd> <kbd>90</kbd> |
+| Scale | <kbd>S</kbd> | Type a number, e.g. <kbd>S</kbd> <kbd>2</kbd> |
+| Confirm / cancel | Left-click or <kbd>Enter</kbd> / right-click or <kbd>Esc</kbd> | |
+
+Prefer handles? Use the Move, Rotate, Scale, or Transform tools in the Toolbar.
+For exact values, type into the Sidebar (<kbd>N</kbd>) **Item** tab.
+<kbd>Shift</kbd>+<kbd>R</kbd> repeats the last action.
+
+### Proportional editing
+
+Maya's Soft Selection is **Proportional Editing** in Blender. Press <kbd>O</kbd>
+to toggle it, then move a vertex. Scroll the mouse wheel during the move to
+change the falloff radius. The falloff shape is in the header next to the
+proportional editing button.
+
+## Organize with collections
+
+Maya's display layers become **collections** in the Outliner.
+
+| Need | Blender |
+|---|---|
+| Create a collection | Right-click in the Outliner › New Collection, or <kbd>M</kbd> › New Collection |
+| Move objects to a collection | Select them, press <kbd>M</kbd>, pick the collection |
+| Hide / show | Eye icon in the Outliner, or <kbd>H</kbd> / <kbd>Alt</kbd>+<kbd>H</kbd> |
+| Make unselectable (Maya Reference) | Turn on the arrow icon from the Outliner filter, then click it off |
+| Show as wireframe, unselectable (Maya Template) | **Object Properties › Viewport Display › Display As: Wire**, plus unselectable |
+| Exclude from renders | Camera icon in the Outliner filter |
+| Color-code | Right-click a collection › **Set Color Tag** |
+| Lighten heavy scenes during playback | **Render Properties › Simplify** |
+
+Lock environment collections (unselectable) while you animate a character, so
+you never move the set by accident.
+
+## Reuse models across files
+
+Model each asset in its own clean file. Then bring it into your scene.
+
+- **File › Link** brings in a live reference. Edits to the source file show up
+  when you reopen the scene. Use **Library Override** to pose or tweak a linked
+  object locally. This matches Maya's Create Reference.
+- **File › Append** copies the data in. The copy no longer follows the source.
+
+## Common keys
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| Left-click | Select | <kbd>Shift</kbd>+<kbd>A</kbd> | Add menu |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Redo |
+| <kbd>X</kbd> or <kbd>Delete</kbd> | Delete | <kbd>Shift</kbd>+<kbd>D</kbd> | Duplicate |
+| <kbd>G</kbd> <kbd>R</kbd> <kbd>S</kbd> | Move, rotate, scale | <kbd>Shift</kbd>+<kbd>R</kbd> | Repeat last |
+| <kbd>Numpad .</kbd> | Frame selected | <kbd>Home</kbd> | Frame all |
+| <kbd>Tab</kbd> | Edit Mode | <kbd>Z</kbd> | Shading pie |
+| <kbd>N</kbd> / <kbd>T</kbd> | Sidebar / Toolbar | <kbd>F3</kbd> | Search any command |
+| <kbd>F2</kbd> | Rename | <kbd>F9</kbd> | Adjust Last Operation |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Maximize area | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save |
+
+A printable version is on the [Blender cheat sheet](../../resources/blender-cheat-sheet/).
+
+<Thread kind="ai" title="Script a room with an AI assistant">
+
+Blender runs Python. An AI assistant can write a script that builds a scene.
+
+1. Ask any AI assistant for "a Blender 5.3 Python script that builds a simple
+   room from primitives: floor, three walls, a table, a chair, and a lamp, each in a
+   collection".
+2. Open the **Scripting** workspace, create a new text, paste the script, and
+   **read it** before you run it. Scripts can delete or overwrite data.
+3. Run it (<kbd>Alt</kbd>+<kbd>P</kbd>). Compare the result with your
+   hand-built room. What did it get right? Scale, names, collections?
+4. Log it in your AI use log.
+
+In class, the instructor will demo the **official Blender MCP server** (Blender
+Lab, 2026). It lets an AI assistant run Blender operations directly. It runs
+code without safeguards, so use it only on lab machines or a sandbox.
+
+</Thread>
+
+<Thread kind="realtime" title="Know your numbers and axes">
+
+- Turn on **Overlays › Statistics** to see the object, vertex, and **triangle**
+  counts. Real-time budgets are set in triangles.
+- Set units in **Scene Properties › Units**. One Blender unit is one meter, the
+  same as Unity and glTF. Unreal works in centimeters, and its importers convert.
+- Blender is **Z-up**. Unity and glTF are **Y-up**. The glTF and FBX exporters
+  convert this for you. Check the result after your first export.
+
+</Thread>
+
+## Practice: build a simple room
+
+Build a simple room from mesh primitives. Organize it with collections.
+
+- At least six objects (for example floor, walls, table, chair, lamp, shelf).
+- At least two collections (for example *Architecture* and *Furniture*).
+- Name every object (<kbd>F2</kbd>).
+- Try the tools on this page, and explore others. Week 2 covers many more.
+
+**Submit in D2L (Class Practice: Blender Basics)**
+1. A screenshot of your viewport with the **Outliner** visible. No render needed.
+2. A short note.
+   - How long did it take?
+   - Which tools did you use? List all of them.
+   - Which functions and shortcuts did you use? List them.
+   - How hard was your model, and why?
+3. Optional. Your AI-scripted room and a one-line comparison.
+
+## Key takeaways
+
+- One `.blend` holds the scene. Keep it in a project folder with relative paths and Git.
+- Workspaces switch layouts. <kbd>N</kbd>, <kbd>T</kbd>, and <kbd>F3</kbd> find almost anything.
+- Middle mouse navigates. <kbd>G</kbd> <kbd>R</kbd> <kbd>S</kbd> plus an axis key transforms.
+- Collections organize, hide, and lock parts of the scene.
+- Check triangle counts and axes early, because real-time engines care about both.

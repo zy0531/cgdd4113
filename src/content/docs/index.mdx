@@ -1,0 +1,54 @@
+---
+title: 3D Modeling & Animation
+description: CGDD 4113 at Kennesaw State University. Blender, open AI models, and real-time assets for games, simulation, training, and XR.
+template: splash
+hero:
+  tagline: CGDD 4113 · Kennesaw State University · Spring 2027. Build 3D assets in Blender, use open AI models as a production step, and ship them to real-time engines and XR.
+  actions:
+    - text: Syllabus
+      link: syllabus/
+      icon: right-arrow
+    - text: Schedule
+      link: schedule/
+      variant: minimal
+    - text: Final Project
+      link: project/
+      variant: minimal
+---
+
+import ThisWeek from '../../components/ThisWeek.astro';
+import ModuleIndex from '../../components/ModuleIndex.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<ThisWeek />
+
+## Three threads, one pipeline
+
+<CardGrid>
+  <Card title="Blender craft" icon="pencil">
+    Model, UV, texture, light, rig, animate, and simulate in Blender 5.x. Every
+    concept from the course catalog stays, from polygon and NURBS modeling to
+    rigid and fluid dynamics.
+  </Card>
+  <Card title="AI as a production step" icon="rocket">
+    Each module adds an AI step that fits its stage. Students generate with open
+    models (FLUX.2, TRELLIS.2, Hunyuan3D, UniRig, HY-Motion), critique the result,
+    and fix it by hand.
+  </Card>
+  <Card title="Real-time ready" icon="laptop">
+    Assets ship to Unity, Unreal, or Godot and to the web as glTF. Students work
+    to triangle, texture, and frame budgets for games, training, simulation,
+    and XR.
+  </Card>
+</CardGrid>
+
+## Modules
+
+<ModuleIndex />
+
+## The final project
+
+Teams imagine a game, training app, simulation, or XR experience and build one
+asset set. They deliver it twice. First as a **real-time asset pack** that runs
+in an engine within a performance budget. Then as a **trailer** rendered in
+Blender. See the [Final Project](project/) brief.

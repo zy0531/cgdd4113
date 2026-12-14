@@ -1,0 +1,13 @@
+---
+// Interactive glTF/GLB viewer (Google <model-viewer>). Files live in public/models/.
+import { url } from './util';
+interface Props { src: string; alt: string; caption?: string; poster?: string }
+const { src, alt, caption } = Astro.props;
+---
+<figure class="mv">
+  <model-viewer src={url('models/' + src)} alt={alt} camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1" style="width:100%;height:380px;background:#f4f2ec;border-radius:10px;"></model-viewer>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<script>
+  import '@google/model-viewer';
+</script>

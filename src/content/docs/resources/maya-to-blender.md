@@ -1,0 +1,37 @@
+---
+title: Coming from Maya
+description: Maya terms and their Blender equivalents, for students who learned Maya first.
+sidebar:
+  order: 2
+---
+
+Earlier offerings of CGDD 4113 used Autodesk Maya. This table maps common Maya
+terms to Blender 5.x. Last verified 2026-12-14.
+
+| Maya | Blender |
+|---|---|
+| .mb / .ma | .blend |
+| Project window | Project folder + relative paths, **Pack Resources** |
+| Channel Box | Sidebar (<kbd>N</kbd>) › Item |
+| Attribute Editor | Properties editor |
+| Display layers | Collections |
+| Hotbox (Space) | Pie menus, <kbd>F3</kbd> search |
+| W / E / R | <kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd> |
+| Display modes 4 / 5 / 6 / 7 | Wireframe / Solid / Material Preview / Rendered |
+| Soft Selection (B) | Proportional Editing (<kbd>O</kbd>) |
+| Frame selected (F) | <kbd>Numpad .</kbd> |
+| Create Reference | File › Link + Library Override |
+| Construction history | Modifier stack |
+| Freeze Transformations | Apply › All Transforms (<kbd>Ctrl</kbd>+<kbd>A</kbd>) |
+| Duplicate Special | Array modifier, linked duplicate (<kbd>Alt</kbd>+<kbd>D</kbd>) |
+| Multi-Cut / Insert Edge Loop | Knife (<kbd>K</kbd>) / Loop Cut (<kbd>Ctrl</kbd>+<kbd>R</kbd>) |
+| Quad Draw | Poly Build tool + face snapping |
+| Hypershade | Shader Editor |
+| aiStandardSurface / Arnold | Principled BSDF / Cycles and EEVEE |
+| Skydome light | World › Environment Texture |
+| Set Key (S) | Insert Keyframe (<kbd>I</kbd>) |
+| Quick Rig / HumanIK | Rigify |
+| Joints, IK Handle, Pole Vector | Bones, IK constraint, Pole Target |
+| Bind Skin | Parent with Automatic Weights |
+| nCloth / Bifrost / Bullet | Cloth / Mantaflow / Rigid Body |
+| Playblast | View › Viewport Render Animation |

@@ -1,0 +1,194 @@
+---
+title: A1 · Intro to 3D Modeling & Animation
+description: What 3D modeling and animation are, the production pipeline, film vs real-time, where AI fits, and how this course works.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import ModelViewer from '../../../components/ModelViewer.astro';
+
+<LessonInfo code="A1" week={1} slides="a1-intro.html" verified="2026-12-14" outcomes={[
+  'Explain the 3D production pipeline from idea to final render or engine.',
+  'Name the parts of a mesh and the three basic geometric transformations.',
+  'Tell character animation from physically based animation, with examples.',
+  'Contrast offline rendering with real-time rendering and its frame budget.',
+  'Describe where AI tools fit in the pipeline, and why each output needs review.',
+]} />
+
+## About this course
+
+The course has two goals, seen from a game-development point of view. Understand
+the 3D modeling and animation process, and get fluent in a professional tool.
+Along the way you build portfolio pieces for your CV.
+
+The four course outcomes are on the [Syllabus](../../syllabus/). The topics come
+from the course catalog.
+
+- Fundamentals of computer graphics for modeling and animation
+- Polygon and NURBS (Non-Uniform Rational B-Spline) modeling
+- Textures, materials, and lighting
+- Keyframe animation, rigging, and character animation
+- Rigid and constrained body dynamics
+- Non-rigid and fluid dynamics
+
+Spring 2027 teaches all of it in **Blender** and adds two threads to every
+module, an **AI step** and a **real-time check**.
+
+## The 3D production pipeline
+
+<div class="pipeline">
+  <span class="step">Idea & sketch</span><span class="arrow">→</span>
+  <span class="step">Modeling</span><span class="arrow">→</span>
+  <span class="step">UV map</span><span class="arrow">→</span>
+  <span class="step">Texture</span><span class="arrow">→</span>
+  <span class="step">Rigging & skinning</span><span class="arrow">→</span>
+  <span class="step">Animation</span><span class="arrow">→</span>
+  <span class="step">Lighting & rendering</span>
+</div>
+<div class="pipeline">
+  <span class="arrow">or, for real time →</span>
+  <span class="step rt">Optimize (LODs, baking)</span><span class="arrow">→</span>
+  <span class="step rt">Export glTF / FBX</span><span class="arrow">→</span>
+  <span class="step rt">Engine or XR</span>
+</div>
+
+Every module in this course maps to a step on this strip.
+
+## What is 3D modeling?
+
+A rendered image starts as a **3D scene description**. A scene holds three
+kinds of things.
+
+- **Models.** 3D structures. You build any surface by editing its vertices,
+  edges, and faces.
+- **Lights.** Sources of light in the scene.
+- **A camera.** The eye that views the scene.
+
+<ModelViewer src="croissant/croissant_1k.gltf" alt="A 3D model of a croissant that you can rotate" caption="Drag to orbit. This croissant is 1,990 triangles with three 1K textures (color, normal, and a packed AO/roughness/metal map). Model by Poly Haven, CC0." />
+
+### Meshes
+
+A **mesh** is the geometry of a model.
+
+| Part | Meaning |
+|---|---|
+| Vertex | A point in 3D space, (x, y, z) |
+| Edge | A connection between two vertices |
+| Face | A surface bounded by 3 or more edges. GPUs draw triangles, so every face becomes triangles in the end |
+| Normal | The direction perpendicular to a face. It controls shading |
+| Pose | The position and orientation of an object |
+
+### Geometric transformations
+
+- **Translation** moves a mesh in 3D space.
+- **Rotation** turns a mesh around a pivot point.
+- **Scaling** makes a mesh larger or smaller.
+
+Under the hood, each one is a 4×4 matrix. Software multiplies every vertex by the
+combined matrix to place the object in the world. You will use all three
+constantly.
+
+## What is computer animation?
+
+Computer animation creates moving images with computers. It is a subfield of
+computer graphics with two big branches.
+
+**1. Character animation**
+- Keyframe animation and motion capture (mocap)
+- Skinning and facial animation
+- Motion planning and motion editing
+- Crowd simulation
+
+**Rigging** represents a character with a set of connected digital bones.
+**Skinning** binds the mesh to those bones, so moving a bone moves the vertices
+it influences. Characters can have any body layout (humans, cartoon characters,
+animals). Animators either create movement by hand with **keyframes** or record
+real movement with **mocap**.
+Character animation examples:
+[video 1](https://www.youtube.com/watch?v=NkxyLeZZkQA) ·
+[video 2](https://www.youtube.com/watch?v=JWuEym-_P2Y)
+
+**2. Physically based animation**
+- Rigid objects
+- Cloth, strands, and deformable objects
+- Fluids (fire, water, smoke)
+- Finite Element Method for soft materials
+
+Instead of setting keys, you set physical properties (mass, friction, gravity)
+and let the computer simulate the result. Hair and fluids are nearly impossible
+to animate by hand, so studios simulate them. The ocean in Disney's *Moana* is a
+famous fluid simulation example.
+[Hair and fluid example](https://www.youtube.com/watch?v=cPAbx5kgCJo)
+
+<Thread kind="realtime" title="Film vs real time">
+
+The pipeline is the same. The budget is different.
+
+- **Offline rendering** (films, trailers) can spend minutes or hours per frame.
+- **Real-time rendering** (games, simulation, XR) must finish a frame in
+  milliseconds. A Meta Quest 3 at 72 Hz has 13.8 ms per frame. Meta's guidance
+  for Quest 3 is under 200 draw calls and under 1.5 million triangles per frame.
+
+So real-time assets use fewer triangles, baked detail (normal maps), packed
+textures, and levels of detail (LODs). The croissant above is a good real-time
+asset. Its fine crust detail lives in the normal map, not in extra triangles.
+
+</Thread>
+
+<Thread kind="ai" title="Where AI fits">
+
+Open AI models now cover every pipeline step. This course uses them as tools,
+then checks and repairs their output by hand.
+
+| Step | Example open models |
+|---|---|
+| Idea & sketch | FLUX.2 [klein] 4B |
+| Modeling | TRELLIS.2, Hunyuan3D 2.1 |
+| Texture | Hunyuan3D-Paint 2.1, TRELLIS.2 |
+| Rigging | UniRig |
+| Animation | HY-Motion 1.0 (text), GVHMR and SAM 3D Body (video) |
+
+AI output often has messy topology, baked-in lighting, or wrong scale. Your job
+is to spot that and fix it. Each model also has its own license. Some allow
+commercial use, some are research-only, and some exclude certain countries.
+
+</Thread>
+
+<Thread kind="frontier" title="What is new in 2026">
+
+- **Gaussian splats.** Scenes captured as millions of soft 3D points. Blender
+  5.3 (Nov 2026) imports and renders them natively.
+- **Agents that drive Blender.** Blender Lab released an official MCP server in
+  April 2026. It lets an AI assistant run Blender operations for you.
+- **Open 3D generators** such as TRELLIS.2 (MIT license) create textured meshes
+  from one image.
+
+</Thread>
+
+## The final project in one minute
+
+Build one asset set for an imagined game, training app, simulation, or XR
+experience. Ship it as a **real-time asset pack** within a performance budget,
+and as a **trailer** rendered in Blender. Teams of up to two, solo allowed.
+Read the full [Final Project](../../project/) brief.
+
+Watch the [Half-Life: Alyx trailer](https://www.youtube.com/watch?v=h23q_E5lWqs).
+It is a masterclass in real-time 3D art. Note what grabs your attention.
+
+## Before next class
+
+1. Install **Blender 5.3 or newer** from [blender.org](https://www.blender.org/download/).
+   Apple Silicon Mac on macOS 13+ or a recent Windows/Linux PC. Intel Mac users,
+   use the lab machines.
+2. Complete the **kick-off survey** in D2L. Introduce yourself, your 2D/3D
+   experience, why you took this course, topics you care about, and any project
+   ideas.
+3. Take the **syllabus quiz** in D2L.
+
+## Key takeaways
+
+- A 3D scene is models, lights, and a camera.
+- Meshes are vertices, edges, and faces. GPUs draw triangles.
+- Animation is either authored (keyframes, mocap) or simulated (physics).
+- Real-time work is the same pipeline under a strict frame budget.
+- AI can speed up every step. You still judge and fix its output.
