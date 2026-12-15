@@ -1,0 +1,141 @@
+---
+title: F2 · Camera & Shot Language
+description: Cameras in Blender 5.3, focal length and distance, zoom vs dolly, depth of field, shot sizes, angles and moves, camera paths, cutting between cameras with markers, cameras in games and XR, and AI previs.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="F2" week={12} slides="f2-camera-shot-language.html" verified="2026-12-15" outcomes={[
+  'Place and frame cameras in Blender.',
+  'Choose focal length and distance on purpose.',
+  'Set depth of field and a rack focus.',
+  'Name shot sizes, angles, and moves and use them in a sequence.',
+  'Animate a camera on a path and cut between cameras.',
+]} />
+
+## Set up a camera
+
+| Action | Input |
+|---|---|
+| Add a camera | <kbd>Shift</kbd>+<kbd>A</kbd> › Camera |
+| Look through the active camera | <kbd>Numpad 0</kbd> |
+| Move camera to the current view | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Numpad 0</kbd> |
+| Make the selected camera active | <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd> |
+| Navigate while looking through it | <kbd>N</kbd> › View › Lock Camera to View |
+| Thirds and other guides | Camera data › Viewport Display › Composition Guides |
+
+## Lens and distance
+
+Blender's default sensor is 36 mm wide, so the horizontal angle of view is
+2·atan(18 / focal length).
+
+| Focal length | Angle of view | Feel |
+|---|---|---|
+| 18 mm | 90° | Wide, exaggerated depth |
+| 35 mm | 54° | Natural wide |
+| 50 mm | 40° | Blender default, neutral |
+| 85 mm | 24° | Portrait, flatter |
+| 200 mm | 10° | Telephoto, very flat |
+
+**Zoom** changes the focal length: everything scales together. **Dolly** moves the
+camera: near things grow faster than far things. A **dolly zoom** does both and keeps
+the subject the same size while the background stretches.
+
+## Depth of field
+
+<Steps>
+
+1. Select the camera. Camera data › **Depth of Field** on.
+2. **Focus on Object** = your subject (or an Empty).
+3. Lower **F-Stop** for more blur. It shows in Rendered view, in EEVEE and Cycles.
+4. Rack focus: animate the Empty between two subjects.
+
+</Steps>
+
+## Shot sizes, angles, moves
+
+| Shot | Use |
+|---|---|
+| Establishing | Where and when |
+| Full | Whole body, movement |
+| Medium | Knees or waist up, gesture and setting |
+| Close | Face, emotion |
+| Extreme close | One detail |
+| Up shot (low angle) | Subject feels powerful |
+| Down shot (high angle) | Subject feels small |
+| Over the shoulder | Conversation |
+| Two shot | Relationship |
+| Point of view | Through a character's eyes |
+
+| Move | What changes |
+|---|---|
+| Pan / Tilt | Camera turns in place, sideways / up-down |
+| Dolly | Camera moves toward or away |
+| Truck | Camera moves sideways |
+| Pedestal | Camera moves up or down |
+| Zoom | Focal length changes |
+
+## Camera on a path
+
+<Steps>
+
+1. <kbd>Shift</kbd>+<kbd>A</kbd> › Curve › **Path**. Shape it in Edit Mode.
+2. Camera: Constraints › **Follow Path**, Target = the path, **Animate Path**.
+3. Add **Track To**, Target = subject, Track Axis −Z, Up Y.
+4. Curve data › Path Animation › Frames sets the length. Ease it in the Graph Editor.
+
+</Steps>
+
+## Cut between cameras
+
+<Steps>
+
+1. Make the cameras: wide, medium, close.
+2. Timeline: <kbd>M</kbd> adds a marker at the cut frame.
+3. Select a camera, Marker › **Bind Camera to Markers** (<kbd>Ctrl</kbd>+<kbd>B</kbd>).
+4. Repeat for each cut. For longer edits use scene strips in the Video Sequencer.
+
+</Steps>
+
+<Thread kind="ai" title="Previs with shot vocabulary">
+
+1. Write a shot list with size, angle, lens, and move for each shot.
+2. Make one storyboard frame per shot with FLUX.2 klein.
+3. Make a short previs clip with an open video model (Wan 2.2 or LTX-2).
+4. Rebuild the shots in Blender with real cameras.
+5. Compare: video models often ignore lens and move words. Log what each got right.
+
+</Thread>
+
+<Thread kind="realtime" title="Cameras in games, sims, and XR">
+
+- **Cutscenes:** glTF exports cameras (vertical field of view) and their animation. Bake Follow Path and Track To first.
+- **Game cameras:** code-driven rigs such as Unity Cinemachine or Unreal Spring Arm turn shot rules into behavior.
+- **Depth of field** is a post-process effect in engines. Set it there.
+- **XR:** never move the user's view. Cut or fade, and guide attention with light, sound, and motion.
+- **Training sims:** POV for practice, over the shoulder for demonstration, wide for awareness.
+
+</Thread>
+
+## Practice
+
+A 10 to 15 second three-shot sequence with your character: one camera move on a path,
+one depth-of-field focus, cuts with markers. Submit the MP4, the shot list with AI
+storyboard frames, and your AI log.
+
+## Key takeaways
+
+- <kbd>Numpad 0</kbd> to look through, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Numpad 0</kbd> to place.
+- Focal length changes perspective; distance changes size.
+- Shot size and angle carry meaning.
+- Follow Path plus Track To for moves; markers for cuts.
+- In XR the user holds the camera.
+
+## References
+
+1. [Blender manual: Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html)
+2. [Blender manual: Follow Path constraint](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html)
+3. [Boords: 16 types of camera shots and angles](https://boords.com/blog/16-types-of-camera-shots-and-angles-with-gifs)
+4. [LTX: Best open source video generation models](https://ltx.io/blog/best-open-source-video-generation-models)

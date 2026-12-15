@@ -72,7 +72,7 @@ export const schedule: Week[] = [
     sessions: [ { code: 'E3', title: 'Character Animation & Export', slug: 'modules/e3-character-animation-export', deck: 'e3-character-animation-export' }, { code: 'E4', title: 'AI Motion & Retargeting', slug: 'modules/e4-ai-motion-retargeting', deck: 'e4-ai-motion-retargeting' } ],
     ai: 'Text-to-motion and video-to-motion, cleanup', realtime: 'Baked clips, root motion, glTF/FBX export' },
   { week: 12, start: '2027-04-05',
-    sessions: [ { code: 'F1', title: 'Cloth Simulation' }, { code: 'F2', title: 'Camera & Shot Language' } ],
+    sessions: [ { code: 'F1', title: 'Cloth Simulation', slug: 'modules/f1-cloth-simulation', deck: 'f1-cloth-simulation' }, { code: 'F2', title: 'Camera & Shot Language', slug: 'modules/f2-camera-shot-language', deck: 'f2-camera-shot-language' } ],
     ai: 'AI video previs', realtime: 'Baked cloth vs runtime cloth',
     due: 'Assignment 4: Run and jump' },
   { week: 13, start: '2027-04-12',

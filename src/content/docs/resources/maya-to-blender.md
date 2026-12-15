@@ -69,3 +69,13 @@ terms to Blender 5.x. Last verified 2026-12-14.
 | Bake Simulation | Pose › Animation › Bake Action |
 | Game Exporter | File › Export › glTF 2.0 or FBX |
 | Sculpting tools | Sculpt Mode |
+| nCloth › Create nCloth | Physics › Cloth |
+| nConstraint › Point to Surface | Cloth › Shape › Pin Group |
+| Create Passive Collider | Physics › Collision |
+| Nucleus wind | Force Field › Wind |
+| Create › Cameras › Camera | <kbd>Shift</kbd>+<kbd>A</kbd> › Camera |
+| Look Through Selected | <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd> |
+| Camera and Aim | Track To constraint |
+| Attach to Motion Path | Follow Path constraint |
+| Arnold camera depth of field | Camera › Depth of Field |
+| Sequencer (camera shots) | Markers › Bind Camera to Markers, or Video Sequencer scene strips |

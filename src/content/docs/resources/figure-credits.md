@@ -50,3 +50,11 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 |---|---|
 | Five poses of a walk | After Richard Williams, *The Animator's Survival Kit*, p. 108 |
 | Walk timing chart | Richard Williams walk chart, adapted by Jon Hurd, via [shepaintedher.weebly.com](https://shepaintedher.weebly.com/part-1-animations/posing-and-walk-cycle) |
+
+## F2 · Camera & Shot Language
+
+| Figure | Source |
+|---|---|
+| Shot size, angle, and camera move drawings | [Boords: 16 types of camera shots and angles](https://boords.com/blog/16-types-of-camera-shots-and-angles-with-gifs) |
+| Aperture and depth of field chart | [Capture the Atlas: Depth of field](https://capturetheatlas.com/depth-of-field-photography/) |
+| Zoom vs dolly hallway | [YouTube: zoom vs dolly](https://www.youtube.com/watch?v=R994JUx7PJ8) |
