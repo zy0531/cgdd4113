@@ -30,8 +30,8 @@ export const term = {
 export const schedule: Week[] = [
   { week: 1, start: '2027-01-11',
     sessions: [
-      { code: 'A1', title: 'Intro to 3D Modeling & Animation', slug: 'modules/a1-intro' },
-      { code: 'A2', title: 'Blender Basics', slug: 'modules/a2-blender-basics' },
+      { code: 'A1', title: 'Intro to 3D Modeling & Animation', slug: 'modules/a1-intro', deck: 'a1-intro' },
+      { code: 'A2', title: 'Blender Basics', slug: 'modules/a2-blender-basics', deck: 'a2-blender-basics' },
     ],
     ai: 'AI policy, AI use log, open-model licensing',
     realtime: 'Offline render vs real-time frame budget',
