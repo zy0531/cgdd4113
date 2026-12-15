@@ -1,0 +1,106 @@
+---
+title: E3 · Character Animation & Export
+description: Walk, run, and jump phases, the four key poses of a walk, animating a walk cycle in Blender 5.3 with copy and paste flipped, blocking to spline, in place vs root motion, and baking and exporting clips as glTF.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="E3" week={11} slides="e3-character-animation-export.html" verified="2026-12-15" outcomes={[
+  'Pose the four key poses of a walk.',
+  'Build a looping walk cycle with copy and paste flipped.',
+  'Move from blocking to spline to polish.',
+  'Choose in place or root motion.',
+  'Bake and export named clips for an engine.',
+]} />
+
+## Walk, run, jump
+
+| Motion | Defining feature |
+|---|---|
+| Walk | One foot always on the ground |
+| Run | A moment with both feet in the air |
+| Jump | Crouch, push, arc, land and absorb |
+
+## The walk
+
+Contact › Down › Passing › Up › Contact, then the same with the other foot [1].
+At 24 fps, a step every 12 frames is a good start.
+
+| Frame | Pose |
+|---|---|
+| 1, 13, 25 | Contact |
+| 4, 16 | Down (hips lowest) |
+| 7, 19 | Passing |
+| 10, 22 | Up (hips highest) |
+
+Hips turn with the front leg. Shoulders turn against it.
+
+## Animate a walk cycle
+
+<Steps>
+
+1. Animation workspace. Frame range 1–24, 24 fps.
+2. Frame 1: pose Contact. <kbd>A</kbd> select all controls, <kbd>I</kbd> key.
+3. Pose › Copy Pose (<kbd>Ctrl</kbd>+<kbd>C</kbd>).
+4. Frame 13: **Paste Pose Flipped** (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd>), key.
+5. Frame 25: paste the original pose (<kbd>Ctrl</kbd>+<kbd>V</kbd>), key. The loop closes.
+6. Add Down, Passing, and Up poses.
+7. Graph Editor: Channel › Add F-Curve Modifier › **Cycles**.
+
+</Steps>
+
+Block with Constant interpolation, add breakdowns, switch to Bézier (<kbd>T</kbd>),
+fix contacts, then offset arms, head, and spine for overlap. Save good poses as pose
+assets (Action Editor › Create Pose Asset). Hold <kbd>Ctrl</kbd> while applying one to flip it.
+
+## In place or root motion
+
+| | In place | Root motion |
+|---|---|---|
+| Who moves the character | Game code | The clip's root bone |
+| Risk | Foot slide if speed does not match stride | Needs the engine's root motion setting |
+| Engine setting | none | Unity Animator: Apply Root Motion. Unreal: Enable Root Motion |
+
+## Bake and export
+
+<Steps>
+
+1. Work on a copy of the file.
+2. Pose › Animation › **Bake Action**: Visual Keying on, Clear Constraints on, Bake Data: Pose.
+3. Name each action for the engine. Give it a fake user or push it down to the NLA.
+4. File › Export › glTF 2.0: Deformation Bones Only, Animation Mode **Actions**.
+5. Open the GLB in the glTF viewer and play every clip.
+
+</Steps>
+
+<Thread kind="ai" title="A clip checker script">
+
+Ask an assistant for a script that lists every action with its frame range, length
+in seconds, and whether it is saved. Extend it to check that the first and last
+poses match. It uses Action properties only, so it works in Blender 5.x.
+
+</Thread>
+
+<Thread kind="realtime" title="Clips for engines">
+
+- One action per clip: Idle, Walk, Run, Jump.
+- Loops: first frame equals last.
+- In place or root motion, agreed with the team.
+- Bake constraints and IK.
+- Same frame rate for every clip.
+
+</Thread>
+
+## Practice
+
+Animate a walk (24-frame loop), a run (16-frame loop with a flight phase), and a
+jump on your project character. Submit MP4 previews, the GLB with three named clips,
+and a glTF viewer screenshot.
+
+## References
+
+1. Williams, R. *The Animator's Survival Kit.* Faber and Faber, 2001, p. 108.
+2. [Blender manual: Pose Library](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/pose_library.html)
+3. [Blender manual: glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html)

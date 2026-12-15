@@ -1,0 +1,101 @@
+---
+title: E4 · AI Motion & Retargeting
+description: Text-to-motion with HY-Motion 1.0, video-to-motion with GVHMR and SAM 3D Body, SMPL to BVH, retargeting in Blender 5.3 with the Retarget extension or constraints, cleanup, consent, and licenses.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="E4" week={11} slides="e4-ai-motion-retargeting.html" verified="2026-12-15" outcomes={[
+  'Generate motion from text and from video.',
+  'Explain why retargeting is needed and what it copies.',
+  'Retarget a BVH clip onto your rig in Blender.',
+  'Clean foot slide, jitter, and dense keys.',
+  'Handle consent and model licenses.',
+]} />
+
+## Sources of motion
+
+Keyframing, mocap suits, clip libraries (Mixamo and others), video to motion, and
+text to motion. Every source ends with retarget, clean, bake, export.
+
+## The AI motion pipeline
+
+| Step | Tool | Output |
+|---|---|---|
+| Generate from text | HY-Motion 1.0 [1] | SMPL-H motion, 22 joints |
+| Generate from video | GVHMR [2], SAM 3D Body | World-grounded SMPL motion, per-frame body mesh |
+| Convert | an SMPL-to-BVH script | BVH |
+| Retarget | Retarget extension, or Copy Rotation constraints | An action on your rig |
+| Clean | Graph Editor, IK feet, NLA layers | A usable clip |
+| Export | Bake Action, glTF (E3) | A named clip in the GLB |
+
+| Model | GPU | License |
+|---|---|---|
+| HY-Motion 1.0 | 24 to 26 GB | Tencent community license, territory limits |
+| GVHMR | measure in testing | Research use |
+| SAM 3D Body | measure in testing | SAM license, gated access |
+| SMPL body model | none | Free for non-commercial use after registration |
+
+## Film for video to motion
+
+Whole body in frame, still camera, even light, fitted clothes, 30–60 fps, visible
+feet, and written consent from anyone on camera.
+
+## Retarget in Blender
+
+<Steps>
+
+1. File › Import › **Motion Capture (.bvh)**. Set Scale (many files are in cm) and turn on **Scale FPS**.
+2. Play the source skeleton. Check scale and facing direction.
+3. With the free **Retarget** extension (Blender 5.0+) [3]: choose source, target, and a preset bone map. Fix unmatched bones.
+4. Retarget and bake to a new action.
+5. Without the extension: Copy Rotation constraints bone by bone, then Bake Action.
+
+</Steps>
+
+Both rigs must share a rest pose (both T or both A). Copy rotations, not positions.
+Scale root travel by the leg-length ratio, or the feet slide.
+
+## Clean up
+
+| Problem | Fix |
+|---|---|
+| Foot slide | Key IK foot controls on contacts, scale root travel |
+| Jitter | Graph Editor › Key › Smooth › Butterworth Smooth |
+| Dense keys | Key › Decimate |
+| No style | Push poses, timing, and overlap by hand |
+| Hands, face, props | Keyframe them on a new NLA layer |
+
+## Hand-keyed or AI?
+
+Keyframe stylized motion, creatures, and hero shots. Use AI for crowds, background
+characters, everyday actions, and previs. Mix them: AI body, hand-keyed hands and face.
+
+<Thread kind="ai" title="Three walks compared">
+
+Make one walk from text, one from your own video, and compare both with your E3
+keyframed walk. Log the model, prompt or video, and cleanup time per clip.
+
+</Thread>
+
+<Thread kind="realtime" title="AI clips in engines">
+
+- Engines also retarget: Unity Humanoid avatars, Unreal IK Retargeter.
+- Decimate dense AI keys before export.
+- Trim to a clean loop.
+- Bake to deform bones and delete the source skeleton before export.
+
+</Thread>
+
+## Practice
+
+Submit a side-by-side MP4 of the three walks, the GLB with three clips, and your AI log.
+
+## References
+
+1. [HY-Motion 1.0 paper (arXiv 2512.23464)](https://arxiv.org/abs/2512.23464)
+2. [GVHMR package](https://pypi.org/project/gvhmr/)
+3. [Retarget extension](https://extensions.blender.org/add-ons/retarget/)
+4. [HY-Motion 1.0 repository](https://github.com/Tencent-Hunyuan/HY-Motion-1.0)

@@ -38,6 +38,7 @@ export default defineConfig({
             { label: 'B2 Guidelines & Topology', slug: 'modules/b2-modeling-guidelines-topology' },
             { label: 'B3 Retopology', slug: 'modules/b3-retopology' },
             { label: 'B4 Curves & NURBS', slug: 'modules/b4-curves-nurbs' },
+            { label: 'B5 Organic Character Modeling', slug: 'modules/b5-organic-character-modeling' },
           ] },
           { label: 'C · Look Development', items: [
             { label: 'C1 Lighting & Materials', slug: 'modules/c1-lighting-materials' },
@@ -48,6 +49,12 @@ export default defineConfig({
           { label: 'D · Animation', items: [
             { label: 'D1 Keyframes & Graph Editor', slug: 'modules/d1-keyframes-graph-editor' },
             { label: 'D2 Principles & Bouncing Ball', slug: 'modules/d2-animation-principles-bouncing-ball' },
+          ] },
+          { label: 'E · Character', items: [
+            { label: 'E1 Rigging & Skinning', slug: 'modules/e1-rigging-skinning' },
+            { label: 'E2 IK & Controls', slug: 'modules/e2-inverse-kinematics' },
+            { label: 'E3 Character Animation & Export', slug: 'modules/e3-character-animation-export' },
+            { label: 'E4 AI Motion & Retargeting', slug: 'modules/e4-ai-motion-retargeting' },
           ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },

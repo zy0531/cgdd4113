@@ -6,7 +6,7 @@ sidebar:
 ---
 
 Outside sources for figures and models in CGDD 4113 slides and lesson pages. All
-other figures, diagrams, and interactive demos were made for this course. Last updated 2026-12-14.
+other figures, diagrams, and interactive demos were made for this course. Last updated 2026-12-15.
 
 ## Models and screenshots used across lessons
 
@@ -43,3 +43,10 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 | Poly Haven download panel | [Poly Haven: Red Brick](https://polyhaven.com/a/red_brick) |
 | OpenGL vs DirectX normal maps | [Blender Stack Exchange: DirectX vs OpenGL normal maps](https://blender.stackexchange.com/questions/100017/directx-vs-opengl-normal-maps) |
 | Head with and without ambient occlusion | [ARVI Lab: Ambient occlusion](https://vr.arvilab.com/blog/ambient-occlusion) |
+
+## E3 · Character Animation & Export
+
+| Figure | Source |
+|---|---|
+| Five poses of a walk | After Richard Williams, *The Animator's Survival Kit*, p. 108 |
+| Walk timing chart | Richard Williams walk chart, adapted by Jon Hurd, via [shepaintedher.weebly.com](https://shepaintedher.weebly.com/part-1-animations/posing-and-walk-cycle) |

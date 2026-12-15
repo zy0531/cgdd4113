@@ -1,0 +1,127 @@
+---
+title: E1 · Rigging & Skinning
+description: Armatures and bones in Blender 5.3, building a skeleton by hand, binding with automatic weights, Weight Paint fixes, Rigify, AI auto-rigging with UniRig, and rigs for game engines.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="E1" week={10} slides="e1-rigging-skinning.html" verified="2026-12-15" outcomes={[
+  'Build and name a skeleton with .L and .R bones.',
+  'Bind a mesh with automatic weights.',
+  'Fix deformation with Weight Paint.',
+  'Generate a control rig with Rigify.',
+  'Compare a manual rig, Rigify, and an AI auto-rig.',
+]} />
+
+## A rig in three layers
+
+1. **Skeleton:** bones in a parent chain.
+2. **Skin:** vertex weights, one vertex group per deform bone.
+3. **Controls:** shapes animators grab. Deform bones stay hidden.
+
+A bone has a **head** (it rotates around this point), a **tail**, and a **roll**.
+Build in **Edit Mode** (the rest pose). Animate in **Pose Mode** (<kbd>Ctrl</kbd>+<kbd>Tab</kbd>).
+
+## Build a skeleton by hand
+
+<Steps>
+
+1. Apply scale on the mesh. <kbd>Shift</kbd>+<kbd>A</kbd> › Armature.
+2. <kbd>Tab</kbd> into Edit Mode. Object Data › Viewport Display › **In Front**.
+3. <kbd>E</kbd> extrudes connected bones: spine, chest, neck, head.
+4. With X-Axis Mirror on, <kbd>Shift</kbd>+<kbd>E</kbd> extrudes mirrored arms and legs.
+5. <kbd>F2</kbd> renames: `upper_arm.L`, `upper_arm.R`. Bend elbows and knees slightly forward.
+6. Select all, <kbd>Shift</kbd>+<kbd>N</kbd> recalculates roll.
+
+</Steps>
+
+## Bind with automatic weights
+
+<Steps>
+
+1. Object Mode: click the mesh, then <kbd>Shift</kbd>+click the armature (active).
+2. <kbd>Ctrl</kbd>+<kbd>P</kbd> › Armature Deform › **With Automatic Weights**.
+3. The mesh gets an Armature modifier and one vertex group per bone.
+4. Pose Mode: rotate each bone to test. <kbd>Alt</kbd>+<kbd>R</kbd> clears rotation.
+
+</Steps>
+
+| Parent option | Result |
+|---|---|
+| With Empty Groups | Groups created, no weights. Paint all of them yourself |
+| With Envelope Weights | Weights from bone envelopes |
+| With Automatic Weights | Weights from distance and shape. The usual start |
+
+## Weight Paint
+
+Select the armature, then <kbd>Shift</kbd>+click the mesh, and switch to **Weight Paint**.
+(The manual's route: armature in Pose Mode first, with Edit › Lock Object Modes off.)
+Pick a bone with <kbd>Ctrl</kbd>+click, or pick its vertex group.
+
+| Tool or command | Use |
+|---|---|
+| Draw | Weight 1 adds, 0 removes |
+| Blur | Softens joints |
+| Gradient | Even falloff along a limb |
+| Symmetry X | Paints both sides |
+| Weights › Limit Total (4) | Engines read at most 4 bones per vertex |
+| Weights › Normalize All | Weights add to 1 |
+
+| Problem | Fix |
+|---|---|
+| Candy wrapper (twisting wrist pinches) | Forearm twist bone, or Preserve Volume |
+| Weight bleed (wrong part moves) | Paint 0 on the wrong side |
+| Collapsed joint | More edge loops (B5), blur, corrective shape key |
+
+## Rigify
+
+<Steps>
+
+1. Preferences › Add-ons: enable **Rigify** (bundled with Blender).
+2. <kbd>Shift</kbd>+<kbd>A</kbd> › Armature › **Human (Meta-Rig)**. Scale it to the character.
+3. Edit Mode: move each joint into place, X-Axis Mirror on.
+4. Object Data › Rigify › **Generate Rig**.
+5. Hide the metarig. Parent the mesh to the new `rig` with Automatic Weights.
+
+</Steps>
+
+<Thread kind="ai" title="Who rigs better?">
+
+Rig the same character three ways: by hand, with Rigify, and with an AI
+auto-rigger. **UniRig** (open model, MIT license) predicts bones and weights for
+almost any shape. Mixamo is a free hosted option for humanoids. Bend the same five
+joints on each and log which one you would ship.
+
+</Thread>
+
+<Thread kind="realtime" title="Rigs for engines">
+
+- Count deform bones. Each one costs time on phones and XR.
+- Limit Total to 4 influences, then Normalize All.
+- glTF export: **Deformation Bones Only**.
+- Apply scale before binding.
+- Clear `.L` / `.R` names.
+- Pose, export, and check in the glTF viewer.
+
+</Thread>
+
+## Practice
+
+Rig your character by hand and with Rigify, and run an AI auto-rig on the same
+mesh. Submit the .blend, elbow and knee screenshots for each rig, and your AI log.
+
+## Key takeaways
+
+- A rig is a skeleton, a skin, and controls.
+- Mesh first, armature last, <kbd>Ctrl</kbd>+<kbd>P</kbd> › With Automatic Weights.
+- Fix bends with Weight Paint. Blur at joints.
+- Rigify gives a full control rig in minutes.
+- Engines want 4 influences and deform bones only.
+
+## References
+
+1. [Blender manual: Using vertex groups in Weight Paint](https://docs.blender.org/manual/en/4.5/sculpt_paint/weight_paint/usage.html)
+2. [Blender manual: Rigify](https://docs.blender.org/manual/en/latest/addons/rigging/rigify)
+3. [UniRig repository](https://github.com/VAST-AI-Research/UniRig)

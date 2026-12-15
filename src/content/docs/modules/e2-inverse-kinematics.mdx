@@ -1,0 +1,108 @@
+---
+title: E2 · Inverse Kinematics & Controls
+description: Forward vs inverse kinematics, pole targets, adding leg IK in Blender 5.3, joint limits, control shapes and bone collections, constraints for props and eyes, and IK in game engines.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="E2" week={10} slides="e2-inverse-kinematics-controls.html" verified="2026-12-15" outcomes={[
+  'Explain when to use FK and when to use IK.',
+  'Add an IK constraint with a pole target to a leg.',
+  'Limit joints the way real joints move.',
+  'Build controls with shapes, colors, and bone collections.',
+  'Bake IK for export and name engine-side IK options.',
+]} />
+
+## FK and IK
+
+| | Forward kinematics | Inverse kinematics |
+|---|---|---|
+| You set | Each joint angle | Where the end goes |
+| The solver finds | Where the end goes | The joint angles |
+| Good for | Swinging arms, tails, overlap | Feet on the floor, hands on a wall |
+
+A two-bone chain with both ends fixed can still swing its middle joint. A **pole
+target** picks the plane of the bend: in front of the knee, behind the elbow.
+
+## Add leg IK
+
+<Steps>
+
+1. Edit Mode: bend the knee slightly forward.
+2. From the ankle, <kbd>E</kbd> extrude a bone backward. <kbd>F2</kbd> name it `foot_ik.L`.
+3. <kbd>Alt</kbd>+<kbd>P</kbd> › Clear Parent on `foot_ik.L`.
+4. Pose Mode: click `foot_ik.L`, then <kbd>Shift</kbd>+click `shin.L` (active).
+5. <kbd>Shift</kbd>+<kbd>I</kbd> › To Active Bone.
+6. Bone Constraints: **Chain Length 2**, Pole Target = armature, Pole Bone = `knee_pole.L`.
+7. If the knee twists, set Pole Angle to −90° or 90°.
+
+</Steps>
+
+## Joint limits
+
+| Joint | Example | Axes |
+|---|---|---|
+| Hinge | Elbow, knee | 1 |
+| Condyloid | Wrist | 2 |
+| Ball and socket | Shoulder, hip | 3 |
+| Pivot | Forearm twist | 1 (twist) |
+| Saddle | Thumb | 2 |
+
+Bone Properties › Inverse Kinematics › Lock and Limit each axis, or add a Limit Rotation constraint.
+
+## Controls
+
+| Setting | Where |
+|---|---|
+| Custom shape | Bone Properties › Viewport Display › Custom Shape |
+| Bone color | Same panel. Left red, right blue, center gold |
+| Bone collections | Armature Data › Bone Collections. Hide DEF bones |
+| Lock channels | Padlocks in the <kbd>N</kbd> panel |
+| Reset a control | <kbd>Alt</kbd>+<kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd> |
+
+| Constraint | Use |
+|---|---|
+| Inverse Kinematics | Legs, arms, tails reaching a target |
+| Child Of | A prop switches from back to hand |
+| Damped Track | Eyes and head look at a target |
+| Limit Rotation | Stop a knee bending backward |
+| Copy Rotation | One control curls a finger |
+
+<Thread kind="ai" title="Script the second leg">
+
+Give the assistant your exact bone names and ask for a script that adds IK to
+`shin.R` with `foot_ik.R` and `knee_pole.R`. Check that angles are in radians,
+that target bones exist, and test in Pose Mode. Log what you had to fix.
+
+</Thread>
+
+<Thread kind="realtime" title="IK in engines">
+
+- IK constraints do not export. Bake to deform bones.
+- Engines run their own IK at play time: Unity's Two Bone IK constraint (Animation Rigging), Unreal's IK Rig.
+- Runtime IK plants feet on stairs and hands on doors.
+- Keep clear hand and foot end bones.
+- Controls and poles stay out of the export.
+
+</Thread>
+
+## Practice
+
+Add IK with pole targets to both legs, give controls shapes and colors, hide DEF
+bones, and pose a crouch, a reach, and a lunge. Submit the .blend and screenshots.
+
+## Key takeaways
+
+- FK rotates joint by joint. IK moves the end.
+- A pole target picks the bend direction.
+- The IK target bone has no parent in the leg chain.
+- Chain length 2 for a leg or arm.
+- Bake IK before export. Engines run their own.
+
+## References
+
+1. [Blender manual: IK Solver constraint](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html)
+2. [Unity Animation Rigging: Two Bone IK](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/constraints/TwoBoneIKConstraint.html)
+3. [Unreal Engine: IK Rig](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-ik-rig)

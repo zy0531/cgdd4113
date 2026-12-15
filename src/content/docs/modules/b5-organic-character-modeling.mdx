@@ -1,0 +1,126 @@
+---
+title: B5 · Organic Character Modeling
+description: Start a character by box modeling, sculpting, or AI generation. Reference and proportions, Mirror modifier, edge loops for deformation, sculpting with Remesh and Multires, retopo to a game mesh, hair cards, and an AI comparison.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="B5" week={9} slides="b5-organic-character-modeling.html" verified="2026-12-15" outcomes={[
+  'Choose box modeling, sculpting, or AI generation as a starting point.',
+  'Model half a character and mirror it with clipping.',
+  'Place edge loops where the body bends.',
+  'Sculpt detail with Remesh and Multiresolution.',
+  'Judge an AI-generated character for rigging.',
+]} />
+
+## Three starting points
+
+| Start | Best for | Watch out for |
+|---|---|---|
+| Box model | Game characters, clean loops from the start | Slow to get organic shapes |
+| Sculpt, then retopo | Organic detail, creatures, faces | Needs a retopo pass (B3) |
+| Generate with AI, then fix | Fast concepts, background characters | Fused fingers, no loops at joints, uneven sides |
+
+## Reference and proportions
+
+- Front and side views at the same scale and height.
+- **A-pose** (arms about 45° down) deforms the shoulders better than a T-pose. It is common for games.
+- Real scale: 1 Blender unit = 1 m. A person is about 1.7 to 1.8 m.
+
+| Style | Height in heads |
+|---|---|
+| Realistic | 7.5 |
+| Heroic | 8 |
+| Stylized | about 4 |
+| Chibi | 2 to 3 |
+
+## Box-model a base mesh
+
+<Steps>
+
+1. Block the torso, head, arms, and legs from boxes.
+2. <kbd>Tab</kbd> into Edit Mode, <kbd>Ctrl</kbd>+<kbd>R</kbd> a loop down the middle, delete the left half.
+3. Modifier Properties › Add Modifier › Generate › **Mirror**. Turn on **Clipping**.
+4. Extrude limbs with <kbd>E</kbd>. Add loops at joints with <kbd>Ctrl</kbd>+<kbd>R</kbd>.
+5. <kbd>Ctrl</kbd>+<kbd>2</kbd> adds a Subdivision Surface modifier to preview the smooth body.
+
+</Steps>
+
+## Edge loops for deformation
+
+| Area | Loops |
+|---|---|
+| Elbows, knees | 3 |
+| Shoulders, hips | 2 to 3, following the muscle |
+| Eyes | 2 to 3 rings |
+| Mouth | 3 rings, then a loop from nose to chin |
+| Flat areas | as few as needed for the silhouette |
+
+Keep quads where the mesh bends. Put poles (5-edge vertices) in flat spots.
+
+## Sculpting
+
+| Action | Input |
+|---|---|
+| Brush radius / strength | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> |
+| Smooth while held | <kbd>Shift</kbd> |
+| Invert (push in) | <kbd>Ctrl</kbd> |
+| Voxel size / remesh | <kbd>R</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd> |
+| Symmetry | Header › Symmetry › X |
+
+| Method | What it does | Use it for |
+|---|---|---|
+| Voxel Remesh | Rebuilds the mesh at even density | Big shape changes |
+| Dynamic Topology | Adds triangles under the brush | Horns, ears, spikes |
+| Multiresolution | Subdivides a clean base mesh | Detail you will bake to a normal map |
+
+Rig the clean game mesh, never the sculpt: sculpt › retopo (B3) › UV (C3) › bake (C4) › rig (E1).
+
+## Hair
+
+| Type | Built from | Use |
+|---|---|---|
+| Strand curves | Blender hair curves and Geometry Nodes | Renders, film |
+| Hair cards | Textured planes with alpha | Games, XR, phones |
+
+<Thread kind="ai" title="Generated vs hand-built">
+
+1. Generate the same character from a front-view image with Hunyuan3D 2.1 or TRELLIS.2.
+2. Inspect it: fingers, joint loops, symmetry, baked-in lighting.
+3. Use it as a sculpt and retopo a clean mesh on top.
+4. Bend the elbow on both versions. Compare time, triangle count, and deformation.
+5. Log the model, settings, and license.
+
+</Thread>
+
+<Thread kind="realtime" title="Character-ready mesh">
+
+- About 1.8 m tall, feet at Z = 0.
+- Triangle count within your device budget (R1).
+- Loops at every joint.
+- Mirror applied, no holes on the center seam.
+- Scale applied (<kbd>Ctrl</kbd>+<kbd>A</kbd>), normals recalculated.
+- Hair as cards. Eyes and teeth as separate parts.
+
+</Thread>
+
+## Practice
+
+Model your project character: base mesh with mirror and loops, sculpted detail
+with Multires, and an AI-generated comparison bent at the elbow. Submit the .blend,
+front and side wireframe screenshots, and your AI log in D2L.
+
+## Key takeaways
+
+- Box model for clean loops. Sculpt for organic detail.
+- Model half, mirror with Clipping on.
+- Add loops where the body bends.
+- Remesh for shape, Multires for detail you will bake.
+- AI characters still need retopo before they can move.
+
+## References
+
+1. [Blender 5.3 release notes: Sculpt, Paint, Texture](https://developer.blender.org/docs/release_notes/5.3/sculpt/)
+2. [Hunyuan3D 2.1 repository](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1)

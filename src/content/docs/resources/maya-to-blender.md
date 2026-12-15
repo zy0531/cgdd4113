@@ -58,3 +58,14 @@ terms to Blender 5.x. Last verified 2026-12-14.
 | Bind Skin | Parent with Automatic Weights |
 | nCloth / Bifrost / Bullet | Cloth / Mantaflow / Rigid Body |
 | Playblast | View › Viewport Render Animation |
+| Skeleton › Create Joints | Add › Armature, then <kbd>E</kbd> to extrude bones |
+| Mirror Joints | <kbd>Shift</kbd>+<kbd>E</kbd> with X-Axis Mirror, or Armature › Symmetrize |
+| Paint Skin Weights | Weight Paint mode |
+| Quick Rig / HumanIK | Rigify (Human Meta-Rig › Generate Rig) |
+| IK Handle (Rotate-Plane Solver) | IK bone constraint (<kbd>Shift</kbd>+<kbd>I</kbd>) with Chain Length and Pole Target |
+| Pole Vector constraint | IK constraint › Pole Target |
+| Set Preferred Angle | Bend the joint slightly in Edit Mode |
+| NURBS controller curves | Custom bone shapes |
+| Bake Simulation | Pose › Animation › Bake Action |
+| Game Exporter | File › Export › glTF 2.0 or FBX |
+| Sculpting tools | Sculpt Mode |
