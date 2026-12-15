@@ -8,6 +8,7 @@ const { code, week, slides, outcomes, verified } = Astro.props;
     <span class="li-code">{code}</span>
     <span>Week {week}</span>
     {slides && <a class="li-slides" href={url('slides/' + slides)} target="_blank" rel="noopener">Open slides ↗</a>}
+    {slides && <span class="li-pw">class password in D2L</span>}
     <span class="li-verified">Content last verified {verified}</span>
   </div>
   <div class="li-outcomes">
