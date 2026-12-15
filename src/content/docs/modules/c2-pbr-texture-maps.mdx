@@ -1,0 +1,158 @@
+---
+title: C2 · PBR Texture Maps
+description: Base color, roughness, metallic, normal, height, displacement, and ambient occlusion maps in Blender, color spaces, tiling, OpenGL vs DirectX normals, and ORM packing for real time.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+import { url as siteUrl } from '../../../components/util';
+
+<LessonInfo code="C2" week={5} slides="c2-pbr-texture-maps.html" verified="2026-12-14" outcomes={[
+  'Name the PBR maps and what each one controls.',
+  'Set the right color space for every map.',
+  'Connect a full map set in Blender and tile it.',
+  'Choose between bump, normal, and displacement.',
+  'Pack occlusion, roughness, and metallic into one ORM texture for real time.',
+]} />
+
+## Detail without polygons
+
+The course croissant has 1,990 triangles. All of its crust, shine, and flakes come
+from images. The C2 slides let you switch each map on and off on the same mesh.
+
+## The map family
+
+| Map | Color space | What it controls |
+|---|---|---|
+| Base Color | sRGB | The color with no light or shadow in it (also albedo, diffuse) |
+| Roughness | Non-Color | Black = glossy, white = rough |
+| Metallic | Non-Color | White = metal, black = not. Rarely in between |
+| Normal | Non-Color | Surface direction per pixel, stored as RGB |
+| Height / Bump | Non-Color | How high each pixel is |
+| Displacement | Non-Color | Height used to move real vertices |
+| Ambient Occlusion | Non-Color | Dark where light cannot reach |
+| Emission | sRGB | Parts that glow |
+| Alpha | Non-Color | Cut-outs: leaves, fences, hair cards |
+
+**Color vs Non-Color matters.** Read as sRGB, a roughness value of 0.5 becomes about
+0.21, so the surface turns too shiny and normal maps look broken. Set it on each
+Image Texture node: **sRGB** for Base Color and Emission, **Non-Color** for
+everything else.
+
+## Download a set
+
+Free CC0 sets: [Poly Haven](https://polyhaven.com/textures) and
+[ambientCG](https://ambientcg.com/).
+
+- **Normal (GL)** for Blender, glTF, Unity, and Godot. Skip DX.
+- **AO/Rough/Metal** (ARM) packs three maps in one image. Good for engines.
+- **JPG or PNG** for color, roughness, and normal. **EXR** for displacement.
+- **1k or 2k** is enough. 4k is for close-up film shots.
+
+## Hook them up in Blender
+
+<Steps>
+
+1. Turn on **Node Wrangler** in Preferences › Add-ons. It ships with Blender.
+2. In the Shader Editor, select the Principled BSDF.
+3. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> › select all the maps.
+4. Node Wrangler wires each map, sets color spaces, and adds Texture Coordinate
+   and Mapping nodes. Check every Color Space anyway.
+5. Change **Mapping › Scale** to tile the texture. Equal X and Y keep bricks square.
+
+</Steps>
+
+The finished graph: color, roughness, and normal (through a **Normal Map** node)
+into the Principled BSDF, and height through a **Displacement** node into the
+Material Output.
+
+## Bump, normal, displacement
+
+<figure class="shot">
+  <img src={siteUrl('images/c/bump_normal_disp_spheres.jpg')} alt="Four spheres: bump, normal, displacement, and all maps combined" loading="lazy" />
+  <figcaption>Bump, normal, displacement, and all three together.</figcaption>
+</figure>
+
+| | Bump | Normal | Displacement |
+|---|---|---|---|
+| Image | Gray height | RGB direction | Gray height |
+| What it does | Fakes light from height | Fakes light from a stored direction | Moves real vertices |
+| Silhouette | Unchanged | Unchanged | Changes |
+| Cost | Cheapest | Cheap. The game standard | Needs a dense mesh |
+
+- In Blender, **Material › Settings › Displacement** chooses Bump Only,
+  Displacement Only, or both (Cycles).
+- For real geometry that exports, use a Subdivision Surface plus a **Displace
+  modifier**, then bake back to a normal map (C4).
+
+### OpenGL vs DirectX normal maps
+
+The green channel is flipped. **OpenGL (Y+):** Blender, glTF, Unity, Godot.
+**DirectX (Y−):** Unreal and many asset stores. With the wrong type, bumps look like
+dents. Download `_nor_gl`, or invert the green channel.
+
+## Ambient occlusion and ORM
+
+<figure class="shot">
+  <img src={siteUrl('images/c/ao_head.jpg')} alt="A head without ambient occlusion, with ambient occlusion, and the extracted AO map" loading="lazy" />
+  <figcaption>Ambient occlusion darkens creases and gaps.</figcaption>
+</figure>
+
+Cycles computes ambient occlusion itself. Engines often need it as a baked map.
+glTF packs three maps into one **ORM** texture:
+
+| Channel | Map |
+|---|---|
+| R | Occlusion |
+| G | Roughness |
+| B | Metallic |
+
+In Blender, a **Separate Color** node splits the channels. AO exports through the
+**glTF Material Output** node group. Unity HDRP and URP pack their mask maps
+differently, so check your engine.
+
+<Thread kind="ai" title="Photo to material">
+
+1. Photograph a flat, evenly lit real surface.
+2. Run it through **CHORD** (Ubisoft La Forge, open weights, ComfyUI nodes). It
+   estimates base color, normal, height, roughness, and metalness.
+3. Inspect: shadows baked into the color? Seams when tiled? Plausible roughness?
+4. Compare with a scanned Poly Haven set of a similar surface.
+5. Export a GLB and open it in the checker.
+
+Commercial tools do the same from text prompts, for example Unity AI Material
+Generator and Adobe Substance 3D Sampler. Log the model, prompt, and fixes.
+
+</Thread>
+
+<Thread kind="realtime" title="Texture budget">
+
+- Count memory: four 2k maps are about 4 × 16 MB uncompressed on the GPU.
+- Pack ORM: three maps in one texture.
+- Normal maps in OpenGL format for glTF.
+- Non-Color on every data map.
+- Only Image Texture nodes export. Bake procedural nodes (C4).
+- 1k for props, 2k for hero assets, smaller for phones and the web.
+
+</Thread>
+
+## Practice: four bricks
+
+Use the Poly Haven **Red Brick** set on one wall, lit from the side:
+
+1. Color only.
+2. Add the height map through a **Bump** node.
+3. Swap in `_nor_gl` through a **Normal Map** node.
+4. Add a Subdivision Surface and displacement. Count the triangles.
+
+**Submit in D2L (Class Practice: Texture Maps):** all four in one labeled render.
+
+## Key takeaways
+
+- Maps put detail in images, not triangles.
+- sRGB for color you see. Non-Color for data.
+- Node Wrangler wires a full set in one shortcut.
+- Bump and normal fake light. Displacement moves geometry.
+- Normal maps come in OpenGL and DirectX flavors.
+- ORM packs three maps into one texture for real time.

@@ -1,0 +1,178 @@
+---
+title: C1 · Lighting & Materials
+description: Principled BSDF materials, the Shader Editor, EEVEE vs Cycles, Blender's light types, color temperature, HDRI world lighting, and three-point lighting.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+import { url as siteUrl } from '../../../components/util';
+
+<LessonInfo code="C1" week={5} slides="c1-lighting-materials.html" verified="2026-12-14" outcomes={[
+  'Tell a material from a texture.',
+  'Build common materials with the Principled BSDF.',
+  'Create, assign, and reuse materials in Blender.',
+  'Choose between EEVEE and Cycles, and set up a render.',
+  'Light a scene with point, sun, spot, area, HDRI, and emission lights.',
+  'Set up three-point lighting.',
+]} />
+
+## Material vs texture
+
+- A **material** (shader) decides how light behaves on a surface: metal, plastic, glass.
+- A **texture** (map) is an image plugged into one material input to add detail.
+
+<figure class="shot">
+  <img src={siteUrl('images/c/light_surface_paths.jpg')} alt="Light at a surface: diffuse scattering, glossy reflection, glossy refraction, and translucency" loading="lazy" />
+  <figcaption>Diffuse, reflection, refraction, translucency. Each Principled BSDF input controls one of these paths.</figcaption>
+</figure>
+
+This lesson covers materials and light. C2 covers texture maps.
+
+## The Principled BSDF
+
+Blender's **Principled BSDF** builds almost any material from a few inputs. Maya's
+equivalent is aiStandardSurface. Unity, Unreal, Godot, and glTF use the same
+metal/roughness ideas, so materials built this way survive export.
+
+| Input | What it does | Typical values |
+|---|---|---|
+| Base Color | The surface color, with no light or shadow in it | Any color |
+| Metallic | Metal or not | 0 or 1. Rarely in between |
+| Roughness | Sharp or blurry reflections | 0 = mirror, 1 = chalk |
+| Transmission | Light passes through | 1 for glass and water |
+| Coat | A clear layer on top | Car paint, lacquer |
+| Emission | The surface glows | Screens, LEDs |
+
+<figure class="shot">
+  <img src={siteUrl('images/c/shaders_compare_robots.jpg')} alt="The same robot with Unlit, Lambert, Half Lambert, Blinn-Phong, Toon, and PBR shaders" loading="lazy" />
+  <figcaption>The same model with six shaders, from unlit to PBR.</figcaption>
+</figure>
+
+Older shaders such as **Lambert** (matte only) and **Blinn/Phong** (a fake
+highlight) do not conserve energy, so they look wrong under new lighting. Use PBR.
+
+## Materials in Blender
+
+<Steps>
+
+1. Select the object. **Material Properties** tab › New.
+2. Edit it in the **Shading** workspace's **Shader Editor** (Maya: Hypershade).
+   <kbd>Shift</kbd>+<kbd>A</kbd> adds nodes. <kbd>F3</kbd> searches.
+3. One object can have several **material slots**. In Edit Mode, select faces,
+   pick a slot, and click **Assign**.
+4. Reuse a material by picking it from the list, or <kbd>Ctrl</kbd>+<kbd>L</kbd> ›
+   Link Materials from the active object.
+5. The number next to the material name counts its users. Click it to make a
+   single-user copy before you change a shared material.
+
+</Steps>
+
+## EEVEE, Cycles, and game engines
+
+| Renderer | How it works | Use for |
+|---|---|---|
+| **EEVEE** | Real-time rasterizer, like a game engine | Fast previews, stylized work, animatics. Seconds per frame |
+| **Cycles** | Path tracer that follows light bounces | Glass, caustics, realistic light. Minutes per frame |
+| **Game engine** | Must finish a frame in milliseconds | Bakes or approximates what Cycles traces |
+
+- Pick the engine in **Render Properties**. Switch the viewport to Rendered mode
+  (<kbd>Z</kbd>). <kbd>F12</kbd> renders a still.
+- Cycles: start with low samples plus denoising, then raise. In **Preferences ›
+  System**, choose your GPU.
+- Set the resolution in **Output Properties**.
+
+## Lights
+
+| Light | Maya | Notes | Use for |
+|---|---|---|---|
+| Point | Point | A bulb. Power in watts. Radius softens shadows | Lamps, candles |
+| Sun | Directional | Parallel rays. Only rotation matters. Angle softens shadows | Daylight |
+| Spot | Spot | A cone. Spot Size sets the width, Blend the soft edge | Stage, flashlight |
+| Area | Area | Rectangle, disk, or ellipse. Size matters a lot | Windows, softboxes |
+| World HDRI | Skydome | World › Color › Environment Texture | Realistic outdoor and studio light |
+| Emission | Mesh light | Emission Strength on any material | Screens, neon |
+
+**Bigger light, softer shadow.** The light-types demo in the C1 slides shows this
+for each type.
+
+### Color temperature
+
+| Kelvin | Looks like |
+|---|---|
+| 1900 K | Candle |
+| 2700 K | Home bulb |
+| 4000 K | Office |
+| 5500 K | Noon sun |
+| 6500 K | Overcast sky |
+| 10000 K | Blue sky in shade |
+
+Lower is warmer. Mix a warm key light with a cool fill for depth. Plug a
+**Blackbody** node (Kelvin) into a light's color, or pick the color by eye.
+
+### World lighting with an HDRI
+
+<Steps>
+
+1. Download a free CC0 HDRI from [Poly Haven](https://polyhaven.com/hdris). 2k is plenty.
+2. **World** tab › Color › **Environment Texture** › open the `.hdr` or `.exr`.
+3. Add a Mapping node and change its Z rotation to move the sun.
+4. Background **Strength** sets the brightness.
+5. **Render › Film › Transparent** keeps the light but hides the image.
+
+</Steps>
+
+## Three-point lighting
+
+| Light | Job | Setup |
+|---|---|---|
+| **Key** | The main light | Warm, about 45° to the side and above |
+| **Fill** | Lifts the shadows | Weaker, cooler, the other side |
+| **Rim** | Separates the object from the background | Behind, pointing at the edge |
+
+Turn the lights on one at a time to see what each one does. The C1 slides have an
+interactive version on the croissant.
+
+<Thread kind="ai" title="A light rig and a critique">
+
+1. Ask an AI assistant for a Blender Python script that places a three-point rig
+   around the selected object, with sizes and Kelvin values in comments.
+2. Read it, run it, render.
+3. Show the render to a vision model: "Critique this lighting against three-point
+   lighting rules."
+4. Change one thing at a time. Keep or reject each suggestion, and say why.
+
+AI scripts often guess light power badly. Blender lights are in watts. A 1000 W
+point light is normal for a room in Cycles. Log the prompt, the model, and what
+you kept.
+
+</Thread>
+
+<Thread kind="realtime" title="What travels to the engine">
+
+- **Principled BSDF plus image textures** is what glTF and engines read.
+- Transmission, coat, and emission export through glTF extensions. Check them in the viewer.
+- Point, spot, and sun lights can export to glTF. Area lights and the World do not.
+- Expect to rebuild lighting in the engine. Lights belong to the scene, not the asset.
+- Every real-time light with shadows costs frame time. Engines bake static light.
+- Preview in EEVEE. It is closer to the engine than Cycles.
+
+</Thread>
+
+## Practice: light a still life
+
+1. Import the croissant and light bulb from Poly Haven (links in D2L), plus your own objects.
+2. Make at least three materials: one metal, one rough, one glass or emissive.
+3. Light it with a three-point rig and render. Then light it with an HDRI and render again.
+
+**Submit in D2L (Class Practice: Lighting):** both renders, with the engine,
+samples, and render time for each.
+
+## Key takeaways
+
+- A material says how light behaves. A texture adds detail to one input.
+- The Principled BSDF covers most materials. Roughness does most of the work.
+- EEVEE is fast and engine-like. Cycles traces light for realism.
+- Bigger lights give softer shadows. Color temperature sets the mood.
+- Key, fill, rim: three lights, three jobs.
+- Lighting is rebuilt in the engine. Materials travel with the asset.

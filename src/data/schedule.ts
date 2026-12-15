@@ -47,7 +47,7 @@ export const schedule: Week[] = [
     sessions: [ { code: 'B3', title: 'Retopology', slug: 'modules/b3-retopology', deck: 'b3-retopology' }, { code: 'B4', title: 'Curves & NURBS', slug: 'modules/b4-curves-nurbs', deck: 'b4-curves-nurbs' } ],
     ai: 'Image-to-3D (TRELLIS.2, Hunyuan3D), then retopologize', realtime: 'Retopology to a triangle budget' },
   { week: 5, start: '2027-02-08',
-    sessions: [ { code: 'C1', title: 'Lighting & Materials' }, { code: 'C2', title: 'PBR Texture Maps' } ],
+    sessions: [ { code: 'C1', title: 'Lighting & Materials', slug: 'modules/c1-lighting-materials', deck: 'c1-lighting-materials' }, { code: 'C2', title: 'PBR Texture Maps', slug: 'modules/c2-pbr-texture-maps', deck: 'c2-pbr-texture-maps' } ],
     ai: 'AI PBR textures vs scanned maps', realtime: 'PBR that survives glTF export',
     due: 'Assignment 1: Hard-surface model; team sign-up' },
   { week: 6, start: '2027-02-15',

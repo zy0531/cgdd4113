@@ -39,6 +39,10 @@ export default defineConfig({
             { label: 'B3 Retopology', slug: 'modules/b3-retopology' },
             { label: 'B4 Curves & NURBS', slug: 'modules/b4-curves-nurbs' },
           ] },
+          { label: 'C · Look Development', items: [
+            { label: 'C1 Lighting & Materials', slug: 'modules/c1-lighting-materials' },
+            { label: 'C2 PBR Texture Maps', slug: 'modules/c2-pbr-texture-maps' },
+          ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },
       ],
