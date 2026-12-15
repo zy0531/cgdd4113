@@ -44,7 +44,7 @@ export const schedule: Week[] = [
     sessions: [ { code: 'B1', title: 'Polygon Modeling', deck: 'b1-polygon-modeling' }, { code: 'B2', title: 'Modeling Guidelines & Topology', deck: 'b2-modeling-guidelines-topology' } ],
     ai: 'Concept and reference images (FLUX.2 klein)', realtime: 'Triangle counts and the Statistics overlay' },
   { week: 4, start: '2027-02-01',
-    sessions: [ { code: 'B3', title: 'Retopology' }, { code: 'B4', title: 'Curves & NURBS' } ],
+    sessions: [ { code: 'B3', title: 'Retopology', deck: 'b3-retopology' }, { code: 'B4', title: 'Curves & NURBS', deck: 'b4-curves-nurbs' } ],
     ai: 'Image-to-3D (TRELLIS.2, Hunyuan3D), then retopologize', realtime: 'Retopology to a triangle budget' },
   { week: 5, start: '2027-02-08',
     sessions: [ { code: 'C1', title: 'Lighting & Materials' }, { code: 'C2', title: 'PBR Texture Maps' } ],
