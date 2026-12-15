@@ -41,7 +41,7 @@ export const schedule: Week[] = [
     ai: 'Audit an AI-generated mesh against a budget', realtime: 'Export GLB, view it on the web, build an LOD chain',
     due: 'R2 lab: room exported as GLB with LODs' },
   { week: 3, start: '2027-01-25',
-    sessions: [ { code: 'B1', title: 'Polygon Modeling', deck: 'b1-polygon-modeling' }, { code: 'B2', title: 'Modeling Guidelines & Topology' } ],
+    sessions: [ { code: 'B1', title: 'Polygon Modeling', deck: 'b1-polygon-modeling' }, { code: 'B2', title: 'Modeling Guidelines & Topology', deck: 'b2-modeling-guidelines-topology' } ],
     ai: 'Concept and reference images (FLUX.2 klein)', realtime: 'Triangle counts and the Statistics overlay' },
   { week: 4, start: '2027-02-01',
     sessions: [ { code: 'B3', title: 'Retopology' }, { code: 'B4', title: 'Curves & NURBS' } ],
