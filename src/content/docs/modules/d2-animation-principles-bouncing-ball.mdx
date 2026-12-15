@@ -1,0 +1,153 @@
+---
+title: D2 · Animation Principles & Bouncing Ball
+description: The twelve principles of animation, timing and spacing, anticipation, follow-through, arcs, the bouncing ball with weight and squash and stretch, a three-control ball rig in Blender, AI critique, and loopable clips.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="D2" week={9} slides="d2-animation-principles-bouncing-ball.html" verified="2026-12-15" outcomes={[
+  'Name the twelve principles and apply timing, spacing, arcs, and squash and stretch.',
+  'Show weight through timing in a bouncing ball.',
+  'Build a three-control ball rig with volume preservation.',
+  'Critique motion with reference, a peer, and an AI model.',
+  'Export a seamless loop as a glTF clip.',
+]} />
+
+## The twelve principles
+
+Disney animators Frank Thomas and Ollie Johnston described these in *The Illusion
+of Life* (1981). They still apply in 3D and in games.
+
+| Principle | In one line |
+|---|---|
+| Squash and stretch | Shape changes show weight and speed |
+| Anticipation | A small move before the big one |
+| Staging | One clear idea at a time |
+| Straight ahead and pose to pose | Animate in order, or key poses first |
+| Follow-through and overlapping action | Loose parts keep going, then settle |
+| Slow in and slow out | More frames near the poses |
+| Arcs | Natural motion follows curves |
+| Secondary action | Small actions that support the main one |
+| Timing | Frames per action set weight and mood |
+| Exaggeration | Push past real life so it reads |
+| Solid drawing | In 3D: clear silhouettes and volume |
+| Appeal | A design people want to watch |
+
+## Timing and spacing
+
+**Timing** is how many frames an action takes. **Spacing** is how far the object
+moves between frames. Ticks close together mean slow; far apart mean fast. Most
+natural motion starts and stops gently (slow in and slow out).
+
+In Blender, see the path with Object Properties › **Motion Paths** › Calculate. It
+updates as you edit keys.
+
+## The bouncing ball
+
+Weight comes from timing:
+
+| Ball | Falls | Bounces | Squash |
+|---|---|---|---|
+| Bowling ball | Fast | Few and low, stops soon | Almost none |
+| Tennis ball | Quick | Lively | Short and sharp |
+| Beach ball | Floaty | High, drifts | Big |
+
+Each bounce is lower and shorter than the last, so contacts come closer together.
+Film a real ball first and count the frames between contacts.
+
+### Squash and stretch
+
+| Moment | Shape |
+|---|---|
+| Top of the arc | Round |
+| Falling fast | Stretched along the motion |
+| Contact (1 frame) | Squashed, wider |
+| Leaving the ground | Stretched |
+| Next top | Round |
+
+Keep the volume: when the ball gets shorter, it gets wider.
+
+### Key the bounce in order
+
+<Steps>
+
+1. **Height:** Location Z, tops and contacts, heights shrinking.
+2. **Curves:** Graph Editor, Vector or broken handles at the contacts.
+3. **Travel:** Location X, two keys, slowing down at the end.
+4. **Squash:** on the squash control, keyed on the contact frames.
+5. **Roll:** rotation that matches the travel distance, then settle.
+
+</Steps>
+
+## Rig a ball
+
+Animate controls, never the mesh. Three controls, each with one job:
+
+| Control | Moves | Notes |
+|---|---|---|
+| Main | Location | The whole ball travels with it |
+| Squash | Scale Z | Pivot at the bottom of the ball. Maintain Volume constraint |
+| Rotate | Rotation | Pivot at the center of the ball |
+| Ball mesh | nothing | Child of Rotate |
+
+<Steps>
+
+1. <kbd>Shift</kbd>+<kbd>A</kbd> › Empty › Circle, three times. Name them Main,
+   Squash, and Rotate.
+2. Place Squash at the bottom of the ball and Rotate at its center.
+3. Parent in order: Ball › Rotate › Squash › Main. Select the child, then the parent,
+   <kbd>Ctrl</kbd>+<kbd>P</kbd> › Object (Keep Transform).
+4. On Squash, add a **Maintain Volume** constraint with Free axis Z.
+5. Lock the channels each control should not use (padlocks in the <kbd>N</kbd> panel).
+
+</Steps>
+
+<Thread kind="ai" title="A second pair of eyes">
+
+1. Render a viewport preview of your bounce.
+2. Ask a vision-language model to critique timing, arcs, squash, and weight. Give
+   frame numbers, not only the video.
+3. Have a classmate critique the same clip.
+4. Compare: which notes were right? What did the AI miss or invent?
+5. Fix the curves and log what you used.
+
+Models often judge single frames well and timing poorly. Your eye and your
+reference decide.
+
+</Thread>
+
+<Thread kind="realtime" title="Loops and clips">
+
+- An idle bounce loop: the last frame flows into the first.
+- Keep clips short. One bounce cycle can loop forever in an engine.
+- Constraints such as Maintain Volume do not export. Bake Action before glTF.
+- Squash is scale animation. glTF and engines play it fine.
+- Separate actions: `Ball_Drop`, `Ball_Idle`, `Ball_Roll`.
+- Check the loop in the glTF viewer: no pop at the seam.
+
+</Thread>
+
+## Practice: two balls, two weights
+
+1. **Heavy:** a bowling ball with few low bounces and a short squash. It rolls to a stop.
+2. **Light:** a beach ball with high, floaty bounces and a big squash. It drifts.
+3. **Loop:** one light-ball bounce as a seamless idle clip, exported as GLB.
+
+Use the rig. **Submit in D2L (Class Practice: Bouncing Ball):** MP4, Graph Editor
+screenshot, GLB, and your AI critique comparison.
+
+## Key takeaways
+
+- Timing sets weight. Spacing sets ease.
+- Anticipation, follow-through, and arcs make motion feel alive.
+- Heavy objects fall fast and settle soon. Light ones float.
+- Squash on contact, stretch with speed, keep the volume.
+- Animate controls, not meshes.
+- AI critique is a second opinion. Check it against reference.
+
+## References
+
+1. Thomas, F., and Johnston, O. *The Illusion of Life: Disney Animation.* Abbeville Press, 1981.
+2. [Blender manual: Maintain Volume constraint](https://docs.blender.org/manual/en/latest/animation/constraints/transform/maintain_volume.html)

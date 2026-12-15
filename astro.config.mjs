@@ -45,6 +45,10 @@ export default defineConfig({
             { label: 'C3 UV Unwrapping', slug: 'modules/c3-uv-unwrapping' },
             { label: 'C4 Texture Painting & Baking', slug: 'modules/c4-texture-painting-baking' },
           ] },
+          { label: 'D · Animation', items: [
+            { label: 'D1 Keyframes & Graph Editor', slug: 'modules/d1-keyframes-graph-editor' },
+            { label: 'D2 Principles & Bouncing Ball', slug: 'modules/d2-animation-principles-bouncing-ball' },
+          ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },
       ],

@@ -1,0 +1,187 @@
+---
+title: D1 · Keyframes & Graph Editor
+description: Keyframing in Blender 5.3, the Timeline and Dope Sheet, interpolation and handle types in the Graph Editor, F-Curve modifiers, frame rate, actions and glTF clips, AI-written keyframe scripts, and rendering an animation.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="D1" week={7} slides="d1-keyframes-graph-editor.html" verified="2026-12-15" outcomes={[
+  'Set, edit, and delete keys in Blender.',
+  'Retime animation in the Dope Sheet.',
+  'Shape motion with interpolation and handles in the Graph Editor.',
+  'Organize motion into named actions that export as glTF clips.',
+  'Render an animation as frames and as a video.',
+]} />
+
+## Four ways to make things move
+
+| Technique | How it works | In this course |
+|---|---|---|
+| Frame by frame | Draw or pose every frame | Background only |
+| Keyframing | Pose the important moments, the computer fills the rest | D1, D2, E3 |
+| Performance | Motion capture, now also from video or text | E4 |
+| Simulation | Physics computes the motion | F1, F3 |
+
+## Keys and in-betweens
+
+**Keys** are the poses that define a motion. **In-betweens** connect them. Each
+channel (Location Z, Rotation Y, a shape key, a light's power) has its own keys,
+and they do not need to line up.
+
+A typical workflow:
+
+1. Key the extremes.
+2. Add breakdowns between them.
+3. Shape the curves.
+4. Add secondary motion.
+
+Key only the channels that change. Fewer keys are easier to edit.
+
+## Setting keys in Blender
+
+| Action | Shortcut |
+|---|---|
+| Insert key on default channels | <kbd>I</kbd> (in the viewport) |
+| Choose a keying set | <kbd>K</kbd> |
+| Key one property | Hover it, press <kbd>I</kbd> |
+| Delete key on this frame | <kbd>Alt</kbd>+<kbd>I</kbd> |
+| Play / stop | <kbd>Space</kbd> |
+| Step one frame | <kbd>←</kbd> <kbd>→</kbd> |
+| Jump to next / previous key | <kbd>↑</kbd> <kbd>↓</kbd> |
+| Go to first frame | <kbd>Shift</kbd>+<kbd>←</kbd> |
+| Auto Keying | Record button in the Timeline |
+
+Property colors: **yellow** means a key on this frame, **green** means animated,
+**purple** means driven.
+
+## Dope Sheet
+
+The Dope Sheet shows keys as diamonds: rows are channels, columns are frames. It
+is where you fix timing.
+
+| Action | Shortcut |
+|---|---|
+| Move keys in time | <kbd>G</kbd> |
+| Scale timing | <kbd>S</kbd> |
+| Duplicate keys | <kbd>Shift</kbd>+<kbd>D</kbd> |
+| Key type (Keyframe, Breakdown, Extreme, Jitter) | <kbd>R</kbd> |
+| Switch to the Graph Editor | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> |
+
+## Graph Editor
+
+The Graph Editor shows each channel as a curve over time. The slope is the speed.
+
+| Menu | Option | Use |
+|---|---|---|
+| Interpolation (<kbd>T</kbd>) | Bézier | Smooth, eases in and out. Default |
+| | Linear | Constant speed: machines, loops, camera moves |
+| | Constant | Holds, then jumps: blocking |
+| Handle type (<kbd>V</kbd>) | Auto Clamped | Default. Flat at peaks, never overshoots |
+| | Vector | Points at neighbors: sharp corners, bounce contacts |
+| | Free / Aligned | Shape each side by hand |
+
+<kbd>Home</kbd> frames all curves. <kbd>N</kbd> shows exact key values. **Key › Blend**
+has sliders such as Ease and Blend to Neighbor.
+
+**The floating bounce.** With default Auto Clamped handles, every key eases in
+and out, so a bouncing ball slows down as it reaches the floor and looks like it
+floats. Select the contact keys and set them to **Vector**, or break the handles
+into a sharp V. The ball then speeds into the floor and slows at the top.
+
+### F-Curve modifiers
+
+In the Graph Editor sidebar (<kbd>N</kbd>) › Modifiers:
+
+- **Cycles:** repeats the curve. Idle bobs, wheels, walk loops. The first and last
+  keys must match for a clean loop.
+- **Noise:** random jitter on top of the curve. Camera shake, flicker.
+
+## Frame rate
+
+Set the frame rate first, in Output Properties › Format. Changing it later shifts
+your timing.
+
+| Frame rate | Typical use | Frame duration |
+|---|---|---|
+| 12 fps | Stylized, "on twos" | 83.3 ms |
+| 24 fps | Film | 41.7 ms |
+| 30 fps | Video | 33.3 ms |
+| 60 fps | Games | 16.7 ms |
+
+Game engines play clips by time, not by frame number.
+
+## Actions
+
+An **action** holds all the keys of one motion, such as "Bounce" or "Idle". Since
+Blender 4.4, actions have **slots**, so one action can hold keys for several
+objects [1]. Manage them in the Dope Sheet's **Action Editor**. Give actions you
+want to keep a fake user (shield icon), or Blender deletes unused ones on save.
+The **NLA** editor stacks and blends actions like clips.
+
+The glTF exporter writes each action as one named animation. Name actions the way
+the engine will call them: `Ball_Bounce`, `Ball_Idle`.
+
+## Render your animation
+
+<Steps>
+
+1. **Preview:** View › Viewport Render Animation.
+2. **Format:** resolution, frame range, and frame rate in Output Properties.
+3. **Frames first:** PNG sequence to a folder. A crash loses one frame, not the video.
+4. **Render:** <kbd>Ctrl</kbd>+<kbd>F12</kbd>.
+5. **Encode:** FFmpeg Video, MPEG-4 container, H.264. Or assemble frames in the Video Sequencer.
+
+</Steps>
+
+Use EEVEE for previews and most class work. Use Cycles with low samples and
+denoising for final shots.
+
+<Thread kind="ai" title="Keys from a script">
+
+1. Ask an assistant for a Blender Python script that keys a bouncing ball.
+2. Read it: units, frame numbers, which channels it keys.
+3. Run it and open the Graph Editor. The ball floats, because every key uses default handles.
+4. Fix the contact handles by hand, or ask the assistant again with a precise request.
+5. Log what the AI got wrong.
+
+Watch the API version. Blender 5.0 removed `Action.fcurves`, `Action.groups`, and
+`Action.id_root` [2]. F-curves now live in a channelbag for each slot, so older
+scripts that loop over `action.fcurves` fail.
+
+</Thread>
+
+<Thread kind="realtime" title="Clips for engines">
+
+- One action per clip, named for the engine.
+- Pick a frame rate early. Engines play clips by seconds.
+- Loops: first and last keys match, or use a Cycles modifier and bake.
+- glTF usually samples every frame on export. Keep clips short.
+- Drivers and constraints do not export. Bake them to keys: Object › Animation › Bake Action.
+- Check every clip in the glTF viewer before the engine.
+
+</Thread>
+
+## Practice: bounce, then fix it
+
+1. **Key it:** a ball dropped from 3 m, three bounces, 48 frames at 24 fps.
+2. **Fix it:** sharp contacts, smooth tops, shrinking heights in the Graph Editor.
+3. **Ship it:** an MP4 preview and a GLB with one named action.
+
+**Submit in D2L (Class Practice: Keyframes):** the MP4, a Graph Editor screenshot,
+and the GLB.
+
+## Key takeaways
+
+- Key the important poses. The computer fills the in-betweens.
+- The Dope Sheet edits timing. The Graph Editor edits motion.
+- Default Bézier keys ease in and out. Contacts need sharp handles.
+- Set the frame rate first. Engines play by time.
+- Actions are reusable clips, and glTF exports them by name.
+- AI scripts help, but check the API version and the curves.
+
+## References
+
+1. [Blender 4.4 release notes: Pipeline, Assets & I/O (slotted actions in glTF)](https://developer.blender.org/docs/release_notes/4.4/pipeline_assets_io/)
+2. [Blender 5.0 Python API change log](https://docs.blender.org/api/5.0/change_log.html)

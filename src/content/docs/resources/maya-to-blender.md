@@ -48,6 +48,11 @@ terms to Blender 5.x. Last verified 2026-12-14.
 | aiStandardSurface / Arnold | Principled BSDF / Cycles and EEVEE |
 | Skydome light | World › Environment Texture |
 | Set Key (S) | Insert Keyframe (<kbd>I</kbd>) |
+| Time Slider | Timeline |
+| Graph Editor tangents (Spline, Linear, Stepped, Break) | Interpolation (<kbd>T</kbd>) and handle types (<kbd>V</kbd>): Bézier, Linear, Constant, Vector, Free |
+| Squash deformer | Maintain Volume constraint on a scaled control, or Simple Deform modifier |
+| NURBS circle controllers | Empty › Circle, or custom bone shapes |
+| Trax Editor / Time Editor | Nonlinear Animation (NLA) editor |
 | Quick Rig / HumanIK | Rigify |
 | Joints, IK Handle, Pole Vector | Bones, IK constraint, Pole Target |
 | Bind Skin | Parent with Automatic Weights |
