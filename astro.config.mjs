@@ -32,6 +32,7 @@ export default defineConfig({
           { label: 'R · Real-Time', items: [
             { label: 'R1 Real-Time Assets', slug: 'modules/r1-real-time-assets' },
             { label: 'R2 Export & Check Lab', slug: 'modules/r2-export-check-lab' },
+            { label: 'R3 AI-to-Real-Time Studio', slug: 'modules/r3-ai-to-real-time-studio' },
           ] },
           { label: 'B · Modeling', items: [
             { label: 'B1 Polygon Modeling', slug: 'modules/b1-polygon-modeling' },
@@ -60,6 +61,7 @@ export default defineConfig({
         { label: 'F · Effects & Camera', items: [
             { label: 'F1 Cloth Simulation', slug: 'modules/f1-cloth-simulation' },
             { label: 'F2 Camera & Shot Language', slug: 'modules/f2-camera-shot-language' },
+            { label: 'F3 Dynamic Effects', slug: 'modules/f3-dynamic-effects' },
           ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },
       ],

@@ -58,3 +58,11 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 | Shot size, angle, and camera move drawings | [Boords: 16 types of camera shots and angles](https://boords.com/blog/16-types-of-camera-shots-and-angles-with-gifs) |
 | Aperture and depth of field chart | [Capture the Atlas: Depth of field](https://capturetheatlas.com/depth-of-field-photography/) |
 | Zoom vs dolly hallway | [YouTube: zoom vs dolly](https://www.youtube.com/watch?v=R994JUx7PJ8) |
+
+## F3 · Dynamic Effects
+
+| Figure | Source |
+|---|---|
+| Boat as splat, point cloud, and mesh | Rajeev Kulkarni, [Every Gaussian splat ends as a mesh](https://www.linkedin.com/pulse/every-gaussian-splat-ends-mesh-least-additive-rajeev-kulkarni-vk0ie/), LinkedIn |
+| Generated worlds grid | [World Labs: Marble](https://marble.worldlabs.ai/) |
+| Skinned splat avatars | [Gaussian-VRM, SUI 2025 demo](https://gaussian-vrm.github.io/) |

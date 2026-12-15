@@ -1,0 +1,113 @@
+---
+title: R3 · AI-to-Real-Time Studio
+description: A studio session that takes an AI-generated asset through audit, fixes, LODs, export, compression, engine import, and on-device profiling, ending with a before/after report (R-Lab).
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="R3" week={13} slides="r3-ai-to-real-time-studio.html" verified="2026-12-15" outcomes={[
+  'Audit an AI-generated asset against a device budget.',
+  'Fix it with retopology, UVs, baking, LODs, and one material.',
+  'Export and compress a GLB.',
+  'Profile it on the target device.',
+  'Report before and after numbers with an AI log.',
+]} />
+
+## The pass
+
+Generate › Audit › Fix › Export and compress › Profile › Report.
+
+## 1 · Generate
+
+| Stage | Open models |
+|---|---|
+| Concept | FLUX.2 klein (front view, plain background) |
+| Shape and texture | TRELLIS.2 or Hunyuan3D 2.1 |
+| Rig | UniRig, or Rigify by hand |
+| Motion | HY-Motion (text), GVHMR or SAM 3D Body (video) |
+
+See [Open AI models](/cgdd4113/resources/open-ai-models/) for hardware and licenses.
+
+## 2 · Audit
+
+| Check | How in Blender |
+|---|---|
+| Triangles vs budget | Viewport Overlays › Statistics |
+| Holes, bad edges | Edit Mode › Select › Select All by Trait › Non Manifold |
+| UVs | UV Editor: islands, stretch, wasted space |
+| Textures | Material slots and image sizes; look for painted-in shadows |
+| Scale and orientation | <kbd>N</kbd> › Item › Dimensions; forward axis |
+| Origin | Object › Set Origin |
+| Draw calls | Count materials |
+| License | Model card of each model you used |
+
+## 3 · Fix
+
+| Problem | Fix | Lesson |
+|---|---|---|
+| Too many triangles, messy topology | Remesh or manual retopo | B3 |
+| Bad UVs | New seams, pack with margin | C3 |
+| Detail lost after retopo | Bake normal, AO, color from high to low | C4 |
+| Distance views | LOD0 to LOD2 with Decimate, `_LOD` names | R1 |
+| Many materials | One ORM texture set | C2 |
+
+## 4 · Export and compress
+
+<Steps>
+
+1. Duplicate LOD0 twice, add Decimate (0.5 and 0.2) for LOD1 and LOD2.
+2. File › Export › glTF 2.0: GLB, Selected Objects, Apply Modifiers, WebP images, Draco compression.
+3. Optional: `npx @gltf-transform/cli inspect asset.glb` for stats.
+4. Optional: `npx @gltf-transform/cli optimize asset.glb asset_opt.glb --compress meshopt --texture-compress ktx2`.
+5. Check the file in the glTF viewer, then import into your engine. Confirm the importer reads the compression you chose.
+
+</Steps>
+
+## 5 · Profile
+
+| Measure | Target or tool |
+|---|---|
+| Frame time | 13.9 ms at 72 Hz, 11.1 ms at 90 Hz, 16.7 ms at 60 fps |
+| Draw calls | Unity Frame Debugger, Unreal `stat unit` |
+| Triangles on screen | Engine stats; confirm LOD switching |
+| Texture memory | Unity Profiler (Memory), Unreal `stat gpu`, OVR Metrics Tool on Quest |
+| Web | Browser performance panel |
+
+## R-Lab report template
+
+| | Before | After |
+|---|---|---|
+| Triangles (LOD0) | | |
+| Materials | | |
+| Texture memory (MB) | | |
+| GLB size (MB) | | |
+| Frame time on device (ms) | | |
+
+Measure with the same scene and camera both times.
+
+<Thread kind="ai" title="AI log">
+
+For each model: name and version, prompt or input, seed, settings, license, and
+what you had to fix by hand. Note how long each fix took.
+
+</Thread>
+
+<Thread kind="realtime" title="Done means">
+
+The GLB loads in the glTF viewer and your engine, the right LOD switches in, and the
+frame time on the device is within budget.
+
+</Thread>
+
+## Deliverable
+
+R-Lab in D2L: the GLB with LODs, the before/after table, engine and on-device
+screenshots, and the AI log. With consent, the GLB can go on the course showcase.
+
+## References
+
+1. [glTF Transform](https://gltf-transform.dev/)
+2. [Meta: Device-specific optimization (Quest 3)](https://developers.meta.com/vr/resources/device-optimization-comparison/)
+3. [Blender manual: glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html)

@@ -76,7 +76,7 @@ export const schedule: Week[] = [
     ai: 'AI video previs', realtime: 'Baked cloth vs runtime cloth',
     due: 'Assignment 4: Run and jump' },
   { week: 13, start: '2027-04-12',
-    sessions: [ { code: 'F3', title: 'Dynamics & Gaussian Splats' }, { code: 'R3', title: 'AI-to-Real-Time Studio' } ],
+    sessions: [ { code: 'F3', title: 'Dynamic Effects & Gaussian Splats', slug: 'modules/f3-dynamic-effects', deck: 'f3-dynamic-effects' }, { code: 'R3', title: 'AI-to-Real-Time Studio', slug: 'modules/r3-ai-to-real-time-studio', deck: 'r3-ai-to-real-time-studio' } ],
     ai: 'Full open-model pipeline, made real-time ready', realtime: 'Splats in engines; profiling lab', due: 'R-Lab: AI asset made real-time ready' },
   { week: 14, start: '2027-04-19',
     sessions: [ { code: 'PRJ2', title: 'Final Presentations (both days)' } ],

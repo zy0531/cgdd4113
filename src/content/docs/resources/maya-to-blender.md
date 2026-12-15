@@ -79,3 +79,11 @@ terms to Blender 5.x. Last verified 2026-12-14.
 | Attach to Motion Path | Follow Path constraint |
 | Arnold camera depth of field | Camera › Depth of Field |
 | Sequencer (camera shots) | Markers › Bind Camera to Markers, or Video Sequencer scene strips |
+| Fluids › 3D Container + Emitter | Quick Effects › Quick Smoke (Domain + Flow) |
+| Container Auto Resize | Domain › Adaptive Domain |
+| Bifrost Liquid | Quick Effects › Quick Liquid |
+| Bifrost Collider | Physics › Fluid › Effector |
+| Effects › Shatter | Cell Fracture extension |
+| Bullet Rigid Set / Passive | Rigid Body › Add Active / Add Passive |
+| Bullet Initially Sleeping | Rigid Body › Dynamics › Start Deactivated |
+| Arnold Gaussian Splat | File › Import (PLY, SPZ, glTF splats), point cloud type 3D Gaussian Splats |
