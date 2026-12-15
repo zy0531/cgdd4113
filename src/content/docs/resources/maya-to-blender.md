@@ -35,6 +35,15 @@ terms to Blender 5.x. Last verified 2026-12-14.
 | NURBS Extrude along path | Curve Bevel (Round or Object), Curve to Mesh node |
 | NURBS Loft | Bridge Edge Loops |
 | Convert NURBS to Polygons | Object › Convert › Mesh |
+| UV Editor / UV Toolkit | UV Editor (UV Editing workspace) |
+| Cut UV Edges | Mark Seam (<kbd>U</kbd> › Mark Seam) |
+| Sew UV Edges | Clear Seam, or Stitch (<kbd>V</kbd>) in the UV Editor |
+| Unfold | Unwrap (<kbd>U</kbd>): Angle Based, Conformal, Minimum Stretch |
+| Automatic Mapping | Smart UV Project |
+| Layout | Pack Islands |
+| Texel Density (Set) | Average Islands Scale, or the UniV add-on |
+| Checker Map | Image › New › Color Grid, Display Stretch overlay |
+| Transfer Maps | Cycles Bake, Selected to Active |
 | Hypershade | Shader Editor |
 | aiStandardSurface / Arnold | Principled BSDF / Cycles and EEVEE |
 | Skydome light | World › Environment Texture |

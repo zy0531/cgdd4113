@@ -1,0 +1,197 @@
+---
+title: C3 · UV Unwrapping
+description: Seams, islands, and the checker test in Blender 5.3, unwrap methods (Angle Based, Conformal, Minimum Stretch), seams on a character, texel density, packing and padding, mirrored UVs, UDIMs, and AI seam tools.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="C3" week={6} slides="c3-uv-unwrapping.html" verified="2026-12-14" outcomes={[
+  'Explain UVs, seams, and islands, and read a UV layout.',
+  'Unwrap hard-surface and organic models in Blender with little stretch.',
+  'Place seams on a character where the camera rarely looks.',
+  'Hold one texel density across an asset set.',
+  'Pack islands with enough margin for mipmaps.',
+]} />
+
+## What a UV map is
+
+A UV map gives every vertex a 2D position in the texture image, from 0 to 1.
+U runs across, V runs up. To lay a closed surface flat, you cut it along
+**seams**. Each connected flat piece is an **island** (Maya calls it a shell).
+The C3 slides open a cube into its cross layout so you can watch it happen.
+
+| Term | Meaning |
+|---|---|
+| UV | 2D coordinate of a vertex in the image, 0 to 1 |
+| Seam | An edge you cut so the surface can lie flat |
+| Island | One connected flat piece of the layout |
+| 0-1 square | The image. Islands outside it repeat the texture |
+| Texel density | Pixels per meter on the surface |
+| Margin (padding) | Empty pixels between islands |
+
+## The checker test
+
+Put a checker on the model before any real texture:
+
+- **Squares the same size everywhere:** even scale.
+- **Squares stay square:** no stretch.
+- **Letters read the right way:** islands are oriented.
+
+In Blender, make one with Image › New › Generated Type: **Color Grid**, and turn on
+**Overlays › Display Stretch** in the UV Editor (blue is good, red is stretched).
+
+## Unwrap in Blender
+
+<Steps>
+
+1. **Apply scale.** <kbd>Ctrl</kbd>+<kbd>A</kbd> › Scale. Unapplied scale skews every island.
+2. **Mark seams.** Edge select mode, pick an edge loop, <kbd>U</kbd> › Mark Seam.
+   Turn on UV › Live Unwrap while you work.
+3. **Unwrap.** <kbd>U</kbd> › Unwrap, then choose the method in the Adjust Last
+   Operation panel.
+4. **Check.** Checker image plus Display Stretch.
+5. **Pack.** In the UV Editor: UV › Average Islands Scale, then UV › Pack Islands.
+
+</Steps>
+
+Work in the **UV Editing** workspace: UV Editor on the left, 3D view on the right.
+
+### Unwrap methods
+
+| Method | Best for | Notes |
+|---|---|---|
+| Angle Based | Organic shapes, first try | The default. Keeps angles close to the 3D shape |
+| Conformal | Flat, boxy parts | Also angle-preserving, faster |
+| Minimum Stretch | Hard cases, fewer seams | New in Blender 4.3 [1]. Iterates to cut distortion. More iterations, better result, more time |
+
+### Quick projections
+
+| Tool | Use |
+|---|---|
+| Smart UV Project | Hard-surface props. Splits by angle into many islands |
+| Cube / Cylinder / Sphere Projection | Simple shapes, then clean up |
+| Project from View | Flat projection from the camera: decals, signs |
+| Lightmap Pack | Every face gets its own space. For a second UV map |
+| Follow Active Quads | Straightens a strip of quads to match one square face |
+
+### Useful UV Editor tools
+
+| Tool | Where | What it does |
+|---|---|---|
+| Seams from Islands | UV menu | Turns current island borders into seams |
+| Straighten | UV menu (vertex or edge selection) | Lines up a row of UVs |
+| Average Islands Scale | UV menu, <kbd>Ctrl</kbd>+<kbd>A</kbd> | Gives every island the same density |
+| Pack Islands | UV menu | Fits islands into 0-1 with a margin |
+| Pin | <kbd>P</kbd> | Holds selected UVs still during the next unwrap |
+| Stitch | <kbd>V</kbd> | Joins matching edges of two islands |
+
+## Seams on a character
+
+Cut where the camera rarely looks, and follow edge loops:
+
+- **Arm and hand:** along the underside of the arm, between the fingers.
+- **Leg:** the inner leg, around the hip.
+- **Torso:** around the shoulders and down the sides.
+- **Head:** up the back of the head, behind the ears.
+
+A good layout has a few large islands, oriented upright, with straight strips
+where possible. Give the face a little more space if it will be seen up close.
+
+## Texel density
+
+Texel density is pixels per meter. If a 0.6 m crate and a 1.6 m crate each get a
+full 1024 px texture, the small one is 2.7 times sharper. That wastes memory and
+looks wrong side by side. Match density by scaling islands, or by giving small
+objects a share of a shared texture.
+
+Teams pick a target and hold it. Common choices are about 512 px/m for most
+props and 1024 px/m for objects seen up close in first person. Blender has no
+built-in texel density readout. Free add-ons such as **UniV** add one.
+
+## Packing and padding
+
+Far away, the GPU reads smaller copies of each texture (mipmaps). Every level
+halves the resolution, and the gaps between islands shrink with it. When a gap
+falls under a pixel or two, colors leak across seams. Leave a margin, and let
+the baker or painter fill it with edge colors (dilation).
+
+| Texture size | Suggested margin |
+|---|---|
+| 512 | 2 to 4 px |
+| 1K | 4 px |
+| 2K | 8 px |
+| 4K | 16 px |
+
+In Pack Islands, a **Fraction** margin of about 0.004 gives 8 px at 2K.
+
+## Overlaps, mirroring, and UDIM
+
+**Mirrored UVs** stack the two halves of a symmetrical model on the same pixels,
+which doubles their density. Use a Mirror modifier with **Mirror U**. Bakes need
+unique UVs, so move one copy a full tile to the right (U + 1) while baking. It
+still reads the same pixels.
+
+**UDIM** spreads UVs across numbered tiles starting at 1001, ten per row, each
+with its own image. It is common in film and for hero assets. In Blender, create
+a tiled image with Image › New › **Tiled**. glTF and most game pipelines use one
+0-1 square per material, so split UDIM work into materials before export.
+
+<Thread kind="ai" title="Who cuts the seams?">
+
+1. Generate a model with **TRELLIS.2** or **Hunyuan3D 2.1**. Their UVs come from an
+   automatic chart tool, so expect many small islands.
+2. Put the checker on it. Count islands, find stretch, look for tiny scraps.
+3. Clear the seams and cut your own. Or try a research tool.
+4. Compare the two layouts: island count, seam length, stretch.
+5. Export a GLB and open it in the checker.
+
+Research to watch:
+**PartUV** cuts along semantic parts and reports fewer charts on AI-generated
+meshes [2]. **SeamGPT** and **SeamCrafter** predict artist-style seams [3][4].
+**MeshQuery** lets a vision-language model plan seams on production quad meshes [5].
+Log which tool you used and what you changed.
+
+</Thread>
+
+<Thread kind="realtime" title="UVs for engines">
+
+- Every seam splits vertices, so the engine's vertex count rises. Check
+  Statistics after unwrapping.
+- Hold one texel density across the asset set.
+- Leave about 4 px of margin per 1K.
+- Keep islands in 0-1 unless the texture tiles on purpose.
+- Static props in engines often need a second UV map for baked lighting. Use
+  Lightmap Pack, or let Unity or Unreal generate it on import.
+- glTF exports every UV map (`TEXCOORD_0`, `TEXCOORD_1`). UDIM tiles do not travel.
+
+</Thread>
+
+## Practice: unwrap three ways
+
+1. **Crate.** Smart UV Project, then fix it. Match texel density with a second,
+   smaller crate.
+2. **Barrel or mug.** One seam down the side, caps cut off, no stretch on the checker.
+3. **Your model.** A character or creature from earlier weeks. Hide the seams and
+   pack the layout.
+
+**Submit in D2L (Class Practice: UV):** checker screenshots, Display Stretch
+screenshots, the packed layout, and one GLB.
+
+## Key takeaways
+
+- UVs place every vertex on a flat image. Seams decide how it unfolds.
+- The checker shows stretch, scale, and direction at a glance.
+- Try Angle Based, Conformal, and Minimum Stretch. Keep the least stretch.
+- Hide seams where the camera rarely looks. Follow edge loops.
+- Hold one texel density. Leave margin for mipmaps.
+- Overlap only on purpose. Bakes need unique UVs.
+
+## References
+
+1. [Blender 4.3 release notes: Modeling & UV](https://developer.blender.org/docs/release_notes/4.3/modeling/)
+2. [PartUV: Part-Based UV Unwrapping of 3D Meshes (SIGGRAPH Asia 2025)](https://arxiv.org/abs/2511.16659)
+3. [SeamGPT](https://arxiv.org/abs/2506.18017)
+4. [SeamCrafter](https://arxiv.org/abs/2509.20725)
+5. [MeshQuery: Agentic Seam Planning for UV Parametrization](https://arxiv.org/abs/2610.02507)

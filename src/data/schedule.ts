@@ -51,7 +51,7 @@ export const schedule: Week[] = [
     ai: 'AI PBR textures vs scanned maps', realtime: 'PBR that survives glTF export',
     due: 'Assignment 1: Hard-surface model; team sign-up' },
   { week: 6, start: '2027-02-15',
-    sessions: [ { code: 'C3', title: 'UV Unwrapping' }, { code: 'C4', title: 'Texture Painting & Baking' } ],
+    sessions: [ { code: 'C3', title: 'UV Unwrapping', slug: 'modules/c3-uv-unwrapping', deck: 'c3-uv-unwrapping' }, { code: 'C4', title: 'Texture Painting & Baking', slug: 'modules/c4-texture-painting-baking', deck: 'c4-texture-painting-baking' } ],
     ai: 'AI texturing on student UVs', realtime: 'Texel density, texture memory, normal baking for LODs' },
   { week: 7, start: '2027-02-22',
     sessions: [ { code: 'MID', title: 'Midterm Exam' }, { code: 'D1', title: 'Keyframe Animation' } ],

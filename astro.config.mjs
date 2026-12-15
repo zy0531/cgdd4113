@@ -42,6 +42,8 @@ export default defineConfig({
           { label: 'C · Look Development', items: [
             { label: 'C1 Lighting & Materials', slug: 'modules/c1-lighting-materials' },
             { label: 'C2 PBR Texture Maps', slug: 'modules/c2-pbr-texture-maps' },
+            { label: 'C3 UV Unwrapping', slug: 'modules/c3-uv-unwrapping' },
+            { label: 'C4 Texture Painting & Baking', slug: 'modules/c4-texture-painting-baking' },
           ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },

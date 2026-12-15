@@ -1,0 +1,193 @@
+---
+title: C4 · Texture Painting & Baking
+description: Texture painting with layers and masks in Substance 3D Painter, Blender, and Ucupaint, stencils and decals, baking high-poly detail into normal and AO maps, cage distance, export for glTF, texture memory, and AI texturing.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="C4" week={6} slides="c4-texture-painting-baking.html" verified="2026-12-14" outcomes={[
+  'Paint textures with fill layers, paint layers, and masks.',
+  'Place stencils and decals that stay editable.',
+  'Bake normal and AO maps from a high-poly to a low-poly mesh.',
+  'Diagnose a bad bake and fix the cage or the mesh.',
+  'Export a texture set for glTF and estimate its GPU memory.',
+]} />
+
+## Painting in 3D
+
+When you paint on a model, every stroke lands in the UV image. Good UVs (C3) make
+painting easy. Painters project strokes in 3D, so a stroke flows across seams. The
+toy painter in the slides paints in UV space, so its strokes stop at seams.
+
+## Tools
+
+| Tool | Cost | Strengths |
+|---|---|---|
+| Adobe Substance 3D Painter 12 | Lab PCs. Adobe includes Substance 3D apps in many higher-ed Creative Cloud plans [1] | Layers, smart masks, bakers, export presets for engines. 12.1 added skew map painting for bakes [2] |
+| Blender Texture Paint | Free, built in | Paints directly into an image. One image at a time. Bakes in Cycles |
+| Ucupaint 3.0 | Free add-on | Layers, masks, and adjustment layers in Blender [3] |
+
+Blender 5.3 does not have a built-in texture layer system yet. Use Ucupaint at home
+if you do not have Substance.
+
+## Layers and masks
+
+A typical painted metal part, from bottom to top:
+
+| Layer | Type | Mask |
+|---|---|---|
+| Base metal | Fill | none |
+| Red paint | Fill | none |
+| Worn edges (metal shows through) | Fill | generated from curvature, plus hand painting |
+| Dirt in crevices | Fill | generated from ambient occlusion |
+
+- **Fill layer:** one material over the whole object. Change it later in one click.
+- **Paint layer:** freehand strokes for scratches, logos, hand-drawn detail.
+- **Mask:** black hides the layer, white shows it.
+- **Order:** top layers cover lower ones.
+
+Prefer fills plus masks. They stay editable when the art direction changes.
+
+## Stencils and decals
+
+- **Stencil:** an image held over the view. Paint passes through the white parts.
+  In Substance 3D Painter, hold <kbd>S</kbd> to move, rotate, and scale it. In Blender,
+  set the brush's Texture Mask mapping to **Stencil**.
+- **Decal:** a logo or label with alpha, projected onto the surface. Put it on a fill
+  layer with a mask so you can still move it.
+
+## Baking
+
+Baking copies detail from a heavy mesh into images for a light one. In the slides,
+a sci-fi panel with 204,800 triangles becomes 2 triangles plus a normal map that
+still reacts to light.
+
+### What a bake gives you
+
+| Map | Ships in the asset? | Used for |
+|---|---|---|
+| Normal | Yes | Surface detail from the high poly |
+| Ambient Occlusion | Often | Dark crevices, dirt masks |
+| Curvature | No | Edge wear masks |
+| Thickness | No | Thin parts: subsurface, leaves |
+| Position, World Normal | No | Gradients, top-down dust |
+| ID | No | One-click selection of parts |
+
+### Bake a normal map in Blender
+
+<Steps>
+
+1. Place the high poly and the low poly in the same spot. The low poly is UV
+   unwrapped, with no overlapping islands.
+2. In the low poly's material, add an **Image Texture** node with a new 2K image,
+   set to Non-Color. Leave it selected.
+3. Click the high poly, then <kbd>Shift</kbd>-click the low poly so it is active.
+4. Render Properties: engine **Cycles**. In **Bake**: Bake Type Normal,
+   **Selected to Active**, set **Extrusion** (or use a Cage object). Click Bake.
+5. Image › Save As. Blender does not save baked images for you.
+
+</Steps>
+
+In Substance 3D Painter: Texture Set Settings › **Bake Mesh Maps**, load the high-poly
+file, and match parts by name with the `_high` and `_low` suffixes.
+
+### Cage and ray distance
+
+The baker casts rays from a cage just outside the low poly, inward to find the high
+poly. Too short, and rays miss: holes and flat patches. Too long, and rays hit a
+nearby part: smears. Flat normals leave gaps at corners; smooth normals or a cage
+close them.
+
+### Reading a bad bake
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Holes, flat patches | Rays too short | Raise Extrusion or the cage |
+| Smears, stray shapes | Rays too long, hitting a nearby part | Shorten them or bake parts apart (explode) |
+| Wavy gradients | Low-poly shading | Smooth shade, support loops, Weighted Normal modifier |
+| Visible seams | Hard edge without a UV seam, or no margin | Seam at hard edges, add margin |
+| Skewed details | Floating parts bend with the surface | Skew map painting (Painter 12.1) or a cage |
+| Mirrored garbage | Overlapping UVs | Move copies out of 0-1 while baking |
+
+## Export
+
+| Texture | Color space | Notes |
+|---|---|---|
+| Base Color | sRGB | No lighting or shadow painted in |
+| Normal | Non-Color | OpenGL green for glTF, Unity, Godot. Unreal expects DirectX: tick Flip Green Channel |
+| ORM | Non-Color | AO, Roughness, Metal in R, G, B |
+| Emission | sRGB | Only if parts glow |
+
+- **Substance 3D Painter:** File › Export Textures, preset **glTF PBR Metal Roughness**.
+  Unity and Unreal presets exist too.
+- **Blender:** connect the maps to Principled BSDF. The glTF exporter combines
+  roughness and metal into one image.
+
+Open the GLB in the course checker before you hand it in.
+
+## Texture memory
+
+GPU memory depends on resolution and format, not file size. A small PNG still
+unpacks to full size on the GPU.
+
+| Size | Uncompressed RGBA8 + mipmaps | BC7 or ASTC 4×4 + mipmaps |
+|---|---|---|
+| 1K | 5.3 MB | 1.3 MB |
+| 2K | 21.3 MB | 5.3 MB |
+| 4K | 85.3 MB | 21.3 MB |
+
+Multiply by the number of maps. KTX2 (Basis Universal) files stay compressed on
+the GPU after loading.
+
+<Thread kind="ai" title="A first coat of paint">
+
+1. Start from your unwrapped low poly (C3) and one reference image.
+2. Run **Hunyuan3D-Paint 2.1**. It generates base color, metallic, and roughness maps
+   for a mesh and needs about 21 GB of GPU memory [4]. TRELLIS.2 also textures its
+   own meshes.
+3. Inspect: are shadows baked into the color? Are there seams? Did it keep your UVs
+   or make new ones?
+4. Import the result as a fill layer. Mask and paint over the problems.
+5. Export an ORM GLB and compare it with a hand-painted version.
+
+Log the model, the reference image, and every fix.
+
+</Thread>
+
+<Thread kind="realtime" title="Texture budget">
+
+- Add up texture memory for the whole asset. Most props need 1K or 2K, not 4K.
+- Ship KTX2 in GLB, or let the engine compress to BC7 or ASTC.
+- At least 8 px of dilation at 2K, or seams show at a distance.
+- One bake serves every LOD. LOD1 and LOD2 reuse the LOD0 maps.
+- One material and one texture set per asset when you can: fewer draw calls.
+
+</Thread>
+
+## Practice: bake and paint one asset
+
+1. **Bake** normal and AO from a high-poly version onto your unwrapped low poly.
+2. **Paint** at least three layers, two masks, and one stencil or decal.
+3. **Ship** 2K maximum, ORM packed, as a GLB that passes the checker. Note its
+   texture memory.
+
+**Submit in D2L (Class Practice: Texturing):** before and after renders, a
+screenshot of the layer stack, and the GLB. If you used AI texturing, add your log.
+
+## Key takeaways
+
+- Painting in 3D writes pixels into the UV image.
+- Fill layers plus masks stay editable. Paint layers add the hand-made touch.
+- Baking moves high-poly detail into maps for a light mesh.
+- Cage distance: too short leaves holes, too long grabs the wrong part.
+- Texture memory, not file size, is the real-time cost.
+- AI gives a first coat. You inspect it, fix it, and log it.
+
+## References
+
+1. [Adobe: Substance 3D for education](https://www.adobe.com/products/substance3d)
+2. [Substance 3D Painter 12.1 release notes](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/version-12-1)
+3. [Ucupaint 3.0 (Digital Production)](https://digitalproduction.com/2026/11/03/ucupaint-3-blender-texture-painting/)
+4. [Hunyuan3D 2.1 repository](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1)
