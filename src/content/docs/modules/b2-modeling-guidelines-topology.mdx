@@ -1,0 +1,137 @@
+---
+title: B2 · Modeling Guidelines & Topology
+description: Habits of good modelers, real scale and references, the modifier stack, origins and instances, and topology from n-gons to edge flow and normals.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+
+<LessonInfo code="B2" week={3} slides="b2-modeling-guidelines-topology.html" verified="2026-12-14" outcomes={[
+  'Block out big shapes, then add detail in passes.',
+  'Model at real scale from straight-on reference images.',
+  'Keep a model editable with modifiers, origins, and linked copies.',
+  'Tell good topology from bad: tris, quads, n-gons, poles, edge flow.',
+  'Find and fix flipped normals.',
+]} />
+
+## Six habits of good modelers
+
+1. **Big shapes first.** Block out with primitives.
+2. **Detail in passes.** Large, then medium, then small.
+3. **Real scale and reference.** 1 unit = 1 meter, photos from every side.
+4. **Stay editable.** Modifiers, and low poly as long as you can.
+5. **Reuse geometry.** Instances, Mirror, Array.
+6. **Clean surface.** Good topology, normals out.
+
+Adapted from CG Cookie, "6 Principles of Great 3D Modeling."
+
+### Detail in passes
+
+- **Primary:** the silhouette, readable from across the room.
+- **Secondary:** parts that explain what it is (slots, a lever, a knob).
+- **Tertiary:** bevels, feet, vents. Often a texture instead.
+
+Finish each pass on the whole object before the next.
+
+## Real scale and references
+
+Blender's unit is the meter, the same as Unity and glTF. Check sizes in
+<kbd>N</kbd> › Item › Dimensions. Thick parts and big bevels make real objects look
+like toys.
+
+1. Photograph the object straight on: front, side, top.
+2. <kbd>Numpad 1</kbd> for the front view, then <kbd>Shift</kbd>+<kbd>A</kbd> › Image › Reference.
+3. Scale the image so a known part matches its real size.
+4. Line up the side view at the same heights.
+5. Check often in perspective. Tracing only in ortho flattens the form.
+
+## Stay editable: the modifier stack
+
+Blender has **no construction history**. Maya records every step and you delete
+history to clean up. Blender edits the mesh directly, so modifiers are how you keep
+steps you might change. A typical stack is Mirror › Bevel › Subdivision Surface on
+a base mesh of a few hundred faces. Apply a modifier (<kbd>Ctrl</kbd>+<kbd>A</kbd>
+over it) only when final. The GLB exporter can apply them for you.
+
+## Origins and linked copies
+
+- **Put the origin where it pivots.** A door's origin goes at the hinge. A prop's
+  origin goes at its base so it drops onto any floor. Object › Set Origin, or
+  Options › Affect Only › Origins.
+- **Linked copies** (<kbd>Alt</kbd>+<kbd>D</kbd>) share one mesh: edit one, all
+  change. Plain copies (<kbd>Shift</kbd>+<kbd>D</kbd>) are independent. Linked
+  copies save memory, and engines can draw them in one batch. Vary rotation and
+  materials so repeats do not look stamped.
+
+## Topology
+
+| Face | Sides | Use |
+|---|---|---|
+| Triangle | 3 | What the GPU draws. Fine in the final game mesh |
+| Quad | 4 | What you model with. Loops, subdivision, bending all work |
+| N-gon | 5+ | OK on flat caps that never bend. Risky anywhere else |
+
+- **N-gons pinch** under Subdivision Surface. Find them with Select › Select All by
+  Trait › Faces by Sides, greater than 4.
+- **Holding loops** close to a corner keep it sharp when smoothed. Also try a Bevel
+  modifier or edge crease (<kbd>Shift</kbd>+<kbd>E</kbd>).
+- **Poles** are vertices with 3 or 5+ edges, where edge flow turns. They are normal.
+  Put them on flat areas that do not bend or catch highlights.
+- **Edge flow follows how it bends.** Rings should wrap around a limb, with extra
+  loops at joints. One loop at an elbow folds flat. Three to five keep it round.
+
+### Normals
+
+Turn on **Overlays › Face Orientation**: blue faces point out, red faces point in.
+Engines use backface culling, so inside-out faces disappear. Fix them: select all,
+<kbd>Shift</kbd>+<kbd>N</kbd>.
+
+### Model in quads, ship in triangles
+
+Quads to triangles is easy (<kbd>Ctrl</kbd>+<kbd>T</kbd>, or automatic on export).
+Triangles to quads is hard: <kbd>Alt</kbd>+<kbd>J</kbd> tries, but usually you
+retopologize (B3). Budgets are in triangles.
+
+## Team activity: what is good topology?
+
+In 10 minutes with your neighbors, find one good mesh and one bad mesh. Define good
+topology in one line and add one slide to the shared deck. You may ask an AI
+assistant. Check its answer against a real wireframe before you share it.
+
+<Thread kind="ai" title="Grade a generated mesh">
+
+Generate one prop (image to 3D, TRELLIS.2 or the lab demo). Grade it with today's
+rules:
+
+| Check | Result |
+|---|---|
+| Triangles | |
+| Quads / n-gons | |
+| Edge loops you can select | |
+| Normals out | |
+| Real-world size | |
+| Would it bend well? | |
+
+Next week (B3) you retopologize it.
+
+</Thread>
+
+<Thread kind="realtime" title="Before you export">
+
+- Dimensions match the real object.
+- Origin at the base or the hinge.
+- No n-gons on curved or bending areas.
+- Face Orientation all blue.
+- Repeats are linked copies.
+- Exports as GLB and passes the checker.
+
+</Thread>
+
+## Key takeaways
+
+- Block out big shapes, then detail in passes.
+- Model at real scale from straight-on references.
+- Modifiers keep models editable. Apply last.
+- Quads for modeling, triangles for the engine, n-gons only on flat caps.
+- Holding loops sharpen edges. Poles go where nothing bends.
+- Normals point out, or faces vanish in the engine.

@@ -26,6 +26,15 @@ terms to Blender 5.x. Last verified 2026-12-14.
 | Duplicate Special | Array modifier, linked duplicate (<kbd>Alt</kbd>+<kbd>D</kbd>) |
 | Multi-Cut / Insert Edge Loop | Knife (<kbd>K</kbd>) / Loop Cut (<kbd>Ctrl</kbd>+<kbd>R</kbd>) |
 | Quad Draw | Poly Build tool + face snapping |
+| Make Live | Snap To › Face Project + Shrinkwrap modifier |
+| Remesh / Retopologize | Voxel Remesh / QuadriFlow Remesh |
+| Smooth Preview (3) / Smooth | Subdivision Surface modifier, live / applied |
+| Combine / Booleans | Join (<kbd>Ctrl</kbd>+<kbd>J</kbd>) / Boolean modifier |
+| Delete Edge | Dissolve Edges (<kbd>Ctrl</kbd>+<kbd>X</kbd>) |
+| NURBS Revolve | Screw modifier or Spin tool |
+| NURBS Extrude along path | Curve Bevel (Round or Object), Curve to Mesh node |
+| NURBS Loft | Bridge Edge Loops |
+| Convert NURBS to Polygons | Object › Convert › Mesh |
 | Hypershade | Shader Editor |
 | aiStandardSurface / Arnold | Principled BSDF / Cycles and EEVEE |
 | Skydome light | World › Environment Texture |

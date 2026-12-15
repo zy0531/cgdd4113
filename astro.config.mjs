@@ -29,6 +29,16 @@ export default defineConfig({
             { label: 'A1 Intro to 3D Modeling & Animation', slug: 'modules/a1-intro' },
             { label: 'A2 Blender Basics', slug: 'modules/a2-blender-basics' },
           ] },
+          { label: 'R · Real-Time', items: [
+            { label: 'R1 Real-Time Assets', slug: 'modules/r1-real-time-assets' },
+            { label: 'R2 Export & Check Lab', slug: 'modules/r2-export-check-lab' },
+          ] },
+          { label: 'B · Modeling', items: [
+            { label: 'B1 Polygon Modeling', slug: 'modules/b1-polygon-modeling' },
+            { label: 'B2 Guidelines & Topology', slug: 'modules/b2-modeling-guidelines-topology' },
+            { label: 'B3 Retopology', slug: 'modules/b3-retopology' },
+            { label: 'B4 Curves & NURBS', slug: 'modules/b4-curves-nurbs' },
+          ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },
       ],

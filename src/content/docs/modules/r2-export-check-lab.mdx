@@ -1,0 +1,111 @@
+---
+title: R2 · Export & Check Lab
+description: Prepare a Blender scene, export a GLB with the right settings, check it in the browser and an engine, and build an LOD chain.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="R2" week={2} slides="r2-export-check-lab.html" verified="2026-12-14" outcomes={[
+  'Prepare objects for export: origins, applied transforms, names, normals.',
+  'Export a GLB with the settings that matter.',
+  'Check triangles, size, and texture memory before trusting a file.',
+  'Import the file into Unity, Unreal, or Godot at the right scale.',
+  'Build and compare a three-level LOD chain.',
+]} />
+
+## Today's path
+
+Your A2 room (`.blend`) › prep › export `room.glb` › check in the browser › open
+in your engine. Then make an LOD chain for one object and compare file sizes.
+
+## Prep before you export
+
+| Step | How | Why |
+|---|---|---|
+| Origin at the base | Object › Set Origin, or snap the 3D cursor first | Objects sit on the floor in the engine |
+| Apply transforms | <kbd>Ctrl</kbd>+<kbd>A</kbd> › All Transforms | Scale reads 1, so physics and LOD sizes are right |
+| Clear names | <kbd>F2</kbd> | Names arrive in the engine and in teammates' scenes |
+| Normals out | Overlays › Face Orientation. Red faces: <kbd>Shift</kbd>+<kbd>N</kbd> | Inside-out faces vanish in engines |
+
+## Export settings
+
+**File › Export › glTF 2.0 (.glb/.gltf)**
+
+| Setting | Value | Why |
+|---|---|---|
+| Format | glTF Binary (.glb) | Mesh, textures, and data in one file |
+| Include › Limit to | Selected Objects | Export only what you picked |
+| Transform | +Y Up | Turns Blender's Z-up into glTF's Y-up |
+| Data › Mesh | Apply Modifiers, UVs, Normals | Bakes Mirror, Bevel, Subdivision |
+| Data › Material › Images | WebP | Much smaller. Use JPEG/PNG if your engine rejects WebP |
+| Data › Compression | Draco | Smaller mesh data |
+
+## Check it
+
+<Steps>
+
+1. Open the **GLB checker** on R2 slide 6 and drag your file onto it. The file
+   stays on your computer. It reports file size, triangles, draw cost, texture
+   memory, size in meters, animation, and extensions.
+2. Is a chair about 1 m tall? Is anything flagged orange?
+3. Open it in your engine.
+   - **Unity 6:** add the glTFast package, then drag the GLB into Assets. Or export FBX.
+   - **Unreal 5:** drag the GLB or FBX into the Content Browser. Interchange imports both.
+   - **Godot 4:** copy the GLB into the project folder. It imports on its own.
+4. Drop in a 1 m cube next to it. Does your chair match a real chair?
+
+</Steps>
+
+## Build an LOD chain
+
+<Steps>
+
+1. Duplicate the finished chair twice (<kbd>Shift</kbd>+<kbd>D</kbd>).
+2. Add a **Decimate** modifier (Collapse). Ratio 0.5 on the first copy, 0.25 on the second.
+3. Look at the silhouette from far away. Keep what shapes the outline.
+4. Name them `Chair_LOD0`, `Chair_LOD1`, `Chair_LOD2`.
+5. Export all three in one GLB or FBX.
+
+</Steps>
+
+Hand retopology (B3) gives cleaner LODs for things that bend.
+
+## Comparison table
+
+Copy this table into your submission and fill it in as you go.
+
+| File | Triangles | File size | Looks OK at |
+|---|---|---|---|
+| `room.glb`, JPEG/PNG textures | | | |
+| `room.glb`, WebP textures | | | |
+| `Chair_LOD0` | | | |
+| `Chair_LOD1` | | | |
+| `Chair_LOD2` | | | |
+
+<Thread kind="ai" title="Check an AI model the same way">
+
+Drop a generated GLB (from the lab TRELLIS.2 demo, or a provided one) into the
+checker. Compare its triangles and texture memory with your room. Log it in your
+AI use log.
+
+</Thread>
+
+## Submit in D2L
+
+1. `room.glb` that opens in the checker.
+2. Screenshot of the checker numbers.
+3. Screenshot of the room in your engine.
+4. `Chair_LOD0` to `LOD2`, side by side.
+5. The comparison table.
+6. AI use log, if you used any AI.
+7. Two or three sentences: what broke on export, and how you fixed it.
+
+## Key takeaways
+
+- Prep first: origins, applied transforms, names, normals.
+- GLB with +Y Up and Apply Modifiers is your default export.
+- Check the numbers before you trust the file.
+- A 1 m cube in the engine tells you if the scale is right.
+- Decimate plus clear LOD names gives an engine-ready chain.

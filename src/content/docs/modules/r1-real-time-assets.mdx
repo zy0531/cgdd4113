@@ -1,0 +1,141 @@
+---
+title: R1 · Real-Time Assets
+description: Frame budgets on different hardware, 3D file formats and what each one carries, file size vs GPU memory, and levels of detail.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+
+<LessonInfo code="R1" week={2} slides="r1-real-time-assets.html" verified="2026-12-14" outcomes={[
+  'Explain why a real-time frame is measured in milliseconds and what spends it.',
+  'Compare budgets on console, PC, phone, tablet, standalone XR, and the web.',
+  'Pick a file format (GLB, FBX, OpenUSD, USDZ, OBJ, STL, splats) for a target.',
+  'Tell file size on disk apart from memory on the GPU.',
+  'Describe an LOD chain and how engines switch between levels.',
+]} />
+
+## Why we start with real time
+
+Everything in this course has to run live somewhere: a game at 60 to 120 frames a
+second, a training simulator, a headset at 72 to 90 Hz, or a web page on a phone.
+A film frame can take 30 minutes to render in Cycles. A real-time frame at 72 Hz
+has **13.9 ms**. From this week on, every assignment ships a file that opens in a
+real-time viewer.
+
+The R1 slides have an interactive **frame budget** demo. Move the sliders for
+triangles, draw calls, textures, characters, and effects and watch the frame fill
+up. It is a teaching model, not a profiler. Measure on the real device.
+
+## Same asset, different hardware
+
+| Device | Frame rate | Runs out first | Starting point |
+|---|---|---|---|
+| Console and gaming PC | 30, 60, or 120 fps | Memory and bandwidth | Millions of triangles a frame. Unreal's Nanite streams detail in |
+| Phone | 30 to 60 fps | Heat and battery. The chip slows after a few minutes | About 100 to 150 draw calls. Avoid see-through layers |
+| Tablet | 60 to 120 Hz screens | Pixels. A large iPad has nearly twice a phone's pixels on a similar chip | Phone-like meshes, cheaper shaders |
+| Standalone XR | 72 to 90 Hz, drawn once per eye | Everything | See [Real-time budgets](../../resources/realtime-budgets/) for Quest 3 and Vision Pro |
+| Web | Whatever opens the link | Download time and phone memory | Small GLB files |
+
+Console and phone makers publish no fixed triangle limits. The phone draw-call
+range comes from community guides. Apple and Meta publish XR guidance. Always test
+on the device.
+
+## File formats
+
+| Format | Carries | Use it for |
+|---|---|---|
+| `.blend` | Everything, Blender only | Your working file. Always keep it |
+| **glTF / GLB** | Mesh, UVs, PBR materials, rig, animation, compression | Web, Godot, the course checker. Ship one every week |
+| FBX | Mesh, UVs, simple materials, rig, animation | Unity and Unreal, rigged characters |
+| OpenUSD | Whole scenes with layers and overrides | Simulation, digital twins, large pipelines (Core Spec 1.0, Dec 2025) |
+| USDZ | A packed USD scene | Apple AR Quick Look and visionOS |
+| OBJ | Mesh and UVs only | Simple exchange |
+| STL / 3MF | Mesh only | 3D printing |
+| PLY / SPZ | Gaussian splats | Captured scenes. glTF splat support is coming (KHR_gaussian_splatting) |
+
+**Course rule:** keep the `.blend`, ship a GLB every time, and add FBX or USD when
+your engine needs it.
+
+A `.gltf` file is JSON (nodes, meshes, materials, animations) plus a `.bin` with
+the vertex data plus image files. A `.glb` packs all three into one binary file.
+glTF 2.0 is an open Khronos standard, also ISO/IEC 12113.
+
+### What breaks on export
+
+| Problem | Symptom | Fix |
+|---|---|---|
+| Unapplied scale | 100× too big or small | <kbd>Ctrl</kbd>+<kbd>A</kbd> › Scale |
+| Z-up vs Y-up | Model lies on its back | Exporter option **+Y Up** |
+| Custom shader nodes | Wrong or missing material | Only Principled BSDF and image textures survive. Bake the rest (C4) |
+| Flipped normals | Faces vanish from one side | Face Orientation overlay, <kbd>Shift</kbd>+<kbd>N</kbd> |
+| Missing textures | Pink or gray in the engine | GLB packs them in |
+| Live modifiers | Mirror or Subdivision missing | Tick **Apply Modifiers** |
+
+## File size vs GPU memory
+
+Measured on the course croissant model:
+
+| Version | GLB size |
+|---|---|
+| JPEG textures, 1k | 2.10 MB |
+| + Draco mesh compression | 2.06 MB |
+| + WebP textures | 371 KB |
+| + 512 px textures | 149 KB |
+
+The mesh is only 45 KB. **Shrink the textures first.** On the GPU, JPEG and WebP
+are decoded to full RGBA: three 1k textures take about 16 MB. **KTX2** (Basis
+Universal) stays compressed on the GPU, about 4 MB.
+
+## Levels of detail (LOD)
+
+Far-away objects cover few pixels, so they can use fewer triangles. An engine swaps
+in a lighter mesh as an object gets smaller on screen. In the R1 slides, a crowd of
+60 croissants draws about 18,500 triangles with LODs and 119,400 without.
+
+| Level | Triangles | Seen at |
+|---|---|---|
+| `Chair_LOD0` | 100% | Close up |
+| `Chair_LOD1` | about 50% | A few meters |
+| `Chair_LOD2` | about 25% | Across the room |
+| `Chair_LOD3` | a few %, or a flat card | Far away |
+
+- **Blender:** Decimate modifier, or hand retopology for anything that bends (B3).
+- **Unity 6:** reads `_LOD0` names into an LOD Group, or generates Mesh LODs on import.
+- **Unreal:** automatic LODs. Nanite on PC and console.
+- **Godot:** generates mesh LODs on import.
+
+A **normal map** stores the high-poly surface direction per pixel, so light reacts
+as if the bumps were still there. You bake one in C4.
+
+<Thread kind="ai" title="Generated meshes make good LOD0 sources">
+
+Image-to-3D models such as TRELLIS.2 produce dense, uneven meshes, often with
+lighting painted into the color texture. Treat them like any other asset:
+
+1. Audit triangles, materials, and scale.
+2. Decimate or retopologize to the budget.
+3. Bake the detail to a normal map.
+4. Build LOD0 to LOD3 and export a GLB.
+
+Numbers first, then decide: fix, retopologize, or remake.
+
+</Thread>
+
+<Thread kind="realtime" title="Your check, every week">
+
+- Statistics overlay: triangles under budget.
+- Scale applied, 1 unit = 1 m.
+- Normals face out.
+- Clear names, origin at the base.
+- Export GLB and open it in the checker (R2).
+- LODs when the asset is seen from far away.
+
+</Thread>
+
+## Key takeaways
+
+- A real-time frame is milliseconds. Every asset spends part of it.
+- Budgets depend on the device. Profile to know.
+- Keep the `.blend`, ship GLB, add FBX or USD when the target needs it.
+- Textures cost more memory than meshes. KTX2 keeps them small on the GPU.
+- LODs swap in lighter meshes as objects shrink on screen.

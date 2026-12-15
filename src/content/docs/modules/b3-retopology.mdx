@@ -1,0 +1,122 @@
+---
+title: B3 · Retopology
+description: Rebuild dense scans, sculpts, and AI-generated meshes as clean, light quad meshes, by hand and with automatic tools.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="B3" week={4} slides="b3-retopology.html" verified="2026-12-14" outcomes={[
+  'Explain why dense meshes need retopology before UVs, rigging, and engines.',
+  'Set up Blender for manual retopology and draw quads on a surface.',
+  'Place loops around features first, then fill.',
+  'Choose between Decimate, Voxel Remesh, QuadriFlow, and add-ons.',
+  'Retopologize an AI-generated model to a triangle budget.',
+]} />
+
+## Same shape, new skin
+
+Retopology builds a new, light mesh on top of a dense one. The new mesh keeps the
+silhouette with a tiny fraction of the triangles. Its quads give edge loops, clean
+UVs, and good bending. Small surface detail comes back later as a baked normal map
+(C4). The B3 slides open with an interactive demo: a 100,820-triangle surface next
+to a quad mesh of a few hundred triangles.
+
+Dense meshes come from photo scans, sculpts, AI generators (TRELLIS.2, Hunyuan3D),
+and Boolean or remesh operations. The path is: dense source › new low-poly quads ›
+UVs › bake detail › rig, LODs, engine.
+
+## Set up for manual retopology
+
+<Steps>
+
+1. **New mesh on top.** Add a plane and merge it to one vertex, or start from a
+   cube. Keep the scan as a separate object.
+2. **Snap to faces.** Turn on snapping (<kbd>Shift</kbd>+<kbd>Tab</kbd>). Snap To:
+   **Face Project**. New vertices land on the scan.
+3. **Retopology overlay.** Overlays › Retopology draws the new mesh on top, tinted.
+4. **Mirror and Shrinkwrap.** A Mirror modifier with Clipping for symmetric models.
+   A Shrinkwrap modifier keeps every vertex on the surface.
+
+</Steps>
+
+## Draw quads with Poly Build
+
+The **Poly Build** tool grows the mesh one quad at a time (Maya: Quad Draw).
+
+| Action | Input |
+|---|---|
+| Add a vertex or a quad next to the edge | <kbd>Ctrl</kbd>+click |
+| Pull out a new quad | Drag an edge |
+| Delete a vertex or face | <kbd>Shift</kbd>+click |
+| Add a loop | <kbd>Ctrl</kbd>+<kbd>R</kbd> |
+| Even out spacing | Vertex › Smooth Vertices |
+
+## Loops first, then fill
+
+1. Find the features: eyes, mouth, joints, sharp edges, holes.
+2. Ring them with loops. These loops will bend and animate.
+3. Fill between with quads of about the same size.
+
+Props get loops around holes and along hard edges. Characters get loops around the
+eyes, mouth, shoulders, elbows, and knees.
+
+## Decimate is not retopology
+
+The Decimate modifier keeps the shape but leaves random triangles: no loops, hard
+to UV, bad for bending. Use it for LODs of static props (R2), not for anything you
+will animate or edit.
+
+## Automatic tools
+
+| Tool | Cost | Result | Use for |
+|---|---|---|---|
+| Decimate modifier | Built in | Triangles, shape kept | LODs, static props |
+| Voxel Remesh | Built in (<kbd>Ctrl</kbd>+<kbd>R</kbd> in Sculpt Mode) | Even, watertight, dense. Loses sharp edges | A clean base for sculpting |
+| QuadriFlow Remesh | Built in | Quads to a target count. Struggles with hard edges | A quick quad pass on organic shapes |
+| [AutoRemesher](https://digitalproduction.com/2026/07/28/autoremesher-final-goes-mit.md) | Free, MIT | Standalone quad remesher for dense OBJ files | Scans, AI meshes |
+| Quad Remesher | Paid add-on | Guided by edge loops and density paint | Production props |
+| [RetopoFlow 4](https://superhivemarket.com/products/retopoflow) | Paid add-on, GPL source | Faster manual retopo: contours, strokes, patches. Listed for Blender 4.2 to 5.2 | Characters, hero assets |
+
+Every automatic result still needs a human check: loops at joints, edges where they
+matter, count on budget.
+
+<Thread kind="frontier" title="AI is learning to retopologize">
+
+2026 research generates quad meshes directly: **QuadGPT** (ICLR 2026),
+**TopGen** (Tencent Hunyuan), **SQuadGen**, and **QuadLink**. Most have no
+released tools yet. This is likely the next step after image-to-3D.
+
+</Thread>
+
+<Thread kind="ai" title="Lab: retopologize an AI model">
+
+1. **Generate** a model with the TRELLIS.2 lab demo, or use a provided one.
+2. **Grade it** with the B2 sheet: triangles, n-gons, loops, normals, size.
+3. **Auto pass:** QuadriFlow to a target count.
+4. **Fix by hand** with Poly Build around the key features.
+5. **Compare** before and after: triangles, wireframe, GLB size.
+
+Log which model, which settings, and how long each step took in your AI use log.
+
+</Thread>
+
+<Thread kind="realtime" title="Retopology check">
+
+- Triangles on budget.
+- Silhouette matches the source.
+- Loops around anything that bends.
+- All quads, or quads plus a few triangles.
+- Normals out.
+- Keep the high poly: you bake from it in C4.
+
+</Thread>
+
+## Key takeaways
+
+- Retopology rebuilds a dense mesh as clean, light quads.
+- Snap to Face Project, the Retopology overlay, Poly Build, and Shrinkwrap.
+- Loops first around features, then fill.
+- Decimate makes LODs, not animation-ready meshes.
+- Automatic tools get you close. A human finishes the job.

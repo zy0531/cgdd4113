@@ -1,0 +1,138 @@
+---
+title: B4 · Curves & NURBS
+description: What NURBS curves are, how they compare with meshes, and how to revolve, sweep, loft, and convert curves to meshes in Blender.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="B4" week={4} slides="b4-curves-nurbs.html" verified="2026-12-14" outcomes={[
+  'Explain control points, weights, and order in a NURBS curve.',
+  'Decide when NURBS or polygon meshes fit a job.',
+  'Revolve, sweep, and loft shapes from curves in Blender.',
+  'Convert curves to meshes at a resolution that fits the budget.',
+  'Make radial copies with the Array modifier.',
+]} />
+
+## What a NURBS curve is
+
+NURBS stands for **Non-Uniform Rational B-Splines**. The curve is defined by math
+from **control points**. It follows them smoothly without passing through them.
+
+- **Weight:** how strongly one point pulls the curve.
+- **Order:** order 2 is straight lines. Higher orders are smoother, and each point
+  moves a wider stretch of the curve. Degree = order − 1.
+
+The B4 slides have an editor where you drag the points and change the weight and
+order.
+
+## NURBS vs meshes
+
+| | NURBS surfaces | Polygon meshes |
+|---|---|---|
+| Strength | Perfectly smooth at any zoom, exact dimensions, small files | Any shape, easy to edit, sculpt, and rig |
+| Weakness | Harder to edit and texture. Engines do not draw them | Curves are flat facets. More points for smooth shapes |
+| Used in | Car bodies, product design, architecture, manufacturing | Games, film characters, VFX, XR |
+
+The usual path: design with precise curves, then convert to a mesh at a chosen
+density.
+
+## Curves in Blender
+
+| Type | Add | Notes |
+|---|---|---|
+| Bézier curve | <kbd>Shift</kbd>+<kbd>A</kbd> › Curve › Bézier | Handles at each point. Easy for paths and profiles |
+| NURBS curve | <kbd>Shift</kbd>+<kbd>A</kbd> › Curve › NURBS Curve | Control points with weights and order |
+| NURBS surface | <kbd>Shift</kbd>+<kbd>A</kbd> › Surface | A grid of control points |
+
+Curve settings are in the **Object Data** tab › Geometry (Extrude, Bevel) and
+Shape (Resolution). Geometry Nodes can build and edit curves too, including
+nodes that set NURBS order and weight.
+
+## Revolve
+
+Draw half the profile, then spin it around an axis (Maya: Revolve).
+
+<Steps>
+
+1. In front view, draw the profile as a curve or as a chain of edges. Put both ends
+   on the axis.
+2. Add a **Screw** modifier (Angle 360°, Screw 0) or use the **Spin** tool in Edit
+   Mode.
+3. Set **Steps** for smoothness. 24 is plenty for a game prop.
+4. Turn on **Merge** in the Screw modifier so the seam closes. Check normals.
+
+</Steps>
+
+## Sweep
+
+A profile follows a path (Maya: Extrude along a path). Use it for cables, pipes,
+frames, and rails.
+
+- **Curve Bevel:** on the path curve, Object Data › Geometry › Bevel › Round, or
+  Object to use any profile curve.
+- **Geometry Nodes:** Curve to Mesh with a profile curve input.
+
+## Loft
+
+Skin a surface between profiles (Maya: Loft).
+
+<Steps>
+
+1. Make each profile a curve with the same point count.
+2. Convert them to meshes and join them (<kbd>Ctrl</kbd>+<kbd>J</kbd>).
+3. In Edit Mode, select all the loops.
+4. Edge › **Bridge Edge Loops**. Set Cuts and Smoothness.
+5. Flip normals if the surface looks dark (<kbd>Shift</kbd>+<kbd>N</kbd>).
+
+</Steps>
+
+## Convert to a mesh on budget
+
+Pick the curve **Resolution** for the camera distance: 2 is faceted and cheap, 6 is
+smooth at game distance, 24 is for film close-ups. Then Object › Convert › Mesh and
+check the triangle count and normals.
+
+## Radial copies
+
+A flower in one modifier (Maya: Duplicate Special, rotate 30°, 12 copies):
+
+1. Model one petal from a subdivided plane.
+2. Add an Empty at the flower's center, rotated 30°.
+3. Array modifier: Count 12, uncheck Relative Offset, check **Object Offset** = the Empty.
+4. Apply, then vary a few petals with proportional editing (<kbd>O</kbd>).
+
+## Practice
+
+| Model | Technique |
+|---|---|
+| Chess pawn | Reference image, profile curve, Screw modifier |
+| Wine glass | Thin-wall profile, revolve, check normals |
+| Flower | One petal, radial Array, hand variation |
+
+Reference images are in D2L. Convert to mesh, check triangles, and export one GLB.
+
+<Thread kind="ai" title="Profiles from measurements">
+
+Measure a real chess pawn and ask an AI assistant for a Blender Python script that
+builds the profile (radius, height in meters) and adds a Screw modifier. Read it
+for units, axis, and point order. Run it, compare with the reference, fix by hand,
+and log what the AI got wrong.
+
+</Thread>
+
+<Thread kind="realtime" title="Curves become meshes">
+
+Engines draw triangles, not curves. Convert, then check the count: a revolve with
+24 steps and 14 profile points is about 600 triangles. Lower the steps for LODs.
+
+</Thread>
+
+## Key takeaways
+
+- NURBS curves are math: points, weights, and order.
+- Designers use NURBS for precision. Engines draw meshes.
+- Revolve with Screw, sweep with curve Bevel, loft with Bridge Edge Loops.
+- Radial copies: Array with Object Offset.
+- Choose the resolution, convert, then check the triangle count.

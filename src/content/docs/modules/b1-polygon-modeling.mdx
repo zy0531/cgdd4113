@@ -1,0 +1,111 @@
+---
+title: B1 · Polygon Modeling
+description: Edit Mode selection, Subdivision Surface, Booleans, and the core polygon tools in Blender, with Maya equivalents.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+
+<LessonInfo code="B1" week={3} slides="b1-polygon-modeling.html" verified="2026-12-14" outcomes={[
+  'Select loops, rings, linked parts, and paths quickly.',
+  'Choose between Subdivide and the Subdivision Surface modifier.',
+  'Combine objects with Join or a Boolean, and clean up the result.',
+  'Use extrude, inset, bevel, loop cut, knife, bridge, merge, and fill.',
+  'Model one half and mirror it.',
+]} />
+
+## The Edit Mode toolbox
+
+Press <kbd>Tab</kbd> for Edit Mode. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch
+vertex, edge, and face selection. <kbd>F3</kbd> finds any tool by name.
+
+| Tool | Key | What it does | Maya |
+|---|---|---|---|
+| Extrude | <kbd>E</kbd> | Pull out new geometry | Extrude |
+| Inset | <kbd>I</kbd> | A face inside a face | Extrude with offset |
+| Bevel | <kbd>Ctrl</kbd>+<kbd>B</kbd> | Round a sharp edge. Scroll adds segments | Bevel |
+| Loop Cut | <kbd>Ctrl</kbd>+<kbd>R</kbd> | Add an edge loop. Scroll for more | Insert Edge Loop |
+| Knife | <kbd>K</kbd> | Draw your own cuts, <kbd>Enter</kbd> to finish | Multi-Cut |
+| Connect | <kbd>J</kbd> | Edge between two vertices | Connect |
+| Bridge Edge Loops | Edge menu | Connect two loops | Bridge |
+| Merge | <kbd>M</kbd> | Weld vertices: At Center, At Last, By Distance | Merge, Merge to Center |
+| Fill / Grid Fill | <kbd>F</kbd> | Close a hole. Grid Fill makes clean quads | Fill Hole |
+| Join | <kbd>Ctrl</kbd>+<kbd>J</kbd> | Several objects become one | Combine |
+| Separate | <kbd>P</kbd> | One object becomes several | Separate, Extract |
+| Delete / Dissolve | <kbd>X</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd> | Remove, or remove and merge faces | Delete, Delete Edge |
+
+## Selecting faster
+
+| Selection | How |
+|---|---|
+| Edge loop | <kbd>Alt</kbd>+click |
+| Edge ring | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click |
+| Face loop | <kbd>Alt</kbd>+click an edge in face mode |
+| Grow / shrink | <kbd>Ctrl</kbd>+<kbd>Numpad +</kbd> / <kbd>Numpad −</kbd> |
+| Linked piece | <kbd>L</kbd> under the cursor, <kbd>Ctrl</kbd>+<kbd>L</kbd> from a selection |
+| Shortest path | <kbd>Ctrl</kbd>+click |
+| Every other | Select › Checker Deselect |
+
+Loops only flow cleanly through quads. That is why topology matters (B2).
+
+## Subdivide vs Subdivision Surface
+
+- **Subdivide** (Edge menu) adds faces. The shape stays the same.
+- **Subdivision Surface** modifier smooths the mesh toward a curve. The low-poly
+  cage is what you edit. <kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>
+  adds it.
+
+Keep the modifier live while you model (Maya: Smooth Preview). Apply it only to
+finalize (Maya: Smooth).
+
+## Join vs Boolean
+
+- **Join** keeps both shells, insides and all.
+- A **Boolean** modifier (Union, Difference, Intersect) rebuilds one solid.
+  Booleans leave thin triangles and n-gons, so clean up after.
+- Solvers: **Manifold** (new in Blender 4.5) is fastest on closed meshes.
+  **Exact** handles messy ones.
+
+## Delete or dissolve?
+
+<kbd>X</kbd> › Edges removes the edges **and their faces**, leaving a hole.
+<kbd>X</kbd> › Dissolve Edges (or <kbd>Ctrl</kbd>+<kbd>X</kbd>) removes the edges
+and merges the faces. This matches Maya's Delete Edge. Clean up leftover loose
+vertices with Mesh › Clean Up › Delete Loose.
+
+## Symmetry
+
+- **Mirror modifier:** model one side. Turn on **Clipping** so center vertices
+  stay on the seam. Apply at the end.
+- **Edit Mode mirror:** the X Y Z buttons in the viewport header mirror your edits
+  on a symmetric mesh (Maya: Symmetry in the Modeling Toolkit).
+
+## A hard-surface recipe
+
+Primitive (<kbd>Shift</kbd>+<kbd>A</kbd>) › loop cuts › extrude and inset › bevel ›
+Subdivision Surface › check stats, normals, and scale. Work low-poly, keep modifiers
+live, and apply only when the shape is final.
+
+<Thread kind="ai" title="Generated mesh vs modeled mesh">
+
+Image-to-3D tools (TRELLIS.2, Hunyuan3D) give dense triangles, no edge loops, and
+lighting baked into the texture. A hand-modeled mesh has quads and clean loops, so
+it is easy to edit and animate. Generate one prop, then check triangles, n-gons,
+normals, and scale. You retopologize it in B3.
+
+</Thread>
+
+<Thread kind="realtime" title="Watch the count">
+
+Keep **Overlays › Statistics** on. A Subdivision Surface at level 2 multiplies
+faces by 16. Check the triangle count with modifiers on before you export.
+
+</Thread>
+
+## Key takeaways
+
+- <kbd>Alt</kbd>+click selects loops. Loops need quads.
+- Subdivision Surface smooths the cage. Keep it live, apply last.
+- Join keeps shells. Boolean rebuilds a solid, then clean up.
+- Extrude, inset, bevel, loop cut, knife, bridge, merge, and fill do most of the work.
+- Dissolve keeps faces whole. Delete leaves holes.
