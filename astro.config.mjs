@@ -57,12 +57,12 @@ export default defineConfig({
             { label: 'E3 Character Animation & Export', slug: 'modules/e3-character-animation-export' },
             { label: 'E4 AI Motion & Retargeting', slug: 'modules/e4-ai-motion-retargeting' },
           ] },
-        ] },
-        { label: 'F · Effects & Camera', items: [
+          { label: 'F · Effects & Camera', items: [
             { label: 'F1 Cloth Simulation', slug: 'modules/f1-cloth-simulation' },
             { label: 'F2 Camera & Shot Language', slug: 'modules/f2-camera-shot-language' },
             { label: 'F3 Dynamic Effects', slug: 'modules/f3-dynamic-effects' },
           ] },
+        ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },
       ],
     }),
