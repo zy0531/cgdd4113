@@ -33,7 +33,6 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 
 | Figure | Source |
 |---|---|
-| Lambert, Blinn, Phong spheres | [YouTube: Maya material types](https://www.youtube.com/watch?v=DGmK3VgzWUU) |
 | Same robot, six shaders | [Cocos forum: Shaders from beginning to end](https://forum.cocosengine.org/t/shaders-from-beginning-to-end-personalized-rendering-with-lighting-models/59237) |
 
 ## C2 · PBR Texture Maps
@@ -49,7 +48,7 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 | Figure | Source |
 |---|---|
 | Five poses of a walk | After Richard Williams, *The Animator's Survival Kit*, p. 108 |
-| Walk timing chart | Richard Williams walk chart, adapted by Jon Hurd, via [shepaintedher.weebly.com](https://shepaintedher.weebly.com/part-1-animations/posing-and-walk-cycle) |
+| Walk timing chart | Drawn for this course, after Richard Williams, *The Animator's Survival Kit* |
 
 ## F2 · Camera & Shot Language
 
@@ -63,6 +62,5 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 
 | Figure | Source |
 |---|---|
-| Boat as splat, point cloud, and mesh | Rajeev Kulkarni, [Every Gaussian splat ends as a mesh](https://www.linkedin.com/pulse/every-gaussian-splat-ends-mesh-least-additive-rajeev-kulkarni-vk0ie/), LinkedIn |
 | Generated worlds grid | [World Labs: Marble](https://marble.worldlabs.ai/) |
 | Skinned splat avatars | [Gaussian-VRM, SUI 2025 demo](https://gaussian-vrm.github.io/) |
