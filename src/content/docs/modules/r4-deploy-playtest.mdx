@@ -1,13 +1,13 @@
 ---
 title: R4 · Deploy to Devices & Playtest
-description: Build targets, deploying to Steam Deck, Android tablets, iPad, and the web, what is and is not possible on Nintendo Switch, input mapping, on-device frame time, the Device Lab, two Playtest Days, the feedback form, the revision plan, and C-Day.
+description: Build targets, deploying to Steam Deck, Android tablets, iPad, and the web, what is and is not possible on Nintendo Switch, input mapping, on-device frame time, the Device Lab, the Playtest Day, the feedback form, the revision plan, and C-Day.
 ---
 
 import LessonInfo from '../../../components/LessonInfo.astro';
 import Thread from '../../../components/Thread.astro';
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-<LessonInfo code="R4" week={11} slides="r4-deploy-playtest.html" verified="2026-12-20" outcomes={[
+<LessonInfo code="R4" week={12} slides="r4-deploy-playtest.html" verified="2026-12-20" outcomes={[
   'Choose a build target and deploy a build to a Steam Deck, an Android tablet, an iPad, or the web.',
   'Explain why a store-bought Nintendo Switch cannot run a student build.',
   'Map one action to keyboard, gamepad, and touch, and anchor UI for different screen shapes.',
@@ -15,12 +15,14 @@ import { Steps, Aside } from '@astrojs/starlight/components';
   'Run a playtest station, collect feedback, and turn it into a three-item revision plan.',
 ]} />
 
-## The two weeks
+## How this fits the end of the term
 
-| Week 11 | Week 12 |
-|---|---|
-| **Tue:** this lesson | **Tue:** Playtest Day 1 (half the teams host) |
-| **Thu:** Device Lab: get your build running on one or two devices | **Thu:** Playtest Day 2 (swap) |
+| Week | Tue | Thu |
+|---|---|---|
+| 11 | E5 Facial Expression Animation | **Alpha Presentations**: feedback from classmates and the instructor |
+| 12 | F2 Camera & Shot Language | **This lesson** |
+| 13 | **Device Lab**: get your build running on one or two devices | Studio: trailer and poster critique |
+| 14 | **Playtest Day** (two rounds) | **Final Showcase** |
 
 ## Devices in the lab
 
@@ -128,7 +130,7 @@ What we do instead: pair a Switch Pro Controller or Joy-Con with the lab PC or t
 
 Too slow? Apply R1 first: LODs, fewer materials, smaller textures.
 
-## Device Lab (Week 11, Thursday)
+## Device Lab (Week 13, Tuesday)
 
 **Before class:** your web build is online, the engine build tools for your device are installed, and the build runs on your own laptop.
 
@@ -139,9 +141,9 @@ Too slow? Apply R1 first: LODs, fewer materials, smaller textures.
 
 **Submit:** the team device log (D2L).
 
-## Playtest Days (Week 12)
+## Playtest Day (Week 14, Tuesday)
 
-**Tuesday:** half the teams host a station; everyone else plays, rotating every 12 minutes. **Thursday:** swap. Every team gets five or more players.
+**Round 1:** half the teams host a station; everyone else plays, rotating every 10 minutes. **Round 2:** swap. Every team gets three or more players.
 
 At your station:
 
@@ -150,7 +152,7 @@ At your station:
 3. **Ask** after play: "What was this experience for?" "Where were you stuck?"
 4. The player scans your QR code and fills in the feedback form.
 
-**Hosting rules:** don't explain, don't defend, note what players do (not what you think), keep 8 to 10 minutes of play, and have a quick restart.
+**Hosting rules:** don't explain, don't defend, note what players do (not what you think), keep about 7 minutes of play, and have a quick restart.
 
 ### Feedback form (one per station you play)
 
@@ -165,14 +167,18 @@ At your station:
 
 The instructor shares a Microsoft Forms copy. Each team prints its own QR code. The feedback you give counts toward your in-class grade.
 
-## Revision plan (due Week 13)
+## Two rounds of feedback
+
+**Alpha Presentations (Week 11)** give early feedback on the idea, the assets, and the plan. Turn it into a **revision plan**, due in Week 12. **Playtest Day (Week 14)** shows how real players use the build. Fix what you can before Thursday's Final Showcase, and report the rest in your final package.
+
+For both rounds:
 
 1. Gather every note and form on one board.
 2. Group similar notes and name each group.
 3. Count how many players hit each problem.
 4. Pick the **three** fixes that matter most for your purpose, with an owner for each.
 
-Show the plan again at the Final Showcase: "players said X, we changed Y".
+At the Final Showcase and in your report, show it: "players said X, we changed Y".
 
 ## C-Day
 

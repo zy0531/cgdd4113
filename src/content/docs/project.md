@@ -38,11 +38,11 @@ builds one asset from your team's asset list.
 | Week 2 | Team and idea | Team members, purpose, and audience in one paragraph |
 | Week 3 | **Proposal pitch** (5 minutes) | Proposal deck and asset list |
 | Week 7 | **Midterm Showcase** (gallery walk) | Blockout of the whole scene, two or more finished textured hero assets, progress against the asset list |
-| Week 11 | Device Lab | The build running on one or two class devices, with a device log |
-| Week 12 | **Playtest Days** | A playable build with animated assets; feedback you gave to other teams |
-| Week 12 | C-Day draft | Abstract and poster draft |
-| Week 13 | Revision plan | The top three playtest findings and your fixes |
-| Week 14 | **Final Showcase** | Poster, playable build running, trailer |
+| Week 11 | **Alpha Presentation** | A playable alpha with your animated assets, and questions for feedback |
+| Week 12 | Revision plan; C-Day draft | The top three findings from the alpha, with owners. Abstract and poster draft |
+| Week 13 | Device Lab | The build running on one or two class devices, with a device log |
+| Week 14 | **Playtest Day** (Tue) | Your build on a device; feedback you gave to other teams |
+| Week 14 | **Final Showcase** (Thu) | Poster, playable build running, trailer |
 | Finals week | Final package | Everything below |
 
 ### Proposal pitch (Week 3)
@@ -65,16 +65,30 @@ and leave comments.
 - The asset list, marked done, in progress, or not started.
 - What changed since the proposal, and why.
 
-### Playtest Days (Week 12)
+### Alpha Presentation (Week 11)
 
-See [R4 Deploy to Devices & Playtest](../modules/r4-deploy-playtest/). Half the
-teams host on Tuesday, the other half on Thursday. Your build must start
-quickly, run for 8 to 10 minutes of play, and restart cleanly. Players fill in
-the feedback form for each station they visit.
+Eight minutes per team, then feedback. Classmates and the instructor fill in a
+short form for each team.
+
+- The purpose and audience, in one sentence.
+- A live run of your alpha build in the engine (PC is fine).
+- Your animated assets so far, and what is still missing.
+- Your trailer plan: storyboard or shot list.
+- Two questions you want feedback on.
+
+Turn the feedback into a **revision plan** (top three changes, with owners), due in Week 12.
+
+### Playtest Day (Week 14, Tuesday)
+
+See [R4 Deploy to Devices & Playtest](../modules/r4-deploy-playtest/). Two
+rounds: half the teams host while the rest play, then swap. Your build must
+start quickly, run for about 7 minutes of play, and restart cleanly. Players fill
+in the feedback form for each station they visit. Fix what you can before
+Thursday, and report the rest in your final package.
 
 ### Final Showcase (Week 14)
 
-A poster session in class. Each team has its poster, its playable build running
+A poster session in class, two days after the Playtest Day. Each team has its poster, its playable build running
 on a device, and its trailer playing on a loop. Visitors play, and the
 instructor and guests score each station.
 
@@ -111,7 +125,7 @@ The report includes one row per asset.
 - Blender files, zipped with textures packed.
 - Trailer video.
 - Poster as PDF.
-- Playtest forms summary and revision plan.
+- Alpha feedback, revision plan, and playtest forms summary.
 - Report: purpose and audience, team roles, design, workflow and tools,
   AI use log, evidence table, playtest findings and changes, retrospective, and
   future work.

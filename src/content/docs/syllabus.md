@@ -74,12 +74,12 @@ Proposed Spring 2027 weights. The D2L syllabus has the final weights.
 
 | Component | Weight |
 |---|---|
-| In-class practice, labs (R2, Device Lab), and playtest feedback given to others | 15% |
+| In-class practice, labs (R2, Device Lab), and feedback given to other teams | 15% |
 | Assignments 1 to 4 (7.5% each) | 30% |
 | Project: proposal pitch | 5% |
 | Project: Midterm Showcase | 10% |
-| Project: playtest build | 10% |
-| Project: Final Showcase (poster, playable build, trailer) and final package | 20% |
+| Project: Alpha Presentation | 10% |
+| Project: Playtest Day, Final Showcase (poster, playable build, trailer), and final package | 20% |
 | Final exam (finals week) | 10% |
 
 There is no midterm exam. The Midterm Showcase takes its place.
@@ -93,7 +93,7 @@ Each assignment is individual, and each builds an asset from your team's asset l
 | 1 | Week 5 | **Project Prop.** One hard-surface prop: clean topology, real scale, LODs, checked GLB | B1 to B3, R1, R2 |
 | 2 | Week 7 | **Textured Asset.** UVs, PBR textures, and a high-to-low normal bake | C1 to C4 |
 | 3 | Week 9 | **Motion.** A bouncing ball set, plus one looping animated prop for your project | D1, D2 |
-| 4 | Week 11 | **Character in Motion.** A rigged character with a walk and one action, exported to your engine. AI motion allowed and logged | B5, E1 to E4 |
+| 4 | Week 12 | **Character in Motion.** A rigged character with a walk, one action, and one facial expression, exported to your engine. AI motion allowed and logged | B5, E1 to E5 |
 
 Letter grades. A 90 to 100%. B 80 to 89.99%. C 70 to 79.99%. D 60 to 69.99%. F below 60%.
 
