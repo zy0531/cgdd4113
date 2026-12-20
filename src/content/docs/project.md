@@ -139,6 +139,16 @@ Registration usually closes about nine days before the event and needs an
 abstract and a draft poster, so ours is due in Week 12. Your trailer can be the
 optional video. All authors sign C-Day's consent form.
 
+## Templates
+
+Start from these. They are also on [Class files](../resources/class-files/).
+
+- [pitch_outline.md](../downloads/project/pitch_outline.md): the Week 3 pitch.
+- [asset_list.csv](../downloads/project/asset_list.csv): every asset, its owner, and its status.
+- [ai_use_log.csv](../downloads/project/ai_use_log.csv): one row each time you use AI.
+- [alpha_outline.md](../downloads/project/alpha_outline.md): the Week 11 Alpha Presentation.
+- [revision_plan.csv](../downloads/project/revision_plan.csv): after the alpha and after the playtest.
+
 ## Tips
 
 - Keep the purpose in every decision. Cut what does not serve it.
