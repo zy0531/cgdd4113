@@ -1,0 +1,201 @@
+---
+title: R4 · Deploy to Devices & Playtest
+description: Build targets, deploying to Steam Deck, Android tablets, iPad, and the web, what is and is not possible on Nintendo Switch, input mapping, on-device frame time, the Device Lab, two Playtest Days, the feedback form, the revision plan, and C-Day.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<LessonInfo code="R4" week={11} slides="r4-deploy-playtest.html" verified="2026-12-20" outcomes={[
+  'Choose a build target and deploy a build to a Steam Deck, an Android tablet, an iPad, or the web.',
+  'Explain why a store-bought Nintendo Switch cannot run a student build.',
+  'Map one action to keyboard, gamepad, and touch, and anchor UI for different screen shapes.',
+  'Measure frame time on the device.',
+  'Run a playtest station, collect feedback, and turn it into a three-item revision plan.',
+]} />
+
+## The two weeks
+
+| Week 11 | Week 12 |
+|---|---|
+| **Tue:** this lesson | **Tue:** Playtest Day 1 (half the teams host) |
+| **Thu:** Device Lab: get your build running on one or two devices | **Thu:** Playtest Day 2 (swap) |
+
+## Devices in the lab
+
+The devices available each term vary. The instructor posts the list and a sign-up sheet in D2L.
+
+| Device | Build target | How to deploy | Needs |
+|---|---|---|---|
+| Any browser (tablet, Steam Deck, phone, PC) | Web | Upload, open the link | A private itch.io page or GitHub Pages |
+| Steam Deck | Windows (runs through Proton) or Linux | SteamOS Devkit Client over Wi-Fi | Steam on the PC; Developer Mode on the Deck |
+| Android tablet | Android | USB with USB debugging | Engine Android tools (SDK, JDK) |
+| iPad | iPadOS | Xcode on a Mac | A Mac and a free Apple ID; builds expire after 7 days |
+| Nintendo Switch | Not possible with retail consoles | | Nintendo developer approval, NDA, dev kit |
+
+## Web build first
+
+<Steps>
+
+1. Export. Godot: Project › Export › **Web**. Unity: Build Profiles › **Web**. Or put your GLBs in a three.js page.
+2. Upload to a private itch.io page (Kind of project: HTML) or to GitHub Pages.
+3. Open the link on each device. Check touch, gamepad, and text size.
+
+</Steps>
+
+If a device fails in the lab, players can still test your web build on it.
+
+## Steam Deck
+
+<Steps>
+
+1. On the PC: install **SteamOS Devkit Client** from your Steam Library (Software).
+2. On the Deck: update it (Settings › System). Then Settings › System › **Enable Developer Mode**, and Settings › Developer › **Pair new host**.
+3. On the PC: click **Register** next to the Deck, then approve on the Deck. Both must be on the same network. If the Deck does not appear, use **Add by IP**.
+4. Title Upload tab: **Local Folder** is your build folder. **Start Command** is your executable. For a Windows build, tick **Steam Play** so it runs through Proton.
+5. On the Deck, open your library and start **Devkit Game: YourName**.
+
+</Steps>
+
+Valve suggests running any Proton game from Steam once before your first upload, so Proton is installed. A Steam app ID is only needed if your game uses the Steamworks API [1].
+A slower backup: copy the build on a USB drive, switch to Desktop Mode, and use **Add a Non-Steam Game to My Library**.
+
+Unreal can deploy to a paired Deck straight from the Platforms menu (Windows editor) [2].
+
+## Android tablet
+
+<Steps>
+
+1. Settings › About tablet › tap **Build number** 7 times (Samsung: Software information). Developer options appear.
+2. Developer options › **USB debugging** on. Connect the cable and tap **Allow** on the tablet.
+3. Engine setup:
+   - Unity: in Unity Hub, add **Android Build Support** with the OpenJDK and Android SDK & NDK Tools.
+   - Godot: install the export templates, set the Android SDK and JDK 17 paths in Editor Settings, add an Android export preset.
+   - Unreal: install Android Studio and run the engine's Android setup script.
+4. Unity: Build Profiles › Android › **Build And Run**. Godot: the one-click deploy button. Unreal: Platforms › Android.
+
+</Steps>
+
+Installing the Android tools takes 30 to 60 minutes the first time. Do it before the Device Lab.
+
+## iPad
+
+<Steps>
+
+1. Unity: add **iOS Build Support**. The build is an Xcode project. (Godot also exports an Xcode project.)
+2. On a Mac, open it in **Xcode**. Signing & Capabilities › Team: add your free Apple ID. Xcode makes a **Personal Team**.
+3. On the iPad: Settings › Privacy & Security › **Developer Mode** on. Connect it and trust the Mac.
+4. Press **Run** in Xcode.
+
+</Steps>
+
+A free Apple ID is enough to test on your own device [3]. Personal Team builds stop opening after 7 days [4], so rebuild before your playtest. No Mac on your team? Use the web build on the iPad.
+
+## Nintendo Switch
+
+<Aside type="caution" title="A store Switch cannot run your build">
+Console builds need a Nintendo developer account, an NDA, Nintendo's approval for the engine's Switch tools, and a development kit. As of 15 November 2026, Nintendo was not accepting new requests for the Switch 2 development environment [5].
+</Aside>
+
+What we do instead: pair a Switch Pro Controller or Joy-Con with the lab PC or the Steam Deck over Bluetooth, and design for a handheld screen and a gamepad. The Steam Deck stands in for a Switch-like handheld.
+
+## Screens and input
+
+| Device | Screen | Resolution | Refresh | Input |
+|---|---|---|---|---|
+| Steam Deck OLED | 7.4" | 1280×800 (16:10) | 90 Hz | Gamepad, touch |
+| Nintendo Switch 2, handheld | 7.9" | 1920×1080 (16:9) | up to 120 Hz | Gamepad, touch |
+| iPad 11-inch | 10.9" | 2360×1640 | 60 Hz | Touch |
+| Android tablet 11-inch (typical) | 11" | 2560×1600 (16:10) | 90 to 120 Hz | Touch |
+
+- **Anchor UI** to screen corners and scale it with screen height (Unity Canvas Scaler: Scale With Screen Size). Fixed pixel positions fall off screens of a different shape.
+- **Map actions, not keys.** One action ("Interact") gets a key, a gamepad button, and an on-screen button. Unity Input System, Unreal Enhanced Input, Godot Input Map.
+- **Show the right prompt**: "E", "A", or a touch button, for the device in use.
+
+## Measure on the device
+
+| Target | Frame time |
+|---|---|
+| 30 fps | 33.3 ms |
+| 60 fps | 16.7 ms |
+| 90 fps | 11.1 ms |
+
+- Steam Deck: Quick Access › Performance › performance overlay level.
+- Unity: tick **Development Build** and **Autoconnect Profiler**.
+- Godot: Debugger › Monitors while the game runs on the device.
+- Unreal: console commands `stat fps` and `stat unit`.
+
+Too slow? Apply R1 first: LODs, fewer materials, smaller textures.
+
+## Device Lab (Week 11, Thursday)
+
+**Before class:** your web build is online, the engine build tools for your device are installed, and the build runs on your own laptop.
+
+1. Each team signs out one or two devices for two 25-minute slots.
+2. Deploy and check: does it start, do the controls work, is text readable, what is the frame rate?
+3. Log a screenshot, the fps, and one problem per device in your team log.
+4. Return the device charged and delete your build from it.
+
+**Submit:** the team device log (D2L).
+
+## Playtest Days (Week 12)
+
+**Tuesday:** half the teams host a station; everyone else plays, rotating every 12 minutes. **Thursday:** swap. Every team gets five or more players.
+
+At your station:
+
+1. **Set the scene** in one sentence: who the player is and what the goal is.
+2. **Watch.** Players think aloud. You stay silent and take notes on what they do.
+3. **Ask** after play: "What was this experience for?" "Where were you stuck?"
+4. The player scans your QR code and fills in the feedback form.
+
+**Hosting rules:** don't explain, don't defend, note what players do (not what you think), keep 8 to 10 minutes of play, and have a quick restart.
+
+### Feedback form (one per station you play)
+
+1. Which team and device?
+2. What was this experience for? (one sentence)
+3. Did it work for that purpose? (1 to 5)
+4. Where did you get stuck or confused?
+5. Were the controls clear on this device? (1 to 5)
+6. Which model or animation stood out? Which looked wrong?
+7. One thing to keep.
+8. One thing to change first.
+
+The instructor shares a Microsoft Forms copy. Each team prints its own QR code. The feedback you give counts toward your in-class grade.
+
+## Revision plan (due Week 13)
+
+1. Gather every note and form on one board.
+2. Group similar notes and name each group.
+3. Count how many players hit each problem.
+4. Pick the **three** fixes that matter most for your purpose, with an owner for each.
+
+Show the plan again at the Final Showcase: "players said X, we changed Y".
+
+## C-Day
+
+KSU's Computing Showcase (C-Day) runs at the end of each semester. Projects from CGDD courses can enter, with a **Games** judging track scored on technical quality, gameplay, originality, rigor, and broader impact [6].
+
+- Spring 2026 C-Day was April 22. Registration closed nine days before, and final materials were due two days before.
+- To register: every team member makes a free CMT account. One member submits the title, abstract, and a **draft poster** made with a CCSE template.
+- Accepted teams upload the poster as PDF and PPT, and may add a video of up to 3 minutes and a 30-second flash video. Your trailer fits.
+- All authors sign a consent and release form.
+
+Watch the C-Day page for Spring 2027 dates. Our abstract and poster draft are due in Week 12, in time to register.
+
+<Thread kind="realtime" title="Same assets, every device">
+
+The assets you built all term now meet real screens, inputs, and chips. The fix list from the Device Lab is usually the R1 checklist: LODs, materials, texture size, and UI that fits.
+
+</Thread>
+
+## References
+
+1. [Steamworks: Loading games onto Steam Deck](https://partner.steamgames.com/doc/steamdeck/loadgames)
+2. [Epic: Steam Deck quick start in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/steam-deck-quick-start-in-unreal-engine)
+3. [Unity: iOS environment setup](https://docs.unity3d.com/Manual/ios-environment-setup.html)
+4. [Epic: Set up iOS and iPadOS devices for development](https://dev.epicgames.com/documentation/unreal-engine/set-up-ios-ipados-and-tvos-devices-for-development-in-unreal-engine)
+5. [Publishing on Nintendo Switch 2: dev access and development kits (third-party, checked 15 Nov 2026)](https://switch-course.rendell.org.uk/module-03.html)
+6. [KSU CCSE: Computing Showcase (C-Day)](https://campus.kennesaw.edu/colleges-departments/ccse/events/computing-showcase/index.php) and [student resources](https://campus.kennesaw.edu/colleges-departments/ccse/events/computing-showcase/student-resources.php)

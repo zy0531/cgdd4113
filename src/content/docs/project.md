@@ -1,112 +1,139 @@
 ---
 title: Final Project
-description: One asset set, two outputs. A real-time asset pack running in an engine, and a trailer rendered in Blender.
+description: A team builds the 3D assets for a purpose-driven playable experience, shows progress at a midterm showcase, playtests it on real devices, and ends with a poster, a playable build, and a trailer.
 ---
 
 ## The brief
 
-Imagine you have built a 3D **game, training app, simulation, or XR experience**.
-You will not build the whole experience. You will build its **assets** and show
-them off in two ways.
+Your team designs a small **playable 3D experience with a purpose**. It might
+train a skill, simulate a situation, explain a concept, or create an XR
+experience. Examples: a fire-extinguisher drill for new campus staff, a walk
+through a cell for a biology class, a calm-down space for a waiting room.
 
-1. **Real-time asset pack.** Your assets run in Unity, Unreal, or Godot (your
-   choice) within a performance budget you set for a target device. Every hero
-   asset is also exported as a GLB file and checked in a web viewer.
-2. **Trailer.** A 30-second to 2-minute trailer rendered in Blender from the same
-   assets. You may edit and add audio in a video editor such as DaVinci Resolve
-   or Adobe Premiere Pro. The experience is 3D, so the trailer must show 3D work.
+Your team builds its **3D assets** in Blender, puts them in a playable build
+(Unity, Unreal, Godot, or the web), and tests it with real players on real devices.
 
-The same assets do both jobs. That is how studios work. The trailer shows what
-the assets can look like at their best. The asset pack proves they hold up in
-real time.
+You finish with three things:
+
+1. **A playable build** that runs on at least one class device (Steam Deck,
+   tablet, or browser) as well as a PC.
+2. **A trailer** of 60 to 90 seconds, rendered in Blender or captured from the
+   engine, that shows the experience and its purpose.
+3. **A poster** for the Final Showcase, ready for C-Day.
+
+The project starts in Week 2 and grows every week. Each individual assignment
+builds one asset from your team's asset list.
 
 ## Team
 
-- Up to two members. Solo work is allowed.
-- Choose a team name and a title for your imagined experience.
-- Sign up by the end of Week 5. Students who have not signed up work solo.
-
-## Requirements
-
-| Requirement | Trailer | Real-time pack |
-|---|---|---|
-| Humanoid model with appropriate animation | Yes | Yes |
-| Non-humanoid model with appropriate animation | Yes | Yes |
-| Polygon models | Yes | Yes |
-| NURBS or curve-based models (converted to mesh for real time) | Yes | Yes |
-| Materials and textures (PBR, metal/roughness) | Yes | Yes |
-| Dynamic effect (simulation or physics) | Yes | Baked or runtime |
-| Camera depth-of-field effect | Yes | Optional |
-| A clear narrative for the imagined experience | Yes | Shown in the demo scene |
-| Performance budget met on the target device | | Yes |
-| LODs for hero assets | | Yes |
-| AI use log and evidence table | Yes | Yes |
-
-Freedom comes with responsibility. Tell a thoughtful story that fits your
-audience.
-
-## Evidence table
-
-Your report includes one row per asset.
-
-| Asset | Method (hand / AI / AI + fix) | Tools | Budget met? | Evidence (render, wireframe, profiler shot) | Trailer timestamp |
-|---|---|---|---|---|---|
+- Two to four members. Solo work needs instructor approval.
+- Form your team and submit a one-paragraph idea in Week 2.
+- Every member owns assets on the asset list, and every member models,
+  textures, and animates at least one.
 
 ## Milestones
 
-| When | Milestone | Deliverable |
+| When | Milestone | What you show or submit |
 |---|---|---|
-| Week 2 | R2 lab | Your A2 room as a checked GLB with LODs |
-| Week 5 | Team sign-up | Team name, members |
-| Week 8 | Proposal presentation (15 min + 3 min feedback) | Slides, storyboard, asset list, budget sheet |
-| Week 13 | R-Lab | One AI-generated asset made real-time ready |
-| Week 14 | Final presentation (15 min + 3 min Q&A) | Trailer, live real-time demo |
-| Finals week | Final package | Asset pack, GLBs, .blend files, trailer, report |
+| Week 2 | Team and idea | Team members, purpose, and audience in one paragraph |
+| Week 3 | **Proposal pitch** (5 minutes) | Proposal deck and asset list |
+| Week 7 | **Midterm Showcase** (gallery walk) | Blockout of the whole scene, two or more finished textured hero assets, progress against the asset list |
+| Week 11 | Device Lab | The build running on one or two class devices, with a device log |
+| Week 12 | **Playtest Days** | A playable build with animated assets; feedback you gave to other teams |
+| Week 12 | C-Day draft | Abstract and poster draft |
+| Week 13 | Revision plan | The top three playtest findings and your fixes |
+| Week 14 | **Final Showcase** | Poster, playable build running, trailer |
+| Finals week | Final package | Everything below |
 
-### Proposal presentation (Week 8, 15 minutes)
+### Proposal pitch (Week 3)
 
-- Your team, the experience, and the trailer idea. Genre, scenario, characters, maps.
-- The story (setup, conflict, climax, resolution).
-- Sketches or mock-up screens. They can be rough.
-- Art style (low-poly, realistic, anime, cartoony) with one or two sample images.
-- Audio plan (music, sound effects).
-- Asset list, with the method you plan for each (hand, AI, AI + fix).
-- **Target device and budget sheet.**
-- Expected technical and design challenges, and how you will handle them.
-- Rendering environment, machine specs, and estimated render time.
-- Schedule as a Gantt chart.
+- The purpose and the audience. What should a player know, feel, or be able to do afterwards?
+- The experience in three to six storyboard frames.
+- Target devices (web, Steam Deck, tablet, PC, XR) and the input (gamepad, touch, keyboard).
+- Art style, with one or two reference images.
+- Asset list: each asset, its owner, and the planned method (hand, AI, AI + fix).
+- Your AI plan and the risks you expect.
+- A week-by-week plan to the Midterm Showcase.
 
-### Final presentation (Week 14, 15 minutes)
+### Midterm Showcase (Week 7)
 
-- Show the trailer.
-- Run the real-time demo live and show profiler numbers against your budget.
-- Walk through the design. Did you reach your goals?
-- Technical and design challenges.
-- Retrospective and future work.
+A gallery walk. Each team sets up a station. Classmates and guests walk around
+and leave comments.
 
-## Final package
+- The whole scene blocked out in Blender or the engine.
+- Two or more finished hero assets: modeled, UV-unwrapped, and textured, shown as turntable renders and as GLBs in the web viewer.
+- The asset list, marked done, in progress, or not started.
+- What changed since the proposal, and why.
 
-- Trailer video.
-- Real-time project (engine project or build) and a GLB for each hero asset.
+### Playtest Days (Week 12)
+
+See [R4 Deploy to Devices & Playtest](../modules/r4-deploy-playtest/). Half the
+teams host on Tuesday, the other half on Thursday. Your build must start
+quickly, run for 8 to 10 minutes of play, and restart cleanly. Players fill in
+the feedback form for each station they visit.
+
+### Final Showcase (Week 14)
+
+A poster session in class. Each team has its poster, its playable build running
+on a device, and its trailer playing on a loop. Visitors play, and the
+instructor and guests score each station.
+
+- **Poster:** title, team, purpose and audience, screenshots, the asset
+  pipeline (hand, AI, AI + fix), "players said X, we changed Y", and credits.
+  Use a CCSE C-Day template so the same poster can go to C-Day.
+- **Playable build:** runs on a class device or in the browser.
+- **Trailer:** 60 to 90 seconds. Show the purpose, the assets, and real play.
+
+## Requirements
+
+| Requirement | Where it shows |
+|---|---|
+| At least one rigged, animated humanoid character | Build and trailer |
+| At least one animated non-humanoid model or prop | Build and trailer |
+| Polygon models with clean topology | Build, poster |
+| PBR materials and textures (metal/roughness) | Build and trailer |
+| Hero assets exported as GLB and checked in the web viewer | Final package |
+| Runs on at least one class device or in the browser | Build |
+| Camera work: shot types, movement, depth of field | Trailer |
+| One extra from E5 or the self-study lessons: facial expression, cloth, effects, splats, or curves | Build or trailer |
+| AI use log and evidence table | Final package |
+
+## Evidence table
+
+The report includes one row per asset.
+
+| Asset | Owner | Method (hand / AI / AI + fix) | Tools | Evidence (render, wireframe, screenshot) | Where it appears |
+|---|---|---|---|---|---|
+
+## Final package (finals week)
+
+- Playable build (and the engine project, zipped), plus a GLB for each hero asset.
 - Blender files, zipped with textures packed.
-- Proposal and final presentation slides.
-- Report. Introduction, team roles, design (narrative, aesthetic, technical),
-  workflow and tools, budget results, AI use log, evidence table, retrospective,
-  and future work.
+- Trailer video.
+- Poster as PDF.
+- Playtest forms summary and revision plan.
+- Report: purpose and audience, team roles, design, workflow and tools,
+  AI use log, evidence table, playtest findings and changes, retrospective, and
+  future work.
+
+## C-Day
+
+We encourage every team to enter KSU's
+[Computing Showcase (C-Day)](https://campus.kennesaw.edu/colleges-departments/ccse/events/computing-showcase/index.php).
+Course projects from CGDD courses can enter, and C-Day has a Games judging track.
+Registration usually closes about nine days before the event and needs an
+abstract and a draft poster, so ours is due in Week 12. Your trailer can be the
+optional video. All authors sign C-Day's consent form.
 
 ## Tips
 
-- Plans change during production. That is normal.
-- Do the assignments. They are the building blocks, and you may reuse your
-  assignment models in the project.
-- Pre-made assets are allowed only to support the narrative. Credit them.
-- Do one thing well. A tight story, strong visuals, sound that fits, and an
-  immersive feel beat a long list of half-done features.
-- Keep it doable. Time and resources are limited.
-- Render often, and test on your target device often.
-- Document your process. Store assets in shared, backed-up storage or Git with
-  LFS.
+- Keep the purpose in every decision. Cut what does not serve it.
+- Do the assignments. Each one builds an asset you will use.
+- Pre-made assets are allowed only to support your purpose. Credit them.
+- Deploy early. A web build in Week 9 saves the Device Lab.
+- Small and polished beats large and broken.
+- Store work in shared, backed-up storage or Git with LFS.
 
 ## Inspiration
 
-- Past CGDD 4113 trailers appear on the [Showcase](../showcase/) as students opt in.
+- Past CGDD 4113 work appears on the [Showcase](../showcase/) as students opt in.
