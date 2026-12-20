@@ -84,7 +84,7 @@ export const schedule: Week[] = [
     due: 'Final exam. Final package: build, GLBs, trailer, poster PDF, AI use log, report' },
 ];
 
-// Self-study lessons: full pages and slides, not taught in class.
+// Lessons with pages and slides that have no class session.
 export const selfStudy: Session[] = [
   { code: 'B4', title: 'Curves & NURBS', slug: 'modules/b4-curves-nurbs', deck: 'b4-curves-nurbs' },
   { code: 'F1', title: 'Cloth Simulation', slug: 'modules/f1-cloth-simulation', deck: 'f1-cloth-simulation' },

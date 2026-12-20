@@ -32,14 +32,14 @@ export default defineConfig({
           { label: 'R · Real-Time', items: [
             { label: 'R1 Real-Time Assets', slug: 'modules/r1-real-time-assets' },
             { label: 'R2 Export & Check Lab', slug: 'modules/r2-export-check-lab' },
-            { label: 'R3 AI-to-Real-Time Studio (self-study)', slug: 'modules/r3-ai-to-real-time-studio' },
+            { label: 'R3 AI-to-Real-Time Studio', slug: 'modules/r3-ai-to-real-time-studio' },
             { label: 'R4 Deploy to Devices & Playtest', slug: 'modules/r4-deploy-playtest' },
           ] },
           { label: 'B · Modeling', items: [
             { label: 'B1 Polygon Modeling', slug: 'modules/b1-polygon-modeling' },
             { label: 'B2 Guidelines & Topology', slug: 'modules/b2-modeling-guidelines-topology' },
             { label: 'B3 Retopology', slug: 'modules/b3-retopology' },
-            { label: 'B4 Curves & NURBS (self-study)', slug: 'modules/b4-curves-nurbs' },
+            { label: 'B4 Curves & NURBS', slug: 'modules/b4-curves-nurbs' },
             { label: 'B5 Organic Character Modeling', slug: 'modules/b5-organic-character-modeling' },
           ] },
           { label: 'C · Look Development', items: [
@@ -60,9 +60,9 @@ export default defineConfig({
             { label: 'E5 Facial Expression Animation', slug: 'modules/e5-facial-expression-animation' },
           ] },
           { label: 'F · Effects & Camera', items: [
-            { label: 'F1 Cloth Simulation (self-study)', slug: 'modules/f1-cloth-simulation' },
+            { label: 'F1 Cloth Simulation', slug: 'modules/f1-cloth-simulation' },
             { label: 'F2 Camera & Shot Language', slug: 'modules/f2-camera-shot-language' },
-            { label: 'F3 Cloth, Effects & Splats (self-study)', slug: 'modules/f3-dynamic-effects' },
+            { label: 'F3 Cloth, Effects & Splats', slug: 'modules/f3-dynamic-effects' },
           ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },

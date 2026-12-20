@@ -6,7 +6,7 @@ const units: Record<string, string> = {
   E: 'Characters', F: 'Cinematics & Effects', R: 'Real-Time & AI Studio',
 };
 const seen = new Set<string>();
-const lessons = [...schedule.flatMap((w) => w.sessions.map((s) => ({ ...s, week: w.week as number | string | null }))), ...selfStudy.map((s) => ({ ...s, week: 'Self-study' as number | string | null }))]
+const lessons = [...schedule.flatMap((w) => w.sessions.map((s) => ({ ...s, week: w.week as number | string | null }))), ...selfStudy.map((s) => ({ ...s, week: null as number | string | null }))]
   .filter((s) => /^[A-Z]\d$/.test(s.code) && !seen.has(s.code) && seen.add(s.code));
 const groups = Object.entries(units).map(([k, name]) => ({ k, name, items: lessons.filter((l) => l.code.startsWith(k)).sort((a, b) => a.code.localeCompare(b.code)) }));
 ---
@@ -20,7 +20,7 @@ const groups = Object.entries(units).map(([k, name]) => ({ k, name, items: lesso
           <li class={l.slug ? 'ready' : 'soon'}>
             {l.slug ? <a href={url(l.slug + '/')}><code>{l.code}</code> {l.title}</a>
                     : <span><code>{l.code}</code> {l.title}</span>}
-            <span class="wk">{typeof l.week === 'number' ? `Wk ${l.week}` : l.week}</span>
+            {l.week !== null && <span class="wk">{typeof l.week === 'number' ? `Wk ${l.week}` : l.week}</span>}
           </li>
         ))}
       </ul>

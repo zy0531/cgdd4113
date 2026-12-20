@@ -1,5 +1,5 @@
 ---
-title: F1 · Cloth Simulation (self-study)
+title: F1 · Cloth Simulation
 description: How cloth simulation works, draping, pinning, and colliding cloth in Blender 5.3, fabric presets, wind, fixing common problems, caching and baking, node-based cloth, and cloth for games, simulations, and XR.
 ---
 
@@ -7,17 +7,13 @@ import LessonInfo from '../../../components/LessonInfo.astro';
 import Thread from '../../../components/Thread.astro';
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-<LessonInfo code="F1" week="Self-study" slides="f1-cloth-simulation.html" verified="2026-12-15" outcomes={[
+<LessonInfo code="F1" slides="f1-cloth-simulation.html" verified="2026-12-15" outcomes={[
   'Explain cloth as points and springs.',
   'Drape cloth over a collider and pin a garment to a character.',
   'Tune fabric with presets, mass, bending, and wind.',
   'Fix pass-through, jitter, and explosions.',
   'Bake a sim and choose a real-time cloth method.',
 ]} />
-
-<Aside type="note" title="Self-study page">
-This lesson has no class session. Use it when your project needs cloth. [F3](../f3-dynamic-effects/) (also self-study) has a short cloth overview with smoke, fire, liquid, fracture, and splats.
-</Aside>
 
 ## How it works
 

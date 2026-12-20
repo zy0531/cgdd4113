@@ -1,12 +1,12 @@
 ---
 import { url } from './util';
-interface Props { code: string; week: number | string; slides?: string; outcomes: string[]; verified: string }
+interface Props { code: string; week?: number | string; slides?: string; outcomes: string[]; verified: string }
 const { code, week, slides, outcomes, verified } = Astro.props;
 ---
 <div class="lesson-info">
   <div class="li-row">
     <span class="li-code">{code}</span>
-    <span>{typeof week === 'number' ? `Week ${week}` : week}</span>
+    {week !== undefined && <span>{typeof week === 'number' ? `Week ${week}` : week}</span>}
     {slides && <a class="li-slides" href={url('slides/' + slides)} target="_blank" rel="noopener">Open slides ↗</a>}
     {slides && <span class="li-pw">class password in D2L</span>}
     <span class="li-verified">Content last verified {verified}</span>

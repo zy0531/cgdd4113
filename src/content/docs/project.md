@@ -109,7 +109,7 @@ instructor and guests score each station.
 | Hero assets exported as GLB and checked in the web viewer | Final package |
 | Runs on at least one class device or in the browser | Build |
 | Camera work: shot types, movement, depth of field | Trailer |
-| One extra from E5 or the self-study lessons: facial expression, cloth, effects, splats, or curves | Build or trailer |
+| One extra: facial expression, cloth, effects, splats, or curves | Build or trailer |
 | AI use log and evidence table | Final package |
 
 ## Evidence table
