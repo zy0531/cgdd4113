@@ -12,6 +12,8 @@ license, listed next to each one.
 **Models open in Blender 5** with File › Import › glTF 2.0 or Wavefront (.obj).
 They come in at real scale in meters, standing up.
 
+Each file becomes available when its lesson opens in class. Until then its link does not work.
+
 ## Models made for the course
 
 | File | Lessons | What it is |

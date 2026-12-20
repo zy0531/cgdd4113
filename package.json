@@ -6,7 +6,7 @@
   "scripts": {
     "sync-slides": "node scripts/sync-slides.mjs",
     "dev": "npm run sync-slides && astro dev",
-    "build": "npm run sync-slides && astro build",
+    "build": "npm run sync-slides && node scripts/apply-release.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

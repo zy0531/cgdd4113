@@ -1,0 +1,55 @@
+name: Release lessons
+
+# The open/close button. Actions tab > "Release lessons" > Run workflow.
+# Type lesson codes (A1 R1), a module letter (B = every B lesson), or "all".
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Open or close
+        type: choice
+        options: [open, close]
+        default: open
+      lessons:
+        description: 'Lessons, e.g. "A1 A2", a module letter like "B", or "all"'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-lessons
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Update release.json
+        env:
+          ACTION: ${{ inputs.action }}
+          LESSONS: ${{ inputs.lessons }}
+        run: node scripts/set-release.mjs "$ACTION" "$LESSONS" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        env:
+          ACTION: ${{ inputs.action }}
+          LESSONS: ${{ inputs.lessons }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/release.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Release: $ACTION $LESSONS"
+          git push
+  deploy:
+    needs: update
+    uses: ./.github/workflows/deploy.yml
