@@ -118,3 +118,9 @@ figure.shot figcaption { font-size: .8rem; color: var(--sl-color-gray-3); margin
 .figpair { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center; }
 .figpair img { max-height: 520px; width: auto; }
 @media (max-width: 700px) { .costgrid { grid-template-columns: repeat(2, 1fr); } .figpair { grid-template-columns: 1fr; } }
+.rel-admin { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: #231f20; color: #fff; border-top: 4px solid #ffc629; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: .85rem; max-width: 260px; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.rel-admin button, #release-panel button { background: #ffc629; color: #231f20; border: 0; border-radius: 6px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
+.rel-admin button:disabled, #release-panel button:disabled { opacity: .5; cursor: default; }
+.rel-table td { vertical-align: top; }
+.rel-row { display: inline-flex; gap: 6px; align-items: center; margin: 0 14px 8px 0; }
+.rel-row .on { color: #2e7d32; font-weight: 700; } .rel-row .off { color: #c0392b; }

@@ -18,6 +18,7 @@ export default defineConfig({
       description:
         'Kennesaw State University course on 3D modeling and animation with Blender, open AI models, and real-time assets for games, simulation, and XR.',
       customCss: ['./src/styles/ksu.css'],
+      head: [{ tag: 'script', attrs: { src: '/cgdd4113/release-admin.js', defer: true } }],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/zy0531/cgdd4113' }],
       lastUpdated: true,
       sidebar: [
