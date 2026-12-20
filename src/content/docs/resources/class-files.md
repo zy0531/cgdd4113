@@ -18,7 +18,7 @@ They come in at real scale in meters, standing up.
 |---|---|---|
 | [raw_ai_creature.glb](../../downloads/b3/raw_ai_creature.glb) | B3, R3 | Stands in for a raw image-to-3D result: 150,884 triangles, one shell, no UVs, per-vertex color, a lumpy surface |
 | [chair_dense.glb](../../downloads/r2/chair_dense.glb) | R2 | A dense chair, 60,000 triangles, for the LOD chain |
-| [crate.obj](../../downloads/c3/crate.obj), [crate_small.obj](../../downloads/c3/crate_small.obj) | C3, F3 | 0.6 m and 0.4 m crates in quads, no UVs |
+| [crate.obj](../../downloads/c3/crate.obj), [crate_small.obj](../../downloads/c3/crate_small.obj) | C3, F1 | 0.6 m and 0.4 m crates in quads, no UVs |
 | [barrel.obj](../../downloads/c3/barrel.obj) | C3 | A 0.9 m barrel, 24 sides, all quads, no UVs |
 | [bake_panel_high.glb](../../downloads/c4/bake_panel_high.glb) | C4 | High poly sci-fi panel, 160,000 triangles |
 | [bake_panel_low.obj](../../downloads/c4/bake_panel_low.obj) | C4 | Its low poly: 6 quads with UVs ready |

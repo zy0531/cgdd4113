@@ -64,7 +64,7 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 | Aperture and depth of field chart | [Capture the Atlas: Depth of field](https://capturetheatlas.com/depth-of-field-photography/) |
 | Zoom vs dolly hallway | [YouTube: zoom vs dolly](https://www.youtube.com/watch?v=R994JUx7PJ8) |
 
-## F3 · Cloth, Dynamic Effects & Splats
+## F1 · Cloth, Effects & Splats
 
 | Figure | Source |
 |---|---|

@@ -6,6 +6,10 @@ import starlight from '@astrojs/starlight';
 // Hosted on GitHub Pages under the zy0531 account. Change `base` if the repo name changes.
 export default defineConfig({
   site: 'https://zy0531.github.io',
+  redirects: {
+    '/modules/f1-cloth-simulation': '/cgdd4113/modules/f1-cloth-effects-splats/',
+    '/modules/f3-dynamic-effects': '/cgdd4113/modules/f1-cloth-effects-splats/',
+  },
   base: '/cgdd4113',
   integrations: [
     starlight({
@@ -60,9 +64,8 @@ export default defineConfig({
             { label: 'E5 Facial Expression Animation', slug: 'modules/e5-facial-expression-animation' },
           ] },
           { label: 'F · Effects & Camera', items: [
-            { label: 'F1 Cloth Simulation', slug: 'modules/f1-cloth-simulation' },
+            { label: 'F1 Cloth, Effects & Splats', slug: 'modules/f1-cloth-effects-splats' },
             { label: 'F2 Camera & Shot Language', slug: 'modules/f2-camera-shot-language' },
-            { label: 'F3 Cloth, Effects & Splats', slug: 'modules/f3-dynamic-effects' },
           ] },
         ] },
         { label: 'Resources', items: [{ autogenerate: { directory: 'resources' } }] },

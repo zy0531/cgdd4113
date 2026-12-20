@@ -1,0 +1,241 @@
+---
+title: F1 · Cloth, Effects & Splats
+description: Cloth simulation (draping, pinning, presets, wind, fixes, baking, node cloth), smoke, fire, and liquid in Blender 5.3 domains, destruction with Cell Fracture and rigid bodies, native Gaussian splat import, and how simulations ship in games, sims, and XR.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<LessonInfo code="F1" slides="f1-cloth-effects-splats.html" verified="2026-12-20" outcomes={[
+  'Explain cloth as points and springs, and fix pass-through, jitter, and explosions.',
+  'Drape cloth over a collider and pin a garment to a character.',
+  'Set up and bake smoke, fire, and liquid in a fluid domain.',
+  'Fracture an object and simulate it with rigid bodies.',
+  'Import a Gaussian splat and use it as a backdrop.',
+  'Turn a simulation into cloth bones, a flipbook, or pre-fractured pieces for real time.',
+]} />
+
+This lesson has two parts: **cloth**, then **effects and splats**. Use the part
+your project needs.
+
+## Part 1 · Cloth
+
+### How it works
+
+Cloth is a grid of points joined by springs. **Structural** springs resist
+stretching, **shear** springs resist skewing, **bending** springs resist folding.
+Each frame, forces move the points and the solver pulls the springs back.
+**Quality Steps** sets how many times per frame. More steps: less stretch, slower bake.
+
+### Drape a tablecloth
+
+<Steps>
+
+1. Add a plane above a table. Edit Mode › right-click › Subdivide, about 30 cuts.
+2. Select the table. Physics tab › **Collision**.
+3. Select the plane. Physics tab › **Cloth**. Pick a preset.
+4. Press <kbd>Space</kbd> from frame 1. Change a setting, return to frame 1, play again.
+
+</Steps>
+
+### Pin a cape or skirt
+
+Fall's nCloth *Point to Surface* constraint becomes a **Pin Group**.
+
+<Steps>
+
+1. Edit Mode: <kbd>Alt</kbd>+click the edge loop that should stay attached.
+2. Object Data › Vertex Groups › **+**, name it `Pin`, **Assign**.
+3. Cloth › Shape › **Pin Group** = Pin.
+4. Character body: Physics › **Collision**.
+5. Parent the garment to the rig, or put an Armature modifier above Cloth in the stack.
+
+</Steps>
+
+### Fabric presets
+
+| Preset | Vertex mass | Character |
+|---|---|---|
+| Silk | 0.15 kg | Light, fine wrinkles |
+| Cotton | 0.3 kg | Default, soft folds |
+| Denim | 1 kg | Heavy, big folds |
+| Leather | 0.4 kg | Very stiff bending |
+| Rubber | 3 kg | Stretchy, bouncy |
+
+Change one value at a time: Mass, Stiffness › Bending, Damping, Air Viscosity. Apply scale first.
+
+### Wind
+
+<kbd>Shift</kbd>+<kbd>A</kbd> › Force Field › **Wind**. Aim the arrow at the cloth,
+raise Strength, add Noise for gusts. The cloth's **Field Weights** panel scales each force.
+
+### Troubleshooting
+
+| Problem | Fixes |
+|---|---|
+| Passes through | Raise Quality Steps and Collision Quality, raise collision Distance, thicker collider |
+| Jitters | Raise Damping, lower collision Distance, remove overlapping collider faces |
+| Explodes | Apply scale, start outside the collider, weaken forces |
+| Rubbery | Lower Tension stiffness, raise Mass, subdivide more |
+
+### Cache and bake
+
+Physics › Cloth › **Cache**: set Start and End, click **Bake**. Scrub, render, or
+animate on top. **Free Bake** before changing settings. To freeze a draped shape,
+pick a frame and **Apply** the Cloth modifier.
+
+### Node-based cloth
+
+Blender 5.2 added experimental **Cloth Dynamics** and **Hair Dynamics** node-group
+assets built on an XPBD solver [1]. They run inside a Geometry Nodes simulation zone
+and can tear cloth. Self-collision is missing for now and colliders must be closed [2].
+Use the Cloth modifier for course work.
+
+<Thread kind="ai" title="A fabric test rig">
+
+Ask an assistant for a script that adds four subdivided planes with Cloth
+modifiers set to silk, cotton, denim, and leather values, each over a sphere.
+Bake, render one frame, and compare with Blender's real presets. Log the fixes.
+
+</Thread>
+
+<Thread kind="realtime" title="Cloth for games, sims, and XR">
+
+| Method | Cost | Use |
+|---|---|---|
+| Cloth bones | Low; exports as skinning | Capes, tails, banners on any device |
+| Engine cloth (Unity Cloth, Unreal Chaos Cloth) | CPU every frame | The one garment the player watches |
+| Baked cache (Alembic, USD) | Large files | Film-quality cutscenes in Unreal |
+| Static drape | Free | Tablecloths, flags at rest |
+
+On phones and standalone headsets, prefer a static drape or a few cloth bones.
+
+</Thread>
+
+## Part 2 · Effects and splats
+
+### Smoke and fire
+
+<Steps>
+
+1. Select the emitter. Object › Quick Effects › **Quick Smoke**. A Smoke Domain appears.
+2. Emitter: Physics › Fluid › Flow Type **Fire + Smoke**.
+3. Domain: **Resolution Divisions** 32 to test, 128 or more for the final.
+4. Domain › Cache: Type **All**, then **Bake Data**.
+5. The domain uses a **Principled Volume** material. Render in EEVEE or Cycles.
+
+</Steps>
+
+| Setting | Effect |
+|---|---|
+| Resolution Divisions | Detail. Doubling it gives 8 times the cells |
+| Buoyancy (Density, Heat) | Hot gas rises, heavy smoke sinks |
+| Vorticity | Adds small swirls a coarse grid loses |
+| Adaptive Domain | Shrinks the box to the smoke, saving memory (Maya's Auto Resize) |
+
+### Liquid
+
+<Steps>
+
+1. Select the source. Object › Quick Effects › **Quick Liquid**.
+2. Flow Behavior: **Inflow** pours without stopping, **Geometry** drops one volume.
+3. Tank and obstacles: Physics › Fluid › **Effector** (Collision).
+4. Domain: Bake Data, then turn on Mesh and **Bake Mesh**.
+
+</Steps>
+
+### Destruction
+
+<Steps>
+
+1. Edit › Preferences › Get Extensions: install **Cell Fracture**.
+2. Object › Quick Effects › Cell Fracture. Source Limit sets the number of pieces.
+3. Select all pieces: Object › Rigid Body › **Add Active**. Ground: **Add Passive**.
+4. Rigid Body › Dynamics › **Start Deactivated** (Fall's Bullet "Initially Sleeping"). Copy from Active to all pieces.
+5. Bake in Scene › Rigid Body World › Cache. For export: Object › Rigid Body › **Bake to Keyframes**.
+
+</Steps>
+
+### Gaussian splats
+
+Splats are millions of soft, colored blobs trained from photos or video. They look
+like the captured place, lighting included, but have no triangles.
+
+Blender 5.3 imports splats natively from PLY, SPZ, and glTF files. They arrive as a
+point cloud of type *3D Gaussian Splats* and render in Workbench, EEVEE, and Cycles.
+Geometry Nodes can crop them and switch them to plain points (**Set Point Cloud Type**).
+Splat export is not supported in 5.3 [4][5].
+
+| | Point cloud | Gaussian splats | Mesh |
+|---|---|---|---|
+| Looks like the real place | No | Yes | Depends on textures |
+| Relights | No | Mostly no (lighting baked in) | Yes |
+| Edit, collide, rig | Hard | Hard | Yes |
+| Typical size | Small | Large | Small to medium |
+
+<Thread kind="ai" title="Capture or generate a backdrop">
+
+1. Film a place on campus with a phone, or generate a world (World Labs Marble, for example).
+2. Train or export a splat.
+3. Import into Blender 5.3, crop with Geometry Nodes.
+4. Place your character in front.
+5. Log the tool, license, and consent. Ask before capturing people or private spaces.
+
+</Thread>
+
+<Thread kind="realtime" title="Effects in games, sims, and XR">
+
+| Effect | Real-time method |
+|---|---|
+| Smoke, fire, explosions | Flipbook textures on particles (Unreal Niagara, Unity VFX Graph) |
+| Destruction | Pre-fractured pieces simulated in the engine, or baked to keyframes |
+| Liquid | Shader water: animated normals and vertex waves |
+| Captured places | Splats through engine plugins, web viewers, or the glTF splat extension |
+
+See-through particles cause overdraw, the most common effects cost. In XR, flat
+flipbook cards can look fake up close: keep them in the distance or cross several.
+Profile on the device with the effect on and off.
+
+</Thread>
+
+## Practice
+
+Make one simulation two ways: a baked, rendered film version and a real-time
+version in your engine. Pick one:
+
+- **Cloth:** pin a cape, skirt, scarf, or flag to your character and play it over your E3 walk with some wind. Real time: cloth bones or a static drape.
+- **Effect:** smoke, fire, liquid, or destruction. Real time: a flipbook, pre-fractured pieces, or a cropped splat.
+
+Compare bake time, file size, and frame time. Submit the render, a capture of the
+real-time version, and your numbers in D2L.
+
+## Files for this lesson
+
+| File | What it is |
+|---|---|
+| [mannequin_apose.glb](../../downloads/e1/mannequin_apose.glb) | A collision body for your cape or skirt if your character is not ready. |
+| [crate.obj](../../downloads/c3/crate.obj) | A crate to break with Cell Fracture for the destruction option. |
+
+All course files are listed on [Class files](../../resources/class-files/).
+
+## Key takeaways
+
+- Cloth is points and springs. Colliders get Collision; garments get Cloth and a pin group.
+- Quality steps fix most pass-through.
+- Smoke and liquid live in a voxel domain. Resolution costs time.
+- Bake every simulation before you render or export.
+- Destruction: Cell Fracture, then active pieces that start deactivated.
+- Blender 5.3 imports splats; their lighting is baked in.
+- Real time: cloth bones or a drape, flipbooks, pre-fractured pieces, cropped splats.
+
+## References
+
+1. [Digital Production: Blender 5.2 LTS lands with node physics](https://digitalproduction.com/2026/07/21/blender-5-2-lts-lands-with-node-physics.md)
+2. [Blender manual: Cloth Dynamics node](https://docs.blender.org/manual/en/dev/modeling/geometry_nodes/simulation/cloth_dynamics.html)
+3. [Blender manual: Cloth physics](https://docs.blender.org/manual/en/latest/physics/cloth/index.html)
+4. [Digital Production: Blender 5.3 brings Gaussian splats home](https://digitalproduction.com/2026/09/22/blender-5-3-brings-gaussian-splats-home/)
+5. [Cinevva: Blender 5.3 imports and renders splats, cannot export them yet](https://app.cinevva.com/news/2026-09-16-blender-5-3-gaussian-splats)
+6. [Blender manual: Fluid simulation](https://docs.blender.org/manual/en/latest/physics/fluid/index.html)
+7. [Blender manual: Rigid body](https://docs.blender.org/manual/en/latest/physics/rigid_body/index.html)
+8. [Unity: VFX Graph e-book for Unity 6](https://unity.com/blog/unity-6-vfx-graph-ebook)

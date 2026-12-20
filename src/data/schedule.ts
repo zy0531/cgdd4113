@@ -87,7 +87,6 @@ export const schedule: Week[] = [
 // Lessons with pages and slides that have no class session.
 export const selfStudy: Session[] = [
   { code: 'B4', title: 'Curves & NURBS', slug: 'modules/b4-curves-nurbs', deck: 'b4-curves-nurbs' },
-  { code: 'F1', title: 'Cloth Simulation', slug: 'modules/f1-cloth-simulation', deck: 'f1-cloth-simulation' },
-  { code: 'F3', title: 'Cloth, Dynamic Effects & Gaussian Splats', slug: 'modules/f3-dynamic-effects', deck: 'f3-dynamic-effects' },
+  { code: 'F1', title: 'Cloth, Effects & Splats', slug: 'modules/f1-cloth-effects-splats', deck: 'f1-cloth-effects-splats' },
   { code: 'R3', title: 'AI-to-Real-Time Studio', slug: 'modules/r3-ai-to-real-time-studio', deck: 'r3-ai-to-real-time-studio' },
 ];
