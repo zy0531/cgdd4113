@@ -8,6 +8,16 @@ sidebar:
 Outside sources for figures and models in CGDD 4113 slides and lesson pages. All
 other figures, diagrams, and interactive demos were made for this course. Last updated 2026-12-15.
 
+## R1 · Real-Time Assets
+
+| Figure | Source |
+|---|---|
+| Graphics pipeline, triangle to pixels | Alexander Overvoorde, [Vulkan simplified pipeline](https://commons.wikimedia.org/wiki/File:Vulkan_simplified_pipeline.svg), CC BY-SA 4.0 |
+| CPU vs GPU cores | NVIDIA, [CPU vs GPU](https://commons.wikimedia.org/wiki/File:Cpu-gpu.svg), CC BY 3.0 |
+| Dolphin triangle mesh | Chrschn, [Dolphin triangle mesh](https://commons.wikimedia.org/wiki/File:Dolphin_triangle_mesh.png), public domain |
+| Mipmap example | Mulad, [MipMap Example STS101](https://commons.wikimedia.org/wiki/File:MipMap_Example_STS101.jpg), CC BY-SA 3.0 |
+| Particle fire | Jtsiomb, [Particle sys fire](https://commons.wikimedia.org/wiki/File:Particle_sys_fire.jpg), public domain |
+
 ## Models and screenshots used across lessons
 
 | Item | Used in | Source | License |
