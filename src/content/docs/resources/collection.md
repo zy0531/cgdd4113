@@ -14,3 +14,11 @@ Tools that turn a text description into something you can play or explore. Use t
 | Resource | What it does | Good to know |
 |---|---|---|
 | [Pillowfort](https://labs.google.com/pillowfort/) (Google Labs) | Describe a game in plain language and draw on the game screen to build, edit, play, and share it. | Free preview with weekly limits. Needs a personal Google account, age 18+, and a supported region. |
+
+## Characters and faces
+
+Models and tools for building human characters, heads, and facial animation.
+
+| Resource | What it does | Good to know |
+|---|---|---|
+| [GNM: Generative aNthropometric Model](https://google.github.io/GNM/) (Google) | A 3D head model with separate controls for identity, expression, and pose, including eyes, teeth, and tongue. A companion tool turns a photo or video into a GNM head mesh with OpenXR blendshapes. | Open source under Apache 2.0, free for class and commercial use. Python code on [GitHub](https://github.com/google/GNM). [Technical report](https://arxiv.org/abs/2607.23687). |
