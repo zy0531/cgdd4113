@@ -5,6 +5,7 @@ description: Frame budgets on different hardware, 3D file formats and what each 
 
 import LessonInfo from '../../../components/LessonInfo.astro';
 import Thread from '../../../components/Thread.astro';
+import { url as siteUrl } from '../../../components/util';
 
 <LessonInfo code="R1" week={2} slides="r1-real-time-assets.html" verified="2026-12-14" outcomes={[
   'Explain why a real-time frame is measured in milliseconds and what spends it.',
@@ -42,17 +43,64 @@ on the device.
 
 ## One frame, start to finish
 
-Each frame, the **CPU** updates the game and the animation poses, skips what the
-camera cannot see, and sends **draw calls**. The **GPU** then places every
-triangle's corners on screen (bending skinned meshes to their bones) and colors
-every pixel with its material, reading textures from **GPU memory**. All of it
-must finish before the screen refreshes.
+<div class="figpair">
+<figure class="shot">
+  <img src={siteUrl('images/r/pipeline_vulkan.png')} alt="The graphics pipeline: input assembler, vertex shader, tessellation, geometry shader, rasterization, fragment shader, color blending, framebuffer" loading="lazy" />
+  <figcaption>The graphics pipeline. Alexander Overvoorde, <a href="https://commons.wikimedia.org/wiki/File:Vulkan_simplified_pipeline.svg">Vulkan simplified pipeline</a>, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+</figure>
+<div>
+
+The figure follows one triangle through the GPU. Its three corners come in from
+the mesh (**input assembler**). The **vertex shader** places each corner on the
+screen; this is also where skinned meshes bend to their bones. **Rasterization**
+finds the pixels the triangle covers. The **fragment shader** colors each pixel
+with its material and textures. **Color blending** mixes see-through layers, and
+the result lands in the **framebuffer**, the picture shown on screen. Tessellation
+and geometry shaders are optional steps that most game assets skip.
+
+Before any of this, the **CPU** runs the game, picks each character's pose,
+skips what the camera cannot see, and sends a **draw call** for each object and
+material. All of it must finish before the screen refreshes.
+
+</div>
+</div>
+
+<figure class="shot">
+  <img src={siteUrl('images/r/cpu_vs_gpu.png')} alt="A CPU has a few large cores with large control and cache areas; a GPU has many small cores" loading="lazy" style="max-width:640px;" />
+  <figcaption>NVIDIA, <a href="https://commons.wikimedia.org/wiki/File:Cpu-gpu.svg">CPU vs GPU</a>, CC BY 3.0, via Wikimedia Commons.</figcaption>
+</figure>
+
+The diagram shows why the work is split. A **CPU** has a few large cores (ALUs)
+with big control and cache areas: it is fast at long chains of decisions, like
+game logic and preparing draw calls. A **GPU** has thousands of small cores in
+rows: it runs the same small program on many corners or pixels at once. Both read
+from **DRAM**, the memory that holds meshes and textures. On phones, Quest, and
+Steam Deck, the CPU and GPU share that one memory.
 
 **Frame time = 1000 ms ÷ refresh rate:** 60 Hz is 16.7 ms, 72 Hz is 13.9 ms,
 90 Hz is 11.1 ms, and 120 Hz is 8.3 ms. The CPU and GPU work side by side, so the
 slower one sets the pace.
 
 ## Five costs
+
+<div class="costgrid">
+<figure><img src={siteUrl('images/r/triangle_mesh_dolphin.png')} alt="A dolphin built from triangles" loading="lazy" /><figcaption><b>Triangles</b>GPU · Chrschn, public domain</figcaption></figure>
+<figure><div style="height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:6px;color:#231f20;font-size:1.6rem;">🪑🪑🪑<span style="font-size:.7rem;font-weight:700;">1 per object per material</span></div><figcaption><b>Draw calls</b>CPU</figcaption></figure>
+<figure><img src={siteUrl('images/r/mipmap_example.jpg')} alt="A texture stored at several sizes" loading="lazy" /><figcaption><b>Texture memory</b>Memory · Mulad, CC BY-SA 3.0</figcaption></figure>
+<figure><img src={siteUrl('images/r/skinned_character.gif')} alt="A character mesh bending with its skeleton" loading="lazy" /><figcaption><b>Skinned characters</b>CPU + GPU</figcaption></figure>
+<figure><img src={siteUrl('images/r/particle_fire.jpg')} alt="Fire made of many particles" loading="lazy" /><figcaption><b>Particles</b>GPU · Jtsiomb, public domain</figcaption></figure>
+</div>
+
+Every asset you make spends part of the frame in one of five ways. The **dolphin**
+shows a surface cut into triangles; the GPU moves every corner every frame.
+**Draw calls** are requests from the CPU, about one per object per material, so a
+room of many separate pieces is costly even if each piece is simple. The
+**mipmap** image shows one texture stored at several sizes; textures live in
+memory, and the smaller copies are used far away to save reading time. The
+**skinned character** bends its mesh to a skeleton every frame. The **particle
+fire** is many small see-through cards; where they overlap, the same pixel is
+colored again and again (overdraw). The table gives each cost's source in the
+pipeline, the hardware that pays, the fix, and the range used in the slide demo.
 
 | Cost | What it is | Comes from | Hardware that pays | Lever | Demo range and cost |
 |---|---|---|---|---|---|
@@ -114,9 +162,16 @@ Measured on the course croissant model:
 | + WebP textures | 371 KB |
 | + 512 px textures | 149 KB |
 
-The mesh is only 45 KB. **Shrink the textures first.** On the GPU, JPEG and WebP
-are decoded to full RGBA: three 1k textures take about 16 MB. **KTX2** (Basis
-Universal) stays compressed on the GPU, about 4 MB.
+The mesh is only 45 KB. **Shrink the textures first.**
+
+Download size is only half the story. While the game runs, the GPU holds every
+texture in memory. JPEG and WebP shrink the file, but the GPU unpacks them to full
+size: one 1K texture is 1024 × 1024 pixels × 4 bytes ≈ 4.2 MB, plus about a third
+more for mipmaps ≈ 5.6 MB. The croissant's three maps (color, normal, roughness)
+take about **16.8 MB** whether they arrived as JPEG or WebP. **KTX2** (Basis
+Universal) is a texture format the GPU reads while it stays compressed, so the
+same maps take about **4 MB**. JPEG and WebP shrink the download only; KTX2
+shrinks both.
 
 ## Levels of detail (LOD)
 
