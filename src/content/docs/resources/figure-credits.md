@@ -21,7 +21,7 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 
 | Item | Used in | Source | License |
 |---|---|---|---|
-| Croissant 3D model | A1, R1, R2, B3, C1, C2 demos | [Poly Haven: Croissant](https://polyhaven.com/a/croissant) | CC0 |
+| Croissant 3D model | A1, R1, B3, C1, C2 demos | [Poly Haven: Croissant](https://polyhaven.com/a/croissant) | CC0 |
 | Blender 5.3 default startup screenshot | A2 | [Blender Manual](https://docs.blender.org/manual/en/latest/interface/window_system/introduction.html) | CC BY-SA 4.0 |
 
 ## B2 · Modeling Guidelines & Topology

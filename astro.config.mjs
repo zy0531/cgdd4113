@@ -7,6 +7,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://zy0531.github.io',
   redirects: {
+    '/modules/r2-export-check-lab': '/cgdd4113/modules/r1-real-time-assets/#part-3--export--check-lab',
     '/modules/f1-cloth-simulation': '/cgdd4113/modules/f1-cloth-effects-splats/',
     '/modules/f3-dynamic-effects': '/cgdd4113/modules/f1-cloth-effects-splats/',
   },
@@ -35,7 +36,6 @@ export default defineConfig({
           ] },
           { label: 'R · Real-Time', items: [
             { label: 'R1 Real-Time Assets', slug: 'modules/r1-real-time-assets' },
-            { label: 'R2 Export & Check Lab', slug: 'modules/r2-export-check-lab' },
             { label: 'R3 AI-to-Real-Time Studio', slug: 'modules/r3-ai-to-real-time-studio' },
             { label: 'R4 Deploy to Devices & Playtest', slug: 'modules/r4-deploy-playtest' },
           ] },
