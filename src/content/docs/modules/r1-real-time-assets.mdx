@@ -40,6 +40,38 @@ Console and phone makers publish no fixed triangle limits. The phone draw-call
 range comes from community guides. Apple and Meta publish XR guidance. Always test
 on the device.
 
+## One frame, start to finish
+
+Each frame, the **CPU** updates the game and the animation poses, skips what the
+camera cannot see, and sends **draw calls**. The **GPU** then places every
+triangle's corners on screen (bending skinned meshes to their bones) and colors
+every pixel with its material, reading textures from **GPU memory**. All of it
+must finish before the screen refreshes.
+
+**Frame time = 1000 ms ÷ refresh rate:** 60 Hz is 16.7 ms, 72 Hz is 13.9 ms,
+90 Hz is 11.1 ms, and 120 Hz is 8.3 ms. The CPU and GPU work side by side, so the
+slower one sets the pace.
+
+## Five costs
+
+| Cost | What it is | Comes from | Hardware that pays | Lever | Demo range and cost |
+|---|---|---|---|---|---|
+| Triangles | The flat pieces every surface is cut into | Modeling (B1 to B5) | GPU: every corner each frame, twice in a headset | LODs, retopology, Decimate, normal maps | 100K to 2.5M; 0.45 ms per 100K |
+| Draw calls | One "draw this" request, about one per object per material | Scene setup, materials (C1) | CPU and driver | Join meshes, share materials, atlases, instancing | 20 to 600; 0.22 ms per 10 |
+| Texture memory | Images held in GPU memory while on screen | Texturing (C2 to C4) | GPU memory: room to fit, and bandwidth to read | Smaller maps, KTX2 compression, mipmaps, ORM packing | 50 to 900 MB; 0.12 ms per 10 MB |
+| Skinned characters | Meshes bent by up to 4 bones per vertex, every frame | Rigging, animation (E1 to E5) | CPU for poses; GPU (or CPU) to bend the mesh | Fewer bones, simpler far skeletons, fewer at once | 0 to 12; 0.55 ms each |
+| Particles | Many small see-through cards | Effects (F1) | GPU: overdraw colors the same pixel many times | Fewer, smaller cards; flipbooks; no stacked layers | 0 to 100K; 0.03 ms per 1K |
+
+**Why these ranges.** 1.5M triangles is Meta's Quest 3 guidance. Phones handle
+about 100 to 150 draw calls, Quest under 200, Vision Pro under 250. One
+uncompressed 4K texture with mipmaps is about 90 MB, so ten reach 900 MB.
+
+**About the demo.** The per-unit costs are teaching estimates, not measurements.
+They are set so the starting scene fills about 70% of a Quest frame (10 of 13.9 ms).
+Real costs change 10× between devices, shaders, and engines. Too much texture
+memory usually causes a stutter or a crash, not a smooth slowdown. Measure on the
+device (R4).
+
 ## File formats
 
 | Format | Carries | Use it for |
