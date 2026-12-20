@@ -50,6 +50,12 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 | Five poses of a walk | After Richard Williams, *The Animator's Survival Kit*, p. 108 |
 | Walk timing chart | Drawn for this course, after Richard Williams, *The Animator's Survival Kit* |
 
+## E5 · Facial Expression Animation
+
+- GNM Head v4, OpenXR variant (3D head with 68 shapes, used in the interactive demos and as a download). Google, [github.com/google/GNM](https://github.com/google/GNM), Apache License 2.0. See the [notice](../../models/gnm/NOTICE.txt).
+- Stylized avatar in the "One Stream of Numbers, Two Faces" demo: avatar1 from Google's [openxr-avatars-v1 release](https://github.com/google/GNM/releases/tag/openxr-avatars-v1), converted from [android/xr-unity-samples](https://github.com/android/xr-unity-samples), Apache License 2.0.
+- Face drawings, diagrams, and the walkthrough views are course-made.
+
 ## F2 · Camera & Shot Language
 
 | Figure | Source |
@@ -58,7 +64,7 @@ other figures, diagrams, and interactive demos were made for this course. Last u
 | Aperture and depth of field chart | [Capture the Atlas: Depth of field](https://capturetheatlas.com/depth-of-field-photography/) |
 | Zoom vs dolly hallway | [YouTube: zoom vs dolly](https://www.youtube.com/watch?v=R994JUx7PJ8) |
 
-## F3 · Dynamic Effects
+## F3 · Cloth, Dynamic Effects & Splats
 
 | Figure | Source |
 |---|---|

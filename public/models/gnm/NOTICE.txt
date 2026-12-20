@@ -1,0 +1,7 @@
+gnm_openxr_head.glb
+Converted for CGDD 4113 (Kennesaw State University) from the Google GNM Head v4 OPENXR_HEAD model
+(gnm_openxr_head.npz, https://huggingface.co/google/gnm-v4) by face_assets.py: template mesh,
+68 XR_ANDROID_face_tracking expression shapes as glTF morph targets (deltas under 0.5 mm dropped),
+per-vertex colors added. Original: https://github.com/google/GNM. Licensed under the Apache License 2.0 (LICENSE.txt).
+The slide decks also embed avatar1.glb from https://github.com/google/GNM/releases/tag/openxr-avatars-v1,
+converted by Google from android/xr-unity-samples (Apache License 2.0), with textures downsized.

@@ -1,0 +1,165 @@
+---
+title: E5 · Facial Expression Animation
+description: FACS Action Units, the ARKit 52 and Android XR 68 blendshape sets, shape keys and drivers in Blender 5.3, Google GNM video-to-face on a GPU or in Colab, CSV to Blender, morph targets in engines, and responsible use of face data.
+---
+
+import LessonInfo from '../../../components/LessonInfo.astro';
+import Thread from '../../../components/Thread.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<LessonInfo code="E5" week={11} slides="e5-facial-expression-animation.html" verified="2026-12-20" outcomes={[
+  'Describe an expression as a mix of FACS Action Units.',
+  'Explain the ARKit 52 and Android XR 68 blendshape sets and map one to the other.',
+  'Build, mirror, name, and drive shape keys in Blender 5.3.',
+  'Turn a video of your face into keyed shape keys with Google GNM, on a GPU or in Colab.',
+  'Export a face that animates in a web viewer and an engine, and handle face data responsibly.',
+]} />
+
+## Expressions are built from Action Units
+
+The Facial Action Coding System (FACS), from Ekman and Friesen (1978), splits every
+visible face movement into numbered **Action Units** (AUs), each tied to muscles [1].
+
+| Emotion | Action Units | In words |
+|---|---|---|
+| Happy | AU6 + AU12 | cheek raiser + lip corner puller |
+| Sad | AU1 + AU4 + AU15 | inner brow up + brow lower + lip corners down |
+| Surprise | AU1 + AU2 + AU5 + AU26 | brows up + lids wide + jaw drop |
+| Fear | AU1 + AU2 + AU4 + AU5 + AU7 + AU20 + AU26 | raised, pulled-together brows, wide eyes, stretched lips |
+| Anger | AU4 + AU5 + AU7 + AU23 | lowered brows, glare, tight lips |
+| Disgust | AU9 + AU15 + AU16 | nose wrinkle, mouth corners and lower lip down |
+| Contempt | AU12 + AU14 on one side | a one-sided smirk |
+
+## Blendshape sets: 52 and 68
+
+A **blendshape set** is an agreed list of shape names. A face tracker or AI model sends
+one number (0 to 1) per name, every frame. Any face whose shape keys use those names
+can play the data. Full lists and the mapping are on
+[Face blendshape standards](../../resources/face-blendshape-standards/).
+
+| | Apple ARKit | Android XR (OpenXR) |
+|---|---|---|
+| Count | 52 | 68 (20 upper face, 43 lower face, 5 tongue) |
+| Naming | camelCase by what you see: `mouthSmileLeft` | snake_case FACS names: `lip_corner_puller_l` |
+| Left / right | the person's own left | the person's own left |
+| Where | iPhone apps, Live Link Face, MediaPipe, Audio2Face | Android XR headsets (`XR_ANDROID_face_tracking`), Google GNM |
+| Extra | | lip quarters, cheek suck, lip tightener, 5 tongue moves |
+
+All 52 ARKit shapes map onto 60 of the 68 Android XR shapes. Eight Android XR shapes have
+no ARKit partner: `cheek_suck_l/r`, `lip_tightener_l/r`, and `tongue_left/right/up/down`.
+Meta Quest Pro uses a third set of 70 (`XR_FB_face_tracking2`).
+
+Files spell the same name in different ways (`brow_lowerer_l`, `BROW_LOWERER_L`,
+`BrowLowererL`). Match names without case or underscores.
+
+## Shape keys in Blender 5.3
+
+<Steps>
+
+1. Select the head. Properties › **Object Data** › Shape Keys › **+**. This saves the **Basis** (neutral).
+2. **+** again. Rename the key with a standard name, such as `lip_corner_puller_l`.
+3. With that key selected, Tab into Edit Mode and move vertices (Proportional Editing, **O**). Only this key changes.
+4. Back in Object Mode, drag **Value** from 0 to 1 to check it.
+5. **▾** › **Duplicate Shape Key**, then **▾** › **Mirror Shape Key** (or Mirror Shape Key (Topology)). Rename to `_r`.
+
+</Steps>
+
+Recent changes: lock shape keys (4.1), Duplicate Shape Key (4.5), multi-select and flipped
+Join as Shapes / Update from Objects (5.0), Apply to Basis (5.1) [2][3].
+
+**Starter set (12 groups):** `eyes_closed`, `upper_lid_raiser`, `inner_brow_raiser`,
+`brow_lowerer`, `cheek_raiser`, `lip_corner_puller`, `lip_corner_depressor`, `lip_pucker`,
+`lip_funneler` (4 quarters), `jaw_drop`, `lips_toward`, `nose_wrinkler`. Make `_l` and `_r`
+where the name has a side.
+
+**Drive a key with a bone:** right-click the key's Value › **Add Driver**. Variable type
+Transform Channel, the control bone, Z Location (Local), expression `var * 20`. Bake before export.
+
+**Eyes and mouth:** blink on thought changes (fast close, slower open, about 4 to 6 frames).
+Eyes move before the head. For lip sync, hit each viseme a frame early and close the lips on P, B, M.
+
+<Thread kind="ai" title="Video to face with Google GNM">
+
+GNM Prediction (Google, Apache 2.0 code and weights) finds 729 landmarks per frame, fits
+the GNM Head (383 expression numbers), and its OpenXR Mapper turns those into the
+**68 Android XR values** [4]. The course scripts save them as a CSV and key your rig.
+
+**1A. Lab GPU (RTX 4090).** Python 3.12, NVIDIA driver and CUDA 12.
+
+```bash
+git clone https://github.com/google/gnm.git && cd gnm
+pip install -e ".[predict-all]"
+pip install -U "jax[cuda12]"
+python gnm_face_to_csv.py --input=my_face.mp4 --output=my_face_openxr.csv --fps=30
+```
+
+The first run downloads about 3.5 GB of models into `~/.cache/gnm`. Test with `--max_frames=60` first.
+
+**1B. Google Colab (no GPU).** Open the
+[GNM Prediction notebook](https://colab.research.google.com/github/google/gnm/blob/main/gnm/prediction/demos/gnm_prediction_demo.ipynb),
+Runtime › Change runtime type › **T4 GPU**, upload your video, run Sections 1, 3 (video fit) and
+4 (OpenXR mapping) on it, then paste [`colab_export_cell.py`](../../downloads/e5/colab_export_cell.py)
+as a new cell. It downloads the same CSV.
+
+**2. Blender.** Select your face mesh, open
+[`openxr_csv_to_blender.py`](../../downloads/e5/openxr_csv_to_blender.py) in the Scripting
+workspace, set `CSV_PATH`, Run Script. It keys every shape key whose name matches an
+Android XR name, or an ARKit name through the mapping. Clean up in the Graph Editor (E4).
+
+**Voice to face.** NVIDIA Audio2Face-3D (open source, NVIDIA GPU) outputs ARKit 52 values
+from speech [5]. Quest 3 has no face cameras and estimates expressions from the microphone [6].
+
+</Thread>
+
+<Thread kind="realtime" title="Faces in engines">
+
+- Export GLB with Shape Keys and Animation on. Shape keys become **morph targets** with names; the keyed performance becomes a clip.
+- Web: `mesh.morphTargetDictionary["jaw_drop"]` gives the index into `morphTargetInfluences`.
+- Unity: blend shapes on the Skinned Mesh Renderer, `SetBlendShapeWeight(index, 0 to 100)`.
+- Unreal: Morph Targets on the Skeletal Mesh, driven by curves or Live Link.
+- Godot: Blend Shapes on MeshInstance3D; the clip plays in AnimationPlayer.
+- Memory grows with vertices × shapes. Delete shapes you never use.
+- On Android XR headsets, live face tracking sends the same 68 values, so standard names work live.
+
+</Thread>
+
+## Responsible use
+
+- Capture your own face, or a classmate who agrees in writing.
+- A face video identifies a person. Keep it private, never commit it to a public repo, and delete it after you have the CSV.
+- Colab runs on Google's servers. Upload only your own face.
+- Drive a character, not a real person's double.
+- People and cultures show and read emotion differently. Test with viewers.
+
+GNM's models were trained only on consented or synthetic data, and its 68 values do not identify a person [4].
+
+## Practice: One Face, Six Feelings
+
+1. Open the [GNM head](../../models/gnm/gnm_openxr_head.glb) (68 shape keys, Apache 2.0) or your B5 character.
+2. Build 6 keys with standard names and mirror the sided ones.
+3. Mix happy, surprised, and worried.
+4. A partner names each emotion from screenshots, with no hints. Fix the one they miss.
+5. Bonus: drive the face with your own CSV.
+
+Submit the .blend, three screenshots, and a table: emotion, partner's guess, fixed?
+
+## Downloads
+
+| File | What it is |
+|---|---|
+| [gnm_openxr_head.glb](../../models/gnm/gnm_openxr_head.glb) | GNM Head v4, OpenXR variant: 17,821 vertices, 68 named shape keys. Google, Apache 2.0 |
+| [gnm_face_to_csv.py](../../downloads/e5/gnm_face_to_csv.py) | Video to CSV on your own GPU |
+| [colab_export_cell.py](../../downloads/e5/colab_export_cell.py) | Colab cell that saves the same CSV |
+| [openxr_csv_to_blender.py](../../downloads/e5/openxr_csv_to_blender.py) | Keys your shape keys from the CSV in Blender 5.3 |
+| [Sample avatars](https://github.com/google/GNM/releases/tag/openxr-avatars-v1) | Four stylized rigged avatars with the 68 shapes (Apache 2.0) |
+
+## References
+
+1. [Paul Ekman Group: Facial Action Coding System](https://www.paulekman.com/facial-action-coding-system/)
+2. [Blender 5.0 animation and rigging release notes](https://developer.blender.org/docs/release_notes/5.0/animation_rigging/)
+3. [Blender 5.1 animation and rigging release notes](https://developer.blender.org/docs/release_notes/5.1/animation_rigging/)
+4. [Google GNM: GNM Prediction](https://github.com/google/GNM/tree/main/gnm/prediction)
+5. [NVIDIA Audio2Face-3D](https://github.com/NVIDIA/Audio2Face-3D)
+6. [Meta: Audio To Expression](https://developers.meta.com/horizon/blog/audio-to-expression-mixed-reality-blendshapes-movement-sdk-avatars/)
+7. [Android XR face tracking (68 blendshapes)](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/face)
+8. [Apple ARKit BlendShapeLocation (52)](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation)

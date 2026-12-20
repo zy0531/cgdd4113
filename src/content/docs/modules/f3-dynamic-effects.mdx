@@ -1,6 +1,6 @@
 ---
-title: F3 · Dynamic Effects
-description: Smoke, fire, and liquid in Blender 5.3 domains, destruction with Cell Fracture and rigid bodies, native Gaussian splat import, and how effects ship in games, simulations, and XR.
+title: F3 · Cloth, Dynamic Effects & Splats
+description: Cloth draping and pinning, smoke, fire, and liquid in Blender 5.3 domains, destruction with Cell Fracture and rigid bodies, native Gaussian splat import, and how effects ship in games, simulations, and XR.
 ---
 
 import LessonInfo from '../../../components/LessonInfo.astro';
@@ -8,12 +8,19 @@ import Thread from '../../../components/Thread.astro';
 import { Steps } from '@astrojs/starlight/components';
 
 <LessonInfo code="F3" week={13} slides="f3-dynamic-effects.html" verified="2026-12-15" outcomes={[
+  'Drape and pin cloth, and choose a real-time cloth method.',
   'Set up and bake smoke, fire, and liquid in a fluid domain.',
   'Fracture an object and simulate it with rigid bodies.',
   'Import a Gaussian splat and use it as a backdrop.',
   'Turn a simulation into a flipbook or pre-fractured pieces for real time.',
   'Compare film and real-time versions of an effect with numbers.',
 ]} />
+
+## Cloth
+
+Cloth is points joined by structural, shear, and bending springs. Give it colliders,
+pin it with a vertex group, and bake it. Games usually play baked cloth, cloth bones,
+or a static drape. The full cloth lesson is the [F1 self-study page](../f1-cloth-simulation/).
 
 ## Smoke and fire
 
