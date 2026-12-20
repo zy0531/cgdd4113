@@ -45,23 +45,6 @@ real time.
 Freedom comes with responsibility. Tell a thoughtful story that fits your
 audience.
 
-## Performance budget
-
-At the proposal, pick a **target device** and set a **budget sheet** for it.
-Examples of starting budgets from platform guidance:
-
-| Target | Frame rate | Draw calls | Triangles per frame |
-|---|---|---|---|
-| Meta Quest 3 (standalone XR) | 72 Hz minimum, 90 Hz recommended | under 200 | under 1.5M |
-| Meta Quest 2 | 72 Hz minimum | under 100 | under 750K |
-| PC game / PC VR | 60 to 90+ Hz | 500 to 1,000 | 1M to 2M |
-
-Source: Meta developer guidance (updated May 2026). Treat these as starting
-points. Profile on the device.
-
-Your sheet also sets per-asset limits (triangles, materials, texture size,
-bones) and a texture memory total.
-
 ## Evidence table
 
 Your report includes one row per asset.
