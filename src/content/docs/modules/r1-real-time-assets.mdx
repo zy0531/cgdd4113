@@ -28,13 +28,13 @@ up. It is a teaching model, not a profiler. Measure on the real device.
 
 ## Same asset, different hardware
 
-| Device | Frame rate | Runs out first | Starting point |
-|---|---|---|---|
-| Console and gaming PC | 30, 60, or 120 fps | Memory and bandwidth | Millions of triangles a frame. Unreal's Nanite streams detail in |
-| Phone | 30 to 60 fps | Heat and battery. The chip slows after a few minutes | About 100 to 150 draw calls. Avoid see-through layers |
-| Tablet | 60 to 120 Hz screens | Pixels. A large iPad has nearly twice a phone's pixels on a similar chip | Phone-like meshes, cheaper shaders |
-| Standalone XR | 72 to 90 Hz, drawn once per eye | Everything | See [Real-time budgets](../../resources/realtime-budgets/) for Quest 3 and Vision Pro |
-| Web | Whatever opens the link | Download time and phone memory | Small GLB files |
+| Device | Popular platforms | Frame rate | Runs out first | Starting point |
+|---|---|---|---|---|
+| Console and gaming PC | PlayStation 5, Xbox Series X\|S, Nintendo Switch 2, Steam Deck, Windows PCs on Steam | 30, 60, or 120 fps | Memory and bandwidth | Millions of triangles a frame. Unreal's Nanite streams detail in |
+| Phone | iPhone, Samsung Galaxy, Google Pixel | 30 to 60 fps | Heat and battery. The chip slows after a few minutes | About 100 to 150 draw calls. Avoid see-through layers |
+| Tablet | iPad, Samsung Galaxy Tab, Amazon Fire | 60 to 120 Hz screens | Pixels. A large iPad has nearly twice a phone's pixels on a similar chip | Phone-like meshes, cheaper shaders |
+| Standalone XR | Meta Quest 3 and 3S, Apple Vision Pro, Samsung Galaxy XR, Pico 4 Ultra | 72 to 90 Hz, drawn once per eye | Everything | See [Real-time budgets](../../resources/realtime-budgets/) for Quest 3 and Vision Pro |
+| Web | Chrome, Safari, Edge, Quest Browser (WebXR) | Whatever opens the link | Download time and phone memory | Small GLB files |
 
 Console and phone makers publish no fixed triangle limits. The phone draw-call
 range comes from community guides. Apple and Meta publish XR guidance. Always test
